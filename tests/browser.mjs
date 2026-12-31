@@ -179,7 +179,7 @@ const checks = {
     const p = await open('pt/grammar.html#passive');
     assert.ok(await p.locator('#passive').evaluate((d) => d.open));
     await p.locator('#articles summary').click();
-    await p.locator('#articles .examples').waitFor();
+    await p.locator('#articles .phrases').waitFor();
     await p.locator('[data-faq-toggle]').click();
     assert.equal(await p.locator('.topic[open]').count(), 20);
     await p.waitForFunction(() => document.querySelector('[data-faq-toggle]').textContent === 'Fechar todos os tópicos');

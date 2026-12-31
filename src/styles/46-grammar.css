@@ -24,6 +24,17 @@
 .form-label { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
 .topic .ex-en .term { font: inherit; color: var(--brand); }
 .topic-note { line-height: 1.6; color: var(--ink-2); max-width: 42rem; }
+.phrases { padding: var(--s4) var(--s4) var(--s2); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.topic-body h4 { margin: 0; font-size: 1rem; }
+.topic-body > h4 { margin-bottom: calc(var(--s2) * -1); }
+.phrases h4 { margin-bottom: var(--s2); }
+.phrases .examples li:last-child { border-bottom: 0; }
+/* With room to spare, the three forms sit side by side */
+@media (min-width: 72rem) {
+  .topic-body > .examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+  .topic-body > .examples > li { grid-template-columns: minmax(0, 1fr); align-content: start; border-bottom: 1px solid var(--line); }
+  .topic-body > .examples > li > :first-child { order: 1; }
+}
 @media (max-width: 64rem) { .swap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 44rem) {
   .topic-body { padding-left: 0; }

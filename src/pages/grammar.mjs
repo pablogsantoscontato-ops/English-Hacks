@@ -9,13 +9,14 @@ const words = (s) => s.replace(/`/g, '');
 
 export function grammarPage({ lang = 0, bySlug }) {
   const say = (pair) => inline(pair[lang]);
-  const form = ([en, pt], i) => `<li>${speakButton(words(en))}<div><p class="form-label">${LABELS[i]}</p><p class="ex-en" lang="en">${inline(en)}</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">${esc(pt)}</p></div></div></li>`;
+  const row = ([en, pt], label) => `<li>${speakButton(words(en))}<div>${label ? `<p class="form-label">${label}</p>` : ''}<p class="ex-en" lang="en">${inline(en)}</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">${esc(pt)}</p></div></div></li>`;
   const table = (rows) => blocks(rows.map((r) => `| ${r.join(' | ')} |`).join('\n'));
   const topic = (t) => `<details class="faq-item topic" id="${t.id}"><summary><span class="topic-n">${topics.indexOf(t) + 1}</span><div><h3>${say(t.title)}</h3><p>${say(t.use)}</p></div>${icon('plus')}</summary>
-<div class="topic-body"><ul class="examples">${t.forms.map(form).join('')}</ul>${t.table ? table(t.table) : ''}<p class="topic-note">${say(t.note)}</p>${t.lesson ? `<p class="faq-links"><a href="lessons/${t.lesson}.html">${esc(smart(bySlug.get(t.lesson).title))}</a></p>` : ''}</div></details>`;
+<div class="topic-body"><div class="phrases"><h4>Use it today</h4><ul class="examples">${t.phrases.map((p) => row(p)).join('')}</ul></div>
+<h4>How it works</h4><ul class="examples">${t.forms.map((f, i) => row(f, LABELS[i])).join('')}</ul>${t.table ? table(t.table) : ''}<p class="topic-note">${say(t.note)}</p>${t.lesson ? `<p class="faq-links"><a href="lessons/${t.lesson}.html">${esc(smart(bySlug.get(t.lesson).title))}</a></p>` : ''}</div></details>`;
 
   const body = `<div class="wrap page-top">
-<header class="page-head"><h1>Essential grammar for conversation</h1><p class="lede">A quick reference, not a course. Open what you need, take the three sentences and use them today.</p></header>
+<header class="page-head"><h1>Essential grammar for conversation</h1><p class="lede">A quick reference, not a course. Real phrases first, and just enough explanation to see how they work.</p></header>
 <section class="swap" id="invert"><div class="swap-text"><h2>To ask, swap the helper</h2>
 <p>In English, the voice alone isn’t enough. The helper verb trades places with the person.</p>
 <ol><li>Find the helper: a form of <b class="term">be</b>, <b class="term">have</b> or a modal such as <b class="term">can</b>.</li><li>Put it before the person.</li><li>If there’s no helper, bring <b class="term">do</b>, <b class="term">does</b> or <b class="term">did</b>.</li></ol>

@@ -160,6 +160,7 @@ test('essential grammar has twenty topics with a statement, a negative and a que
   for (const page of ['grammar.html', join('pt', 'grammar.html')]) {
     const topics = html.get(page).split('<details class="faq-item topic"').slice(1);
     assert.equal(topics.length, 20, page);
+    for (const t of topics) assert.equal(t.split('class="ex-en"').length - 1, 6, page);
     for (const t of topics) assert.equal(t.split('class="form-label"').length - 1, 3, page);
   }
 });

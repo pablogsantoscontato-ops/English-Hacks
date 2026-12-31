@@ -350,7 +350,7 @@ export const pt = {
 
   // The base
   'Grammar': 'Gramática', 'Essential grammar': 'Gramática essencial', 'Essential grammar for conversation': 'Gramática essencial para conversar', 'or': 'ou', 'Statement': 'Afirmação', 'Negative': 'Negativa', 'Question': 'Pergunta', 'Twenty topics in three stages.': 'Vinte conteúdos em três etapas.',
-  'A quick reference, not a course. Open what you need, take the three sentences and use them today.': 'Uma consulta rápida, não um curso. Abra o que precisar, pegue as três frases e use hoje mesmo.',
+  'A quick reference, not a course. Real phrases first, and just enough explanation to see how they work.': 'Uma consulta rápida, não um curso. Primeiro as frases de verdade, com só a explicação que você precisa para entender como funcionam.', 'Use it today': 'Para usar hoje', 'How it works': 'Como funciona',
   'The twenty grammar topics that matter most in English, from A# to B#, each with a statement, a negative, a question and a short note.': 'Os vinte conteúdos de gramática que mais importam em inglês, do A# ao B#, cada um com afirmação, negativa, pergunta e uma nota curta.',
   'To ask, swap the helper': 'Para perguntar, inverta o auxiliar', "In English, the voice alone isn't enough. The helper verb trades places with the person.": 'Em inglês, mudar só a voz não basta. O verbo auxiliar troca de lugar com a pessoa.',
   'Find the helper: a form of': 'Ache o auxiliar: uma forma de', 'or a modal such as': 'ou um modal como', 'Put it before the person.': 'Coloque o auxiliar antes da pessoa.', "If there's no helper, bring": 'Se não houver auxiliar, traga', 'To deny, nothing moves: put': 'Para negar, nada muda de lugar: coloque', 'after the helper.': 'depois do auxiliar.',
