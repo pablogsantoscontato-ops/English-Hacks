@@ -1,17 +1,27 @@
 /* Curiosities: small experiments. Nothing is stored. */
+/** Marks one answer. Tapping it again unmarks it, and tapping another one switches. Returns the marked button, if any. */
+function pickAnswer(box, option) {
+  const picked = option.getAttribute('aria-pressed') === 'true' ? null : option;
+  $$('.quiz-opt', box).forEach((o) => { o.setAttribute('aria-pressed', o === picked); o.classList.remove('is-right', 'is-wrong'); });
+  return picked;
+}
+/** Shows a result. Taking the class off and measuring first makes its animation start over. */
+function replay(box, name, on = true) {
+  box.classList.remove(name);
+  void box.offsetWidth;
+  box.classList.toggle(name, on);
+}
+
 const zibLab = $('[data-zib]');
 if (zibLab) {
   zibLab.addEventListener('click', (e) => {
     const option = e.target.closest('.quiz-opt');
     if (!option) return;
-    const right = option.dataset.correct === 'true';
-    option.classList.add(right ? 'is-right' : 'is-wrong');
-    option.disabled = true;
-    $('.zib-again', zibLab).hidden = right;
-    if (right) {
-      $$('.quiz-opt', zibLab).forEach((o) => { o.disabled = true; });
-      zibLab.classList.add('is-done');
-    } else $('.quiz-opt:not(:disabled)', zibLab).focus();
+    const picked = pickAnswer(zibLab, option);
+    const right = picked?.dataset.correct === 'true';
+    picked?.classList.add(right ? 'is-right' : 'is-wrong');
+    $('.zib-again', zibLab).hidden = !picked || right;
+    replay(zibLab, 'is-done', right);
   });
 }
 
@@ -39,24 +49,29 @@ if (guessLab) {
   const cards = $$('.guess', guessLab);
   const score = $('.guess-score', guessLab);
   const again = $('[data-guess-again]', guessLab);
+  const paint = (card, picked) => {
+    const right = picked?.dataset.guess === card.dataset.truth;
+    card.dataset.done = picked ? right : '';
+    $$('.quiz-opt', card).forEach((o) => o.classList.toggle('is-right', Boolean(picked) && o.dataset.guess === card.dataset.truth));
+    if (picked && !right) picked.classList.add('is-wrong');
+    replay(card, 'is-done', Boolean(picked));
+    const done = cards.filter((c) => c.dataset.done);
+    const all = done.length === cards.length;
+    const hits = done.filter((c) => c.dataset.done === 'true').length;
+    score.textContent = all ? tr('You got {0} of {1}.', hits, cards.length) : done.length ? tr('{0} of {1} answered.', done.length, cards.length) : '';
+    again.hidden = !all;
+  };
   guessLab.addEventListener('click', (e) => {
     const option = e.target.closest('[data-guess]');
     if (!option) return;
     const card = option.closest('.guess');
-    const right = option.dataset.guess === card.dataset.truth;
-    card.dataset.done = right;
-    $$('.quiz-opt', card).forEach((o) => { o.disabled = true; o.classList.toggle('is-right', o.dataset.guess === card.dataset.truth); });
-    if (!right) option.classList.add('is-wrong');
-    $('.guess-why', card).focus({ preventScroll: true });
-    const done = cards.filter((c) => c.dataset.done);
-    const all = done.length === cards.length;
-    score.textContent = all ? tr('You got {0} of {1}.', done.filter((c) => c.dataset.done === 'true').length, cards.length) : tr('{0} of {1} answered.', done.length, cards.length);
-    again.hidden = !all;
+    paint(card, pickAnswer(card, option));
   });
   again.addEventListener('click', () => {
-    cards.forEach((c) => { delete c.dataset.done; $$('.quiz-opt', c).forEach((o) => { o.disabled = false; o.classList.remove('is-right', 'is-wrong'); }); });
-    score.textContent = '';
-    again.hidden = true;
+    cards.forEach((card) => {
+      $$('.quiz-opt', card).forEach((o) => { o.setAttribute('aria-pressed', false); o.classList.remove('is-wrong'); });
+      paint(card, null);
+    });
     $('.quiz-opt', guessLab).focus();
   });
 }
@@ -66,6 +81,8 @@ if (stressLab) {
   const words = $$('button', stressLab);
   words.forEach((b) => b.addEventListener('click', () => {
     words.forEach((w) => w.setAttribute('aria-pressed', w === b));
-    $('.stress-meaning', stressLab).textContent = b.dataset.meaning;
+    const meaning = $('.stress-meaning', stressLab);
+    meaning.textContent = b.dataset.meaning;
+    replay(meaning, 'is-new');
   }));
 }

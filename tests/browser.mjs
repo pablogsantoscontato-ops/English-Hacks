@@ -348,10 +348,23 @@ const checks = {
     const p = await open('pt/curiosities.html');
     const zib = p.locator('[data-zib]');
     assert.equal(await zib.locator('.zib-why').isVisible(), false);
+    const yes = zib.locator('[data-correct=true]');
     await zib.locator('[data-correct=false]').first().click();
     assert.ok(await zib.locator('.zib-again').isVisible());
-    await zib.locator('[data-correct=true]').click();
-    assert.ok(await zib.locator('.zib-why').isVisible());
+    // Mark, unmark and mark again: the second animal comes in each time.
+    for (const shown of [true, false, true]) {
+      await yes.click();
+      assert.equal(await yes.getAttribute('aria-pressed'), String(shown));
+      assert.equal(await zib.locator('.zib-why').isVisible(), shown);
+      assert.equal(await zib.locator('.is-second').evaluate((n) => n.getAnimations().length > 0), shown);
+    }
+    const first = p.locator('.guess').first();
+    await first.locator('[data-guess=false]').click();
+    assert.ok(await first.locator('.hit').isVisible());
+    assert.equal(await p.locator('.guess-score').textContent(), '1 de 8 respondidas.');
+    await first.locator('[data-guess=false]').click();
+    assert.equal(await first.locator('.guess-why').isVisible(), false);
+    assert.equal(await p.locator('.guess-score').textContent(), '');
     assert.equal(await p.locator('.is-odd').count(), 20);
     await p.locator('#share').focus();
     for (const left of [10, 5, 2]) { await p.keyboard.press('ArrowRight'); assert.equal(await p.locator('.is-odd').count(), left); }
@@ -362,7 +375,7 @@ const checks = {
     await p.locator('[data-guess-again]').click();
     assert.equal(await p.locator('.guess-why:visible').count(), 0);
     await p.locator('.stress-line button', { hasText: 'money' }).click();
-    assert.equal(await p.locator('.stress-meaning').textContent(), 'Ela pegou outra coisa.');
+    assert.equal(await p.locator('.stress-meaning').textContent(), 'Ela pegou algo seu, mas não foi dinheiro.');
     await p.locator('.travelers summary').first().click();
     assert.ok(await p.locator('.travelers details p').first().isVisible());
   },
