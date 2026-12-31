@@ -142,7 +142,6 @@ export const pt = {
   "The seven skills that hold your English up.": "As sete bases que sustentam o seu inglês.",
   "Review everything at once": "Revisar tudo de uma vez",
   "The whole site on one page, also as a PDF.": "O site inteiro em uma página, também em PDF.",
-  "Three paths, depending on your level.": "Três caminhos, de acordo com o seu nível.",
   "Choose the option that sounds like you and follow the steps in order. You can change it whenever you like.": "Escolha a opção que mais parece com você e siga os passos em ordem. Dá para mudar quando quiser.",
   "You know little or nothing yet. Build the base first.": "Você ainda sabe pouco ou nada. Monte primeiro a base.",
   "Start with the first lesson": "Começar pela primeira lição",

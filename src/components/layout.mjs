@@ -36,9 +36,9 @@ const dialogs = (root, active) => `
 <div class="quick-results" id="quick-results" role="listbox" aria-label="Results"></div>
 </dialog>
 <dialog class="dialog dialog-menu" id="menu-dialog" aria-label="Menu">
-<div class="dialog-head">${logo(root)}${closeButton('Close menu')}</div>
-<nav class="menu-nav" aria-label="Menu"><a href="${root}index.html"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>${nav.map((n) => `<a href="${root}${n.href}"${n.id === active ? ' aria-current="page"' : ''}>${n.label} ${n.about ? `<small>${n.about}</small>` : '<small>Three paths, depending on your level.</small>'}</a>`).join('')}<div class="menu-more">${footerNav.map((n) => `<a href="${root}${n.href}"${n.id === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join(' ')}</div></nav>
-<div class="menu-foot"><span>Theme</span>${themeToggle()}</div>
+<div class="dialog-head"><span>Menu</span>${closeButton('Close menu')}</div>
+<nav class="menu-nav" aria-label="Menu">${[{ id: 'home', href: 'index.html', label: 'Home' }, ...nav, ...footerNav.filter((n) => n.menu)].map((n) => `<a href="${root}${n.href}"${n.id === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join(' ')}</nav>
+<div class="menu-foot"><a href="${root}settings.html"${active === 'settings' ? ' aria-current="page"' : ''}>Settings</a>${themeToggle()}</div>
 </dialog>
 ${active === 'settings' ? '' : `<dialog class="dialog dialog-settings" id="settings-dialog" aria-labelledby="settings-dialog-title">
 <div class="dialog-head"><h2 id="settings-dialog-title">Settings</h2>${closeButton('Close settings')}</div>

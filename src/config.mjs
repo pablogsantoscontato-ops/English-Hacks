@@ -9,7 +9,7 @@ export const site = {
 };
 
 /** In the order a visitor needs them: where to begin, a route, the content, how to study, and then the overview.
- *  `use` finishes the sentence "I want to..." on the home page and explains each item in the phone menu. */
+ *  `use` finishes the sentence "I want to..." on the home page. */
 export const nav = [
   { id: 'start', href: 'index.html#where', label: 'Start here' },
   { id: 'plan', href: 'plan.html', label: 'Plan', icon: 'route', use: 'Follow a ready-made route', about: 'One year in six stages, with what to do each day.' },
@@ -19,10 +19,10 @@ export const nav = [
   { id: 'pillars', href: 'pillars.html', label: 'Pillars', icon: 'blocks', use: 'See what I need to work on', about: 'The seven skills that hold your English up.' },
   { id: 'summary', href: 'summary.html', label: 'Summary', icon: 'list', use: 'Review everything at once', about: 'The whole site on one page, also as a PDF.' },
 ];
-/** Pages that are in the footer and in the phone menu. */
+/** Footer pages. The ones marked `menu` are in the phone menu too. */
 export const footerNav = [
-  { id: 'faq', href: 'faq.html', label: 'FAQ' },
-  { id: 'after-b1', href: 'after-b1.html', label: 'Do you feel stuck?' },
+  { id: 'faq', href: 'faq.html', label: 'FAQ', menu: true },
+  { id: 'after-b1', href: 'after-b1.html', label: 'Do you feel stuck?', menu: true },
   { id: 'about', href: 'about.html', label: 'About' },
   { id: 'settings', href: 'settings.html', label: 'Settings' },
   { id: 'terms', href: 'terms.html', label: 'Terms and privacy' },

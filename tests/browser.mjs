@@ -288,6 +288,12 @@ const checks = {
   async 'phone: menu, theme and filters'() {
     const p = await open('index.html', phone);
     await p.locator('[data-open=menu-dialog]').tap();
+    await p.waitForTimeout(400);
+    const panel = await p.locator('#menu-dialog').boundingBox();
+    assert.ok(panel.width < phone.viewport.width * 0.8 && panel.height < phone.viewport.height * 0.85, 'the menu leaves the page in view');
+    await p.touchscreen.tap(20, 400);
+    await p.waitForFunction(() => !document.querySelector('#menu-dialog').open);
+    await p.locator('[data-open=menu-dialog]').tap();
     await p.locator('#menu-dialog [data-theme-toggle]').tap();
     await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
     await p.locator('.menu-nav a', { hasText: 'Library' }).tap();
