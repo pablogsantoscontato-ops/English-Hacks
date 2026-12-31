@@ -55,5 +55,5 @@ $$('dialog').forEach((d) => {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   d.addEventListener('close', () => document.body.append($('#toast')));
 });
-const wide = matchMedia('(min-width: 58rem)');
+const wide = matchMedia('(min-width: 65rem)');
 wide.addEventListener?.('change', () => { if (wide.matches) $('#menu-dialog').close(); });

@@ -33,6 +33,7 @@ Edit `content/` and `src/`, never `docs/`: each build overwrites those files.
 | `content/methods/` | One Markdown file per learning method |
 | `content/pt/` | Portuguese versions of the lessons, methods and pillars |
 | `src/i18n/` | Portuguese text for menus, buttons, the FAQ and other pages |
+| `src/pages/summary.mjs` | The one-page summary. It takes each lesson's “Remember this”, so it updates itself |
 | `src/config.mjs` | Name, navigation, categories, recommended and popular picks |
 | `src/components/` | Reusable pieces: card, icon, layout, settings panel |
 | `src/pages/` | Page templates |

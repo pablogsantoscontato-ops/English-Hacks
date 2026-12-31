@@ -223,6 +223,20 @@ const checks = {
     await p.locator('.not-found a', { hasText: 'Browse all lessons' }).click();
     await p.waitForURL(`${url}library.html`);
   },
+  async 'summary: menu, outline, print button and learned marks'() {
+    const p = await open('pt/index.html');
+    await p.locator('.main-nav a', { hasText: 'Resumo' }).click();
+    await p.waitForURL('**/pt/summary.html');
+    assert.equal(await p.locator('.digest-list > li').count(), 42);
+    await p.locator('.toc-wide a', { hasText: 'Jeitos de estudar' }).click();
+    await p.waitForFunction(() => { const r = document.querySelector('#study').getBoundingClientRect(); return r.top >= 0 && r.top < 300; });
+    await p.evaluate(() => { window.print = () => { window.printed = true; }; });
+    await p.locator('[data-print]').click();
+    assert.ok(await p.evaluate(() => window.printed));
+    await p.evaluate(() => localStorage.setItem('em:learned', '["get"]'));
+    await p.reload();
+    assert.equal(await p.locator('.digest .done-flag:visible').count(), 1);
+  },
   async 'language: the button keeps the page, the filters and the choice'() {
     const p = await open('library.html?category=listening');
     const shown = await visibleCards(p);

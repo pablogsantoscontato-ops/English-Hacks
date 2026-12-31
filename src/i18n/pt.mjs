@@ -128,6 +128,27 @@ export const pt = {
   'Where should you begin?': 'Por onde começar?', 'Choose the pillar that holds you back most today, pick one method for it, and keep the others alive with a little contact. Look again in a month.': 'Escolha o pilar que mais segura você hoje, pegue um método para ele e mantenha os outros vivos com um pouco de contato. Olhe de novo em um mês.',
   'Choose a method': 'Escolher um método', 'Build a study week': 'Montar uma semana de estudo',
 
+  // Summary
+  'Summary': 'Resumo', 'The whole site on one page': 'O site inteiro em uma página', 'See the whole site on one page': 'Ver o site inteiro em uma página',
+  'The main point of all # lessons, the # methods and the seven pillars, in order. Read it through, or come back when you need a reminder. Each title opens the full explanation.': 'O principal das # lições, dos # métodos e dos sete pilares, em ordem. Leia do começo ao fim ou volte quando precisar relembrar. Cada título abre a explicação completa.',
+  'The whole site on one page: the main point of every lesson, the learning methods, the seven pillars and a simple study week.': 'O site inteiro em uma página: o principal de cada lição, os métodos de estudo, os sete pilares e uma semana simples de estudo.',
+  'Print or save as PDF': 'Imprimir ou salvar em PDF',
+  'If you only remember seven things': 'Se for para lembrar só de sete coisas',
+  'Understand messages first.': 'Primeiro, entenda mensagens.', 'Listen to and read things you can mostly follow.': 'Ouça e leia coisas que você consegue seguir quase por inteiro.',
+  'Learn phrases, not single words.': 'Aprenda frases, não palavras soltas.', 'The grammar and the preposition come along.': 'A gramática e a preposição vêm junto.',
+  'Go from the idea to English.': 'Vá da ideia direto para o inglês.', 'Use translation as support, not as the road.': 'Use a tradução como apoio, não como caminho.',
+  'Listen for the rhythm.': 'Preste atenção no ritmo.', 'English stretches strong words and squeezes the rest.': 'O inglês estica as palavras fortes e espreme o resto.',
+  'Speak before you feel ready.': 'Fale antes de se sentir pronto.', 'A little every day, even alone.': 'Um pouco todo dia, mesmo sozinho.',
+  'Test yourself, wait, test again.': 'Teste-se, espere e teste-se de novo.', 'Rereading only makes things look familiar.': 'Reler só deixa tudo com cara de conhecido.',
+  'Come back tomorrow.': 'Volte amanhã.', 'Short and daily beats long and rare.': 'Curto e diário vence longo e raro.',
+  'The seven pillars': 'Os sete pilares', "What holds your English up. They work together, and you don't need to give them equal time.": 'O que sustenta o seu inglês. Eles trabalham juntos, e você não precisa dar o mesmo tempo a cada um.',
+  'Ways to study': 'Jeitos de estudar', 'Choose one, use it for two weeks, then add another.': 'Escolha um, use por duas semanas e depois acrescente outro.',
+  'A simple week': 'Uma semana simples', 'About 25 minutes a day. Change the amounts and keep the mix.': 'Cerca de 25 minutos por dia. Mude as quantidades e mantenha a mistura.',
+  'Monday to Friday': 'Segunda a sexta', '15 minutes of listening or reading and 10 of review.': '15 minutos de escuta ou leitura e 10 de revisão.',
+  'Tuesday and Thursday': 'Terça e quinta', 'Trade the review for speaking.': 'Troque a revisão por fala.',
+  'Saturday': 'Sábado', 'One focused lesson, then five sentences of your own with it.': 'Uma lição com foco e depois cinco frases suas com ela.',
+  'Sunday': 'Domingo', 'A movie or an episode, just for fun.': 'Um filme ou episódio, só por diversão.', 'Build your own week': 'Montar a sua própria semana',
+
   // About
   'English makes sense. Somebody just has to explain it.': 'Inglês faz sentido. Só falta alguém explicar.',
   'Why English Mastery exists, what it aims to do and how we think people learn a language.': 'Por que o English Mastery existe, o que ele pretende e como acreditamos que as pessoas aprendem uma língua.',

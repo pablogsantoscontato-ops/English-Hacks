@@ -72,3 +72,6 @@ if ('IntersectionObserver' in window) {
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach((s) => { s.classList.add('will-reveal'); reveal.observe(s); });
 }
+
+/* Summary: print, or save as PDF */
+$$('[data-print]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => print()); });

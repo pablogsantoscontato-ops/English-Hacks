@@ -117,3 +117,12 @@ test('English examples on the Portuguese pages are marked for screen readers', (
     assert.doesNotMatch(page, /<(em|b class="term")>/, l.slug);
   }
 });
+
+test('the summary covers every lesson, method and pillar', () => {
+  for (const file of ['summary.html', join('pt', 'summary.html')]) {
+    const page = html.get(file).split('<main')[1].split('</main>')[0];
+    for (const l of lessons) assert.ok(page.includes(`href="lessons/${l.slug}.html"`), `${file} ${l.slug}`);
+    for (const m of methods) assert.ok(page.includes(`href="methods/${m.slug}.html"`), `${file} ${m.slug}`);
+    assert.equal((page.match(/href="pillars\.html#/g) || []).length, 7);
+  }
+});

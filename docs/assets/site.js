@@ -57,7 +57,7 @@ $$('dialog').forEach((d) => {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   d.addEventListener('close', () => document.body.append($('#toast')));
 });
-const wide = matchMedia('(min-width: 58rem)');
+const wide = matchMedia('(min-width: 65rem)');
 wide.addEventListener?.('change', () => { if (wide.matches) $('#menu-dialog').close(); });
 
 /* Language: messages written by scripts, and the PT/EN link */
@@ -506,5 +506,8 @@ if ('IntersectionObserver' in window) {
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach((s) => { s.classList.add('will-reveal'); reveal.observe(s); });
 }
+
+/* Summary: print, or save as PDF */
+$$('[data-print]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => print()); });
 
 })();

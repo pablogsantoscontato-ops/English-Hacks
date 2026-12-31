@@ -62,7 +62,7 @@ ${rhythmDemo()}
 <section class="section section-tint" data-reveal><div class="wrap">
 <div class="section-head"><h2>Study in a way that works</h2><p>Knowing what to learn is half of it. These methods help you understand faster, speak sooner and forget less.</p></div>
 <div class="card-grid">${homeMethods.map((s) => methodCard(methodBySlug.get(s), '')).join('')}</div>
-<div class="button-row section-more"><a class="btn btn-quiet" href="methods.html">See all ${methods.length} methods</a><a class="btn btn-quiet" href="pillars.html">See the seven pillars</a></div>
+<div class="button-row section-more"><a class="btn btn-quiet" href="methods.html">See all ${methods.length} methods</a><a class="btn btn-quiet" href="pillars.html">See the seven pillars</a><a class="btn btn-quiet" href="summary.html">See the whole site on one page</a></div>
 </div></section>
 
 <section class="section wrap" data-reveal>
