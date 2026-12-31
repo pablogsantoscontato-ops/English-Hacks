@@ -37,7 +37,7 @@ const dialogs = (root, active) => `
 </dialog>
 <dialog class="dialog dialog-menu" id="menu-dialog" aria-label="Menu">
 <div class="dialog-head">${logo(root)}${closeButton('Close menu')}</div>
-<nav class="menu-nav" aria-label="Menu"><a href="${root}index.html"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>${nav.map((n) => `<a href="${root}${n.href}"${n.id === active ? ' aria-current="page"' : ''}>${n.label}${n.about ? `<small>${n.about}</small>` : '<small>Three paths, depending on your level.</small>'}</a>`).join('')}<div class="menu-more">${footerNav.map((n) => `<a href="${root}${n.href}"${n.id === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}</div></nav>
+<nav class="menu-nav" aria-label="Menu"><a href="${root}index.html"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>${nav.map((n) => `<a href="${root}${n.href}"${n.id === active ? ' aria-current="page"' : ''}>${n.label} ${n.about ? `<small>${n.about}</small>` : '<small>Three paths, depending on your level.</small>'}</a>`).join('')}<div class="menu-more">${footerNav.map((n) => `<a href="${root}${n.href}"${n.id === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join(' ')}</div></nav>
 <div class="menu-foot"><span>Theme</span>${themeToggle()}</div>
 </dialog>
 ${active === 'settings' ? '' : `<dialog class="dialog dialog-settings" id="settings-dialog" aria-labelledby="settings-dialog-title">

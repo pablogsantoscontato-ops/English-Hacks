@@ -34,7 +34,7 @@ function loadIndex() {
       return { ...l, f };
     }));
     if (window.EM_INDEX) return prepare();
-    const script = el('script', { src: `${assets}assets/search-index${pt ? '.pt' : ''}.js`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
+    const script = el('script', { src: `${assets}assets/search-index${pt ? '.pt' : ''}.js?v=__INDEX_VERSION__`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
     document.head.append(script);
   });
   return indexReady;

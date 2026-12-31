@@ -17,7 +17,16 @@ Two ideas from memory research are worth more than a drawer full of notebooks.
 
 **Spacing.** Reviews work better when there's a gap between them, and the gap can grow: one day, three days, a week, a month.
 
-A good choice is [Anki](https://apps.ankiweb.net/), which combines both. It's free on computers and Android, and the iPhone app is paid. Any other flashcard app works too. You see a prompt, you try to answer, and the app decides when to show it again. Paper cards in three boxes labeled *daily*, *weekly* and *monthly* work too.
+In [a review of 48 experiments](https://doi.org/10.1111/lang.12479) on learning a second language, spreading out the practice had a medium-to-large effect.
+
+### Where Anki comes in
+[Anki](https://apps.ankiweb.net/) is a flashcard app that combines both. It isn't for memorizing translations. It brings back what you've already met, right around the time you'd forget it.
+
+1. You see the front of a card and try to remember.
+2. You flip it and say how hard it was.
+3. Easy cards take longer to come back. Hard ones return soon.
+
+It's free on computers and Android, and the iPhone app is paid. Any other flashcard app works too, and so do paper cards in three boxes labeled *daily*, *weekly* and *monthly*.
 
 ### What a good card looks like
 A simple model: a natural English sentence on the front, what it means in Portuguese on the back.
@@ -28,10 +37,20 @@ A simple model: a natural English sentence on the front, what it means in Portug
 | I'll figure it out. | Eu vou dar um jeito. |
 | I'm looking forward to seeing you. | Não vejo a hora de te ver. |
 
-Read the front, say what it means, then flip the card to check. Keep each card to one or two lines, with one new thing in it. Use sentences from things you've watched or read, because the memory of the scene comes free.
+Read the front, say what it means, then flip the card to check. A good card is:
+
+- **Useful.** You can imagine saying it or hearing it this week.
+- **In context.** A whole phrase, not a single word.
+- **Short.** One or two lines, with one new thing.
+- **Natural.** Something people really say, better still from a show, a book or a conversation of yours.
+
+Phrasal verbs, common expressions, collocations and grammar patterns all fit this model. A few good cards beat thousands you don't need.
 
 ### Choose your own way
 This is one model, not a rule. You can put the Portuguese on the front to practice speaking, leave a gap in the sentence, or add audio or a picture. The best card is the one you'll keep reviewing.
+
+### What Anki doesn't do
+Cards alone won't make you fluent. They keep phrases within reach, and you learn to use them by listening, reading and talking to people. Let review be the small part of your day.
 ## Why it matters
 Most of what you study will fade unless you meet it again. Ten minutes of smart review protects the hours you spent finding those words. It also shows you, honestly, what you know and what you only recognize.
 ## Examples

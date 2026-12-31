@@ -1,6 +1,7 @@
 /** Checks the built site: links, anchors, structure, content and credits. Run with: npm test */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -170,4 +171,14 @@ test('essential grammar has twenty topics with a statement, a negative and a que
     for (const t of topics) assert.equal(t.split('class="form-label"').length - 1, 3, page);
     assert.ok(!html.get(page).includes('quiz-opt'), page);
   }
+});
+
+test('pages ask for the current stylesheet and script, never a cached old one', () => {
+  const mark = (file) => createHash('sha256').update(readFileSync(join(DOCS, 'assets', file))).digest('hex').slice(0, 10);
+  for (const file of readdirSync(DOCS, { recursive: true }).filter((f) => f.endsWith('.html'))) {
+    const page = readFileSync(join(DOCS, file), 'utf8');
+    for (const asset of ['site.css', 'site.js']) assert.ok(page.includes(`assets/${asset}?v=${mark(asset)}"`), `${file} ${asset}`);
+    assert.doesNotMatch(page, /assets\/[\w.-]+\.(css|js|pdf)"/, file);
+  }
+  assert.doesNotMatch(readFileSync(join(DOCS, 'assets/site.js'), 'utf8'), /__INDEX_VERSION__/);
 });

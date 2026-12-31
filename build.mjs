@@ -1,5 +1,6 @@
 /** Builds the static site from src/ and content/ into docs/. No dependencies. */
 import { searchTerms } from './src/search-terms.mjs';
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +33,14 @@ const written = new Set();
 const write = (path, data) => { written.add(path); mkdirSync(dirname(join(OUT, path)), { recursive: true }); writeFileSync(join(OUT, path), data); };
 const bundle = (dir, ext) => readdirSync(src(dir)).filter((f) => f.endsWith(ext) && f !== 'boot.js').sort().map((f) => read(dir, f)).join('\n');
 
+/** Each file's address carries a mark of its contents, so a browser never pairs a new page with an old stylesheet */
+const version = (...files) => files.reduce((hash, f) => hash.update(readFileSync(join(OUT, 'assets', f))), createHash('sha256')).digest('hex').slice(0, 10);
+const versions = new Map();
+const stamp = (html) => html.replace(/(\b(?:href|src)="(?:\.\.\/|\.\/|\/[\w-]+\/)*assets\/)([\w.-]+\.(?:css|js|pdf|svg))"/g, (_, start, file) => {
+  if (!versions.has(file)) versions.set(file, version(file));
+  return `${start}${file}?v=${versions.get(file)}"`;
+});
+
 const lessonData = loadLessons(join(here, 'content/lessons'));
 const data = { ...lessonData, ...loadMethods(join(here, 'content/methods'), lessonData.bySlug) };
 data.pillars = loadPillars(join(here, 'content/pillars'), data);
@@ -46,20 +55,7 @@ const pagesPt = build(dataPt);
 
 cpSync(src('assets'), join(OUT, 'assets'), { recursive: true });
 const boot = read('scripts', 'boot.js').replace(/^\s*\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').trim();
-const untranslated = new Set();
-pages.forEach((page, i) => {
-  const english = layout(page, boot);
-  write(page.path, english);
-  const twin = pagesPt[i];
-  if (twin.jsonLd) twin.jsonLd = JSON.parse(JSON.stringify({ ...translateData(twin.jsonLd), inLanguage: 'pt-BR' }).replaceAll(`"${site.url}`, `"${site.url}pt/`));
-  const { html, misses } = translatePage(layout(twin, boot, { pt: true }), english);
-  misses.forEach((m) => untranslated.add(m));
-  write(`pt/${twin.path}`, html);
-});
-if (untranslated.size) throw new Error(`Add these to src/i18n/pt.mjs:\n${[...untranslated].join('\n')}`);
-
 write('assets/site.css', bundle('styles', '.css'));
-write('assets/site.js', `(function () {\n'use strict';\n${bundle('scripts', '.js')}\n})();\n`);
 const terms = (slug, ...own) => [...own, searchTerms[slug]].filter(Boolean).join(', ');
 const searchIndex = (data, say) => `window.EM_INDEX=${JSON.stringify([...data.lessons.map((l) => ({
   s: l.slug, t: smart(l.title), d: smart(l.summary), k: terms(l.slug, l.keywords, l.englishTitle), c: say(categories.find((c) => c.id === l.category).name),
@@ -73,6 +69,20 @@ const searchIndex = (data, say) => `window.EM_INDEX=${JSON.stringify([...data.le
 })), { s: 'grammar', u: 'grammar.html', t: say('Essential grammar for conversation'), d: say('Twenty topics in three stages.'), k: 'grammar essential gramática essencial básica básico resumo inversão inverter auxiliar regras tempos verbais verb tenses', c: say('Essential grammar'), x: '' }, { s: 'plan', u: 'plan.html', t: say('Study plan'), d: say('Six stages, about 40 minutes a day.'), k: 'plan schedule timeline cronograma plano estudo', c: say('Study plan'), x: '' }, { s: 'after-b1', u: 'after-b1.html', t: say('You finished the course. Now what?'), d: say('What matters when you’re around B1 and feel stuck.'), k: 'b1 b2 plateau stuck intermediate platô estagnado travado parado perdido curso evolução', c: say('Study plan'), x: '' }, { s: 'terms', u: 'terms.html', t: say('Terms, copyright and privacy'), d: say('Where the content comes from and what happens to your data.'), k: 'terms copyright privacy legal termos direitos autorais privacidade lgpd', c: say('About'), x: '' }, { s: 'summary', u: 'summary.html', t: say('Summary'), d: say('The whole site on one page'), k: 'summary resumo cheat sheet', c: say('The whole site on one page'), x: '' }, { s: 'library', u: 'library.html', t: say('Library'), d: say('Browse every lesson by topic and level.'), k: 'library lessons topics biblioteca lições aulas temas categorias níveis', c: say('Library'), x: '' }, { s: 'faq', u: 'faq.html', t: say('Questions, answered honestly'), d: say('About the site and about learning English in general.'), k: 'faq questions help perguntas dúvidas ajuda grátis gratuito fluente fluência sotaque', c: say('FAQ'), x: '' }, { s: 'settings', u: 'settings.html', t: say('Settings'), d: say('Theme, text size, reading font and motion.'), k: 'settings theme dark mode font size accessibility configurações tema escuro claro letra tamanho acessibilidade contraste', c: say('Settings'), x: '' }, { s: 'about', u: 'about.html', t: say('About'), d: say('Why this site exists.'), k: 'about author credits sobre autor criador créditos pablo', c: say('About'), x: '' }])};\n`;
 write('assets/search-index.js', searchIndex(data, (s) => s));
 write('assets/search-index.pt.js', searchIndex(dataPt, (s) => lookup(s) ?? s).replace(/\*/g, ''));
+write('assets/site.js', `(function () {\n'use strict';\n${bundle('scripts', '.js').replaceAll('__INDEX_VERSION__', version('search-index.js', 'search-index.pt.js'))}\n})();\n`);
+
+const untranslated = new Set();
+pages.forEach((page, i) => {
+  const english = layout(page, boot);
+  write(page.path, stamp(english));
+  const twin = pagesPt[i];
+  if (twin.jsonLd) twin.jsonLd = JSON.parse(JSON.stringify({ ...translateData(twin.jsonLd), inLanguage: 'pt-BR' }).replaceAll(`"${site.url}`, `"${site.url}pt/`));
+  const { html, misses } = translatePage(layout(twin, boot, { pt: true }), english);
+  misses.forEach((m) => untranslated.add(m));
+  write(`pt/${twin.path}`, stamp(html));
+});
+if (untranslated.size) throw new Error(`Add these to src/i18n/pt.mjs:\n${[...untranslated].join('\n')}`);
+
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'pt/'].flatMap((dir) => pages.filter((p) => !p.noindex).map((p) => `<url><loc>${site.url}${dir}${p.path === 'index.html' ? '' : p.path}</loc></url>`)).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
 write('.nojekyll', '');

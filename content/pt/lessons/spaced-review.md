@@ -12,7 +12,16 @@ Duas ideias da pesquisa sobre memória valem mais que uma gaveta cheia de cadern
 
 **Espaçamento.** Revisões funcionam melhor com um intervalo entre elas, e o intervalo pode crescer: um dia, três dias, uma semana, um mês.
 
-Uma boa recomendação é o [Anki](https://apps.ankiweb.net/), que combina os dois. Ele é grátis no computador e no Android, e no iPhone é pago. Qualquer outro aplicativo de flashcards também serve. Você vê uma pergunta, tenta responder e o app decide quando mostrar de novo. Cartões de papel em três caixas, "todo dia", "toda semana" e "todo mês", também funcionam.
+Em [uma revisão de 48 experimentos](https://doi.org/10.1111/lang.12479) sobre aprender uma segunda língua, espaçar a prática teve um efeito de médio a grande.
+
+### Onde entra o Anki
+O [Anki](https://apps.ankiweb.net/) é um aplicativo de flashcards que combina os dois. Ele não serve para decorar traduções. Ele traz de volta o que você já encontrou, perto da hora em que você esqueceria.
+
+1. Você vê a frente do cartão e tenta lembrar.
+2. Você vira e diz se foi fácil ou difícil.
+3. Cartões fáceis demoram mais para voltar. Os difíceis voltam logo.
+
+Ele é grátis no computador e no Android, e no iPhone é pago. Qualquer outro aplicativo de flashcards também serve, e cartões de papel em três caixas, "todo dia", "toda semana" e "todo mês", também funcionam.
 
 ### Como é um bom cartão
 Um modelo simples: na frente, uma frase natural em inglês. No verso, o que ela quer dizer em português.
@@ -23,10 +32,20 @@ Um modelo simples: na frente, uma frase natural em inglês. No verso, o que ela 
 | *I'll figure it out.* | Eu vou dar um jeito. |
 | *I'm looking forward to seeing you.* | Não vejo a hora de te ver. |
 
-Leia a frente, diga o que significa e só então vire o cartão para conferir. Deixe cada cartão com uma ou duas linhas e uma novidade só. Use frases de coisas que você viu ou leu, porque a lembrança da cena vem de graça.
+Leia a frente, diga o que significa e só então vire o cartão para conferir. Um bom cartão é:
+
+- **Útil.** Você consegue se imaginar dizendo ou ouvindo a frase nesta semana.
+- **Com contexto.** Uma frase inteira, não uma palavra solta.
+- **Curto.** Uma ou duas linhas, com uma novidade só.
+- **Natural.** Algo que as pessoas dizem de verdade, melhor ainda se veio de uma série, de um livro ou de uma conversa sua.
+
+Phrasal verbs, expressões comuns, collocations e estruturas de gramática cabem nesse modelo. Poucos cartões bons valem mais que milhares de que você não precisa.
 
 ### Escolha o seu jeito
 Este é um modelo, não uma regra. Você pode pôr o português na frente para treinar a fala, deixar uma lacuna na frase ou acrescentar áudio ou imagem. O melhor cartão é o que você continua revisando.
+
+### O que o Anki não faz
+Só com cartões você não fica fluente. Eles deixam as frases à mão, e você aprende a usá-las ouvindo, lendo e conversando. Deixe a revisão ser a parte pequena do seu dia.
 
 ## Why it matters
 Quase tudo que você estuda vai sumir se não reaparecer. Dez minutos de revisão inteligente protegem as horas gastas para achar aquelas palavras. A revisão também mostra, com honestidade, o que você sabe e o que só reconhece.
