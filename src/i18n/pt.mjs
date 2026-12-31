@@ -349,6 +349,10 @@ export const pt = {
   'For people who have studied English for a year or more, are around B# and feel stuck: why it happens, what matters now and a four-week plan.': 'Para quem estuda inglês há um ano ou mais, está por volta do B# e se sente parado: por que isso acontece, o que importa agora e um plano de quatro semanas.',
 
   // Terms
+  'Why this site exists': 'Por que este site existe',
+  'We don\'t sell anything': 'Não vendemos nada',
+  'The goal is to raise awareness of better ways to learn English, and to teach and guide anyone who wants to learn.': 'O objetivo é conscientizar sobre jeitos melhores de aprender inglês, ensinar e guiar quem quer aprender.',
+  'We don\'t sell anything. There are no courses, paid plans, ads, sponsored links or donation requests, and we don\'t ask for anything in return.': 'Não vendemos nada. Não há cursos, planos pagos, anúncios, links patrocinados nem pedidos de doação, e não pedimos nada em troca.',
   'Terms and privacy': 'Termos e privacidade',
   'Terms, copyright and privacy': 'Termos, direitos autorais e privacidade',
   'Where the content comes from and what happens to your data.': 'De onde vem o conteúdo e o que acontece com os seus dados.',
