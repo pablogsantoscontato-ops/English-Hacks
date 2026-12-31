@@ -6,7 +6,7 @@ summary: You don't learn a word once. You meet it many times, and each meeting a
 kind: idea
 before: 50 new words tonight
 after: 5 useful words, met again and again
-keywords: vocabulary, reading, frequency, word lists, retention
+keywords: vocabulary, most common words, percentage, reading, frequency, word lists, retention
 related: comprehensible-input, spaced-review, context-over-translation
 ---
 
@@ -19,6 +19,16 @@ Each step needs more encounters. So the real question isn't *how do I memorize t
 - **Volume.** Reading and listening to a lot of understandable material. Frequent words come back by themselves.
 - **Attention.** Noticing a word and wondering about it. Attention makes the next meeting count.
 - **Recall.** Pulling the word out of memory, by reviewing or by using it in speech and writing.
+
+### Start with what shows up most
+A small part of the language does most of the work. A [2006 study by Paul Nation](https://www.wgtn.ac.nz/__data/assets/pdf_file/0018/1626120/2006-How-large-a-vocab.pdf) measured how much of spoken English the most common word families cover. A family is a word and its relatives, such as *help, helps* and *helpful*.
+
+| You know | It covers |
+| 1,000 families | over 80% |
+| 2,000 families | about 89% |
+| 3,000 families | about 96%, with names |
+
+That's how much of the talk you'd recognize, not how much you'd understand. Even so, once most of the words are familiar, the context can help you with the others. So put useful words and phrases first, and leave the rare ones for later.
 
 ### Choose what deserves effort
 Give effort to a word if you've seen it at least twice, if you'd use it yourself, or if you couldn't follow the message without it. Let the rest pass. If it's important, it will be back.

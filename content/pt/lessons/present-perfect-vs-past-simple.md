@@ -14,6 +14,14 @@ O **present perfect** (`have` + particípio) liga o passado ao agora. Use quando
 - começou antes e continua valendo: *I've lived here for two years.*
 - o resultado importa agora: *I've lost my keys, so I can't get in.*
 
+### Para perguntar, inverta *have* e a pessoa
+| Afirmação | Pergunta |
+| You have eaten. | Have you eaten? |
+| She has left. | Has she left? |
+
+Para negar, acrescente *not*: `haven't` ou `hasn't`. *I haven't eaten.*
+
+### Cuidado com *for* e *since*
 O terceiro uso é o que exige atenção. O português usa o presente, "moro aqui há dois anos", mas o inglês diz `I've lived here for two years` ou `I've been living here for two years`.
 
 ## Why it matters

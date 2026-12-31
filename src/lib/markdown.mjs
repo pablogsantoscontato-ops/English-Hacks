@@ -14,9 +14,10 @@ export const inline = (s) =>
     .replace(/&quot;/g, '"')
     .replace(/`([^`]+)`/g, '<b class="term">$1</b>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
-export const plain = (s) => smart(s).replace(/[`*]/g, '');
+export const plain = (s) => smart(s).replace(/\[([^\]]+)\]\(https:[^)]+\)/g, '$1').replace(/[`*]/g, '');
 
 export const slugify = (s) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

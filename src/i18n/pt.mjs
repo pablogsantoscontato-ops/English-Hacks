@@ -364,6 +364,28 @@ export const pt = {
   "You've studied for a year or more and it seems you stopped improving. See what changes from here.": 'Você estuda há um ano ou mais e parece que parou de evoluir. Veja o que muda daqui para a frente.',
   'The verb': 'O verbo', 'Statements, questions and negatives': 'Afirmações, perguntas e negativas',
 
+  // Quick tests and useful words
+  'and': 'e', ', use': ', use', ', use -ing.': ', use -ing.', 'Anki': 'Anki',
+  "Practice now": "Pratique agora", "Hide exercise": "Ocultar exercício",
+  "Three questions, just for practice. Nothing is saved.": "Três perguntas, só para praticar. Nada fica salvo.",
+  "Start over": "Começar de novo",
+  "Liked a phrase? Keep it": "Gostou de uma frase? Guarde",
+  "Put the whole phrase on a flashcard and review it a little every day. Anki is a good choice, and any flashcard app works.": "Coloque a frase inteira em um flashcard e revise um pouco todo dia. O Anki é uma boa recomendação, e qualquer aplicativo de flashcards serve.",
+  "See how to make good cards": "Ver como fazer bons cartões",
+  "See what shows up most in conversation": "Ver o que mais aparece nas conversas",
+  "Learn first what shows up most": "Aprenda primeiro o que mais aparece",
+  "A small part of the vocabulary does most of the talking. Learn it inside useful phrases, and you'll recognize most of the words in a real conversation. For the rest, the context helps.": "Uma parte pequena do vocabulário faz a maior parte da conversa. Aprenda essa parte dentro de frases úteis e você vai reconhecer quase todas as palavras em uma conversa de verdade. No resto, o contexto ajuda.",
+  "To keep them, review with flashcards. Anki is a good choice, and any flashcard app works. Ten minutes a day is enough to start.": "Para não esquecer, revise com flashcards. O Anki é uma boa recomendação, e qualquer aplicativo de flashcards serve. Dez minutos por dia bastam para começar.",
+  "Choose the right words": "Escolher as palavras certas",
+  "Review with flashcards": "Revisar com flashcards",
+  "How much of a conversation the most common words cover": "Quanto de uma conversa as palavras mais comuns cobrem",
+  "over #%": "mais de #%",
+  "about #%": "cerca de #%",
+  "A family is a word and its relatives, such as": "Uma família é a palavra e suas parentes, como",
+  ". The last figure includes names. Recognizing a word isn't the same as understanding the whole message.": ". O último número inclui os nomes próprios. Reconhecer uma palavra não é o mesmo que entender a mensagem inteira.",
+  "Read the study by Paul Nation, #": "Ler o estudo de Paul Nation, de #",
+  "# word families": "# famílias de palavras",
+
   // Terms
   'Why this site exists': 'Por que este site existe',
   'We don\'t sell anything': 'Não vendemos nada',

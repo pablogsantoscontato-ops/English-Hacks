@@ -20,6 +20,8 @@ const PT = {
   'No English voice is installed on this device.': 'Nenhuma voz em inglês está instalada neste aparelho.',
   'Show translation': 'Mostrar tradução', 'Hide translation': 'Esconder tradução',
   'That’s right.': 'Isso mesmo.', 'Not this one. Try another answer.': 'Não é esta. Tente outra resposta.',
+  'Not this time. The right answer is marked.': 'Não foi desta vez. A resposta certa está marcada.', '{0} of {1} answered.': '{0} de {1} respondidas.', 'You got {0} of {1}.': 'Você acertou {0} de {1}.',
+  'Hide exercise': 'Ocultar exercício', 'Show exercise': 'Mostrar exercício',
   'Open all topics': 'Abrir todos os tópicos', 'Close all topics': 'Fechar todos os tópicos',
   'Open all answers': 'Abrir todas as respostas', 'Close all answers': 'Fechar todas as respostas',
 };

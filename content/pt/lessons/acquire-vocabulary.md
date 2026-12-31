@@ -15,6 +15,16 @@ Cada etapa exige mais encontros. Por isso, a pergunta certa não é "como eu dec
 - **Atenção.** Notar uma palavra e ficar curioso sobre ela. A atenção faz o próximo encontro valer mais.
 - **Recordação.** Puxar a palavra da memória, revisando ou usando na fala e na escrita.
 
+### Comece pelo que mais aparece
+Uma parte pequena da língua faz quase todo o trabalho. Um [estudo de Paul Nation, de 2006](https://www.wgtn.ac.nz/__data/assets/pdf_file/0018/1626120/2006-How-large-a-vocab.pdf), mediu quanto do inglês falado as famílias de palavras mais comuns cobrem. Uma família é a palavra e suas parentes, como *help, helps* e *helpful*.
+
+| Você conhece | Isso cobre |
+| 1.000 famílias | mais de 80% |
+| 2.000 famílias | cerca de 89% |
+| 3.000 famílias | cerca de 96%, com os nomes |
+
+Isso é quanto da conversa você reconheceria, não quanto entenderia. Mesmo assim, quando quase todas as palavras já são familiares, o contexto ajuda com as outras. Então comece pelas palavras e frases úteis e deixe as raras para depois.
+
 ### Escolha o que merece esforço
 Dedique esforço a uma palavra se você já a viu pelo menos duas vezes, se você mesmo a usaria ou se não conseguiu entender a mensagem sem ela. Deixe o resto passar. Se for importante, ela volta.
 

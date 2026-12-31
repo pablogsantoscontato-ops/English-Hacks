@@ -28,7 +28,7 @@ function rhythmDemo() {
 /** Someone who chose Portuguese gets it back when they return to the site's address. The EN link clears the choice. */
 const returnToPortuguese = `<script>try{if(localStorage.getItem('em:lang')==='"pt"'&&document.documentElement.lang==='en'&&document.referrer.indexOf(location.origin)!==0)location.replace('pt/index.html'+location.search+location.hash)}catch(e){}</script>`;
 
-export function homePage({ lessons, bySlug, methods, methodBySlug }) {
+export function homePage({ lang = 0, lessons, bySlug, methods, methodBySlug }) {
   const path = startPath.map((slug) => bySlug.get(slug));
   const count = (id) => lessons.filter((l) => l.category === id).length;
   const body = `
@@ -62,6 +62,14 @@ ${rhythmDemo()}
 <div class="section-head"><h2>What do you want to work on?</h2><p>Ten categories. Pick the one that bothers you most right now.</p></div>
 <ul class="cat-index">${categories.map((c) => `<li><a href="library.html?category=${c.id}">${categoryTile(c)}<span class="cat-text"><span class="cat-name">${esc(c.name)}</span><span class="cat-blurb">${esc(c.blurb)}</span></span><span class="cat-count">${count(c.id)} lessons</span></a></li>`).join('')}</ul>
 </section>
+
+<section class="section wrap" id="useful" data-reveal><div class="useful">
+<div class="useful-text"><h2>Learn first what shows up most</h2><p>A small part of the vocabulary does most of the talking. Learn it inside useful phrases, and you’ll recognize most of the words in a real conversation. For the rest, the context helps.</p>
+<p>To keep them, review with flashcards. Anki is a good choice, and any flashcard app works. Ten minutes a day is enough to start.</p>
+<div class="button-row"><a class="btn btn-primary" href="lessons/acquire-vocabulary.html">Choose the right words</a><a class="btn btn-quiet" href="lessons/spaced-review.html">Review with flashcards</a></div></div>
+<figure class="cover"><figcaption>How much of a conversation the most common words cover</figcaption><dl>${[['1,000', 81, 'over 80%'], ['2,000', 89, 'about 89%'], ['3,000', 96, 'about 96%']].map(([n, width, label]) => `<div><dt>${lang ? n.replace(',', '.') : n} word families</dt><dd><span class="cover-bar" aria-hidden="true"><span style="width:${width}%"></span></span><strong>${label}</strong></dd></div>`).join('')}</dl>
+<p class="cover-note">A family is a word and its relatives, such as <em>help</em> and <em>helpful</em>. The last figure includes names. Recognizing a word isn’t the same as understanding the whole message. <a href="https://www.wgtn.ac.nz/__data/assets/pdf_file/0018/1626120/2006-How-large-a-vocab.pdf" target="_blank" rel="noopener">Read the study by Paul Nation, 2006<span class="sr-only"> (opens in a new tab)</span></a></p></figure>
+</div></section>
 
 <section class="section section-tint" data-reveal><div class="wrap">
 <div class="section-head"><h2>Popular topics</h2><p>The questions almost every learner runs into sooner or later.</p></div>

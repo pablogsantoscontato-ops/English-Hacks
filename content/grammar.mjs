@@ -4,7 +4,7 @@
 export const inversion = [
   ['You `are` ready.', '`Are` you ready?'],
   ['She `can` drive.', '`Can` she drive?'],
-  ['They `have` left.', '`Have` they left?'],
+  ['You `have` seen it.', '`Have` you seen it?'],
   ['You like coffee.', '`Do` you like coffee?'],
 ];
 
@@ -36,8 +36,8 @@ export const stages = [
       note: ['For a promise or an offer on the spot, say `will`: *I’ll help you. I won’t forget.*', 'Para prometer ou oferecer algo na hora, diga `will`: *I’ll help you. I won’t forget.*'] },
     { id: 'present-perfect', title: ['Present perfect', '*Present perfect*'], use: ['What you’ve done, without saying when.', 'O que você já fez, sem dizer quando.'],
       forms: [['You`’ve` eaten.', 'Você já comeu.'], ['You `haven’t` eaten.', 'Você não comeu.'], ['`Have` you eaten?', 'Você já comeu?']],
-      phrases: [['I’ve never tried that.', 'Nunca experimentei isso.'], ['Have you seen my phone?', 'Você viu meu celular?'], ['I haven’t decided yet.', 'Ainda não decidi.']],
-      note: ['Great for starting a conversation: *Have you ever been to Rio?* If you say when, switch: *I went last year.*', 'Ótimo para puxar conversa: *Have you ever been to Rio?* Se disser quando, mude: *I went last year.*'], lesson: 'present-perfect-vs-past-simple' },
+      phrases: [['Have you ever been to Rio?', 'Você já foi ao Rio?'], ['Have you seen my phone?', 'Você viu meu celular?'], ['I haven’t decided yet.', 'Ainda não decidi.']],
+      note: ['To ask, `have` goes before the person: *You have seen it. Have you seen it?* With *he, she* and *it*, use `has`: *Has she called?* If you say when, switch: *I went last year.*', 'Para perguntar, `have` vai antes da pessoa: *You have seen it. Have you seen it?* Com *he, she* e *it*, use `has`: *Has she called?* Se disser quando, mude: *I went last year.*'], lesson: 'present-perfect-vs-past-simple' },
     { id: 'modals', title: ['Modal verbs: can, could, should, would, must, might', 'Verbos modais: *can, could, should, would, must, might*'], use: ['To ask, advise, or say what’s possible.', 'Para pedir, aconselhar ou dizer o que é possível.'],
       forms: [['You `can` help me.', 'Você pode me ajudar.'], ['You `can’t` help me.', 'Você não pode me ajudar.'], ['`Can` you help me?', 'Você pode me ajudar?']],
       phrases: [['Can I get a coffee, please?', 'Você me vê um café, por favor?'], ['You should try this.', 'Você deveria experimentar isto.'], ['I’d love to!', 'Eu adoraria!']],
@@ -82,8 +82,8 @@ export const stages = [
     { id: 'conditionals', title: ['Conditionals: zero, first, second', 'Condicionais: *zero, first, second*'], use: ['If this happens, that happens.', 'Se isto acontece, aquilo acontece.'],
       forms: [['If it rains, I `will` stay home.', 'Se chover, eu vou ficar em casa.'], ['If it rains, we `won’t` go.', 'Se chover, nós não vamos.'], ['What `would` you do if you won?', 'O que você faria se ganhasse?']],
       phrases: [['If you want, I can drive.', 'Se você quiser, eu dirijo.'], ['What if it rains?', 'E se chover?'], ['I’d go if I could.', 'Eu iria se pudesse.']],
-      table: [['Type', 'Pattern', 'Example'], ['zero: always true', 'if + present, present', 'If you heat ice, it melts.'], ['first: possible', 'if + present, will', 'If I have time, I’ll call.'], ['second: imagined', 'if + past, would', 'If I had time, I’d call.']],
-      note: ['The most useful one for daily talk is the first: *If you need anything, call me.*', 'O mais útil no dia a dia é o *first*: *If you need anything, call me.*'] },
+      table: [['Type', 'Pattern', 'Statement', 'Negative'], ['zero: always true', 'if + present, present', 'If I sleep well, I feel good.', 'If I don’t sleep well, I don’t feel good.'], ['first: possible', 'if + present, will', 'If I have time, I’ll call.', 'If I don’t have time, I won’t call.'], ['second: imagined', 'if + past, would', 'If I had time, I’d call.', 'If I didn’t have time, I wouldn’t call.']],
+      note: ['Start with the first, the most useful in daily talk. To ask, swap only in the half without `if`: *Will you call if you have time?*', 'Comece pelo *first*, o mais útil no dia a dia. Para perguntar, inverta só na metade sem `if`: *Will you call if you have time?*'] },
     { id: 'passive', title: ['Passive voice', 'Voz passiva'], use: ['When it doesn’t matter who did it.', 'Quando não importa quem fez.'],
       forms: [['The flight `was canceled`.', 'O voo foi cancelado.'], ['The flight `wasn’t canceled`.', 'O voo não foi cancelado.'], ['`Was` the flight `canceled`?', 'O voo foi cancelado?']],
       phrases: [['I was born in Brazil.', 'Eu nasci no Brasil.'], ['Is breakfast included?', 'O café da manhã está incluso?'], ['My card was declined.', 'Meu cartão foi recusado.']],

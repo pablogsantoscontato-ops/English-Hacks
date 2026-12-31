@@ -12,7 +12,7 @@ Duas ideias da pesquisa sobre memória valem mais que uma gaveta cheia de cadern
 
 **Espaçamento.** Revisões funcionam melhor com um intervalo entre elas, e o intervalo pode crescer: um dia, três dias, uma semana, um mês.
 
-Aplicativos como o Anki combinam os dois. Você vê uma pergunta, tenta responder e o app decide quando mostrar de novo. Cartões de papel em três caixas, "todo dia", "toda semana" e "todo mês", também funcionam.
+Uma boa recomendação é o [Anki](https://apps.ankiweb.net/), que combina os dois. Ele é grátis no computador e no Android, e no iPhone é pago. Qualquer outro aplicativo de flashcards também serve. Você vê uma pergunta, tenta responder e o app decide quando mostrar de novo. Cartões de papel em três caixas, "todo dia", "toda semana" e "todo mês", também funcionam.
 
 ### Como é um bom cartão
 | Cartão fraco | Cartão forte |

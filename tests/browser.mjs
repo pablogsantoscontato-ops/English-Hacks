@@ -184,6 +184,30 @@ const checks = {
     assert.equal(await p.locator('.topic[open]').count(), 20);
     await p.waitForFunction(() => document.querySelector('[data-faq-toggle]').textContent === 'Fechar todos os tópicos');
   },
+  async 'works: topic tests score, start over and store nothing'() {
+    const p = await open('pt/grammar.html#to-be');
+    const answer = (n, right) => p.locator('#to-be .drill-q').nth(n).locator(`[data-correct=${right}]`).first().click();
+    const stored = () => p.evaluate(() => JSON.stringify(localStorage));
+    const before = await stored();
+    await answer(0, true); await answer(1, false); await answer(2, true);
+    const score = p.locator('#to-be .drill-score');
+    assert.equal(await score.textContent(), 'Você acertou 2 de 3.');
+    assert.equal(await stored(), before);
+    await p.locator('#to-be [data-drill-again]').click();
+    assert.equal(await p.locator('#to-be .quiz-opt:disabled').count(), 0);
+    const hide = p.locator('#to-be [data-drill-hide]');
+    await hide.click();
+    assert.ok(await p.locator('#to-be .drill-body').isHidden());
+    assert.equal(await hide.textContent(), 'Mostrar exercício');
+    await hide.click();
+    await answer(0, false);
+    await p.locator('#to-be summary').click();
+    await p.waitForFunction(() => !document.querySelector('#to-be .quiz-opt:disabled'));
+    await p.locator('#to-be summary').click();
+    await answer(0, true);
+    await p.reload();
+    assert.equal(await p.locator('.quiz-opt:disabled').count(), 0);
+  },
   async 'library: key terms search with one tap and categories count the results'() {
     const p = await open('pt/library.html');
     const terms = p.locator('[data-term]');

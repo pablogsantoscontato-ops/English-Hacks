@@ -22,6 +22,14 @@ The **present perfect** (`have` + past participle) connects the past to now. Use
 - it started before and is still true: *I've lived here for two years.*
 - the result matters now: *I've lost my keys, so I can't get in.*
 
+### To ask, swap *have* and the person
+| Statement | Question |
+| You have eaten. | Have you eaten? |
+| She has left. | Has she left? |
+
+To deny, add *not*: `haven't` or `hasn't`. *I haven't eaten.*
+
+### Watch out for *for* and *since*
 That third use is the one to watch. Portuguese uses the present, *moro aqui há dois anos*, but English says `I've lived here for two years`, or `I've been living here for two years`.
 ## Why it matters
 Using `I live here for two years` confuses listeners because it sounds unfinished, or like a plan. Meanwhile, `I have seen him yesterday` sounds wrong right away, because the sentence says two opposite things: the time is open, and the time is closed.

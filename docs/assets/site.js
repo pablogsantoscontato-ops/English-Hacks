@@ -82,6 +82,8 @@ const PT = {
   'No English voice is installed on this device.': 'Nenhuma voz em inglês está instalada neste aparelho.',
   'Show translation': 'Mostrar tradução', 'Hide translation': 'Esconder tradução',
   'That’s right.': 'Isso mesmo.', 'Not this one. Try another answer.': 'Não é esta. Tente outra resposta.',
+  'Not this time. The right answer is marked.': 'Não foi desta vez. A resposta certa está marcada.', '{0} of {1} answered.': '{0} de {1} respondidas.', 'You got {0} of {1}.': 'Você acertou {0} de {1}.',
+  'Hide exercise': 'Ocultar exercício', 'Show exercise': 'Mostrar exercício',
   'Open all topics': 'Abrir todos os tópicos', 'Close all topics': 'Fechar todos os tópicos',
   'Open all answers': 'Abrir todas as respostas', 'Close all answers': 'Fechar todas as respostas',
 };
@@ -523,6 +525,61 @@ $$('[data-quiz]').forEach((quiz) => {
     }
   });
 });
+
+/* Grammar: three questions per topic. Nothing is stored, and closing the topic starts it over. */
+$$('[data-drill]').forEach((drill) => {
+  const questions = $$('.drill-q', drill);
+  const again = $('[data-drill-again]', drill);
+  const hide = $('[data-drill-hide]', drill);
+  hide.hidden = false;
+  hide.addEventListener('click', () => {
+    const open = $('.drill-body', drill).hidden;
+    $('.drill-body', drill).hidden = !open;
+    hide.setAttribute('aria-expanded', open);
+    hide.textContent = tr(open ? 'Hide exercise' : 'Show exercise');
+  });
+  const score = $('.drill-score', drill);
+  const reset = () => {
+    questions.forEach((q) => {
+      delete q.dataset.done;
+      $$('.quiz-opt', q).forEach((o) => { o.disabled = false; o.classList.remove('is-right', 'is-wrong'); });
+      $('.drill-why', q).hidden = true;
+      const gap = $('.gap', q);
+      gap.classList.remove('is-filled');
+      gap.replaceChildren(el('span', { className: 'sr-only', textContent: 'blank' }));
+    });
+    score.textContent = '';
+    again.hidden = true;
+  };
+  drill.addEventListener('click', (e) => {
+    const option = e.target.closest('.quiz-opt');
+    if (!option) return;
+    const q = option.closest('.drill-q');
+    const right = option.dataset.correct === 'true';
+    q.dataset.done = right;
+    $$('.quiz-opt', q).forEach((o) => { o.disabled = true; if (o.dataset.correct === 'true') o.classList.add('is-right'); });
+    if (!right) option.classList.add('is-wrong');
+    const gap = $('.gap', q);
+    gap.textContent = gap.dataset.answer;
+    gap.classList.add('is-filled');
+    $('.quiz-verdict', q).textContent = tr(right ? 'That’s right.' : 'Not this time. The right answer is marked.');
+    $('.drill-why', q).hidden = false;
+    const done = questions.filter((x) => x.dataset.done);
+    if (done.length < questions.length) {
+      score.textContent = `${$('.quiz-verdict', q).textContent} ${tr('{0} of {1} answered.', done.length, questions.length)}`;
+      questions.find((x) => !x.dataset.done).querySelector('.quiz-opt').focus({ preventScroll: true });
+    } else {
+      score.textContent = tr('You got {0} of {1}.', done.filter((x) => x.dataset.done === 'true').length, questions.length);
+      again.hidden = false;
+      again.focus({ preventScroll: true });
+    }
+  });
+  again.addEventListener('click', () => { reset(); $('.quiz-opt', drill).focus(); });
+  drill.closest('details').addEventListener('toggle', (e) => { if (!e.target.open) reset(); });
+});
+
+/* Coming back with the browser's Back button also starts every quiz over */
+addEventListener('pageshow', (e) => { if (e.persisted && $('.quiz-opt:disabled')) location.reload(); });
 
 /* Lesson: highlight the current section in the outline */
 const outline = $$('.toc-wide a');

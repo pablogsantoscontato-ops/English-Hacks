@@ -17,7 +17,7 @@ Two ideas from memory research are worth more than a drawer full of notebooks.
 
 **Spacing.** Reviews work better when there's a gap between them, and the gap can grow: one day, three days, a week, a month.
 
-Apps such as Anki combine both. You see a prompt, you try to answer, and the app decides when to show it again. Paper cards in three boxes labeled *daily*, *weekly* and *monthly* work too.
+A good choice is [Anki](https://apps.ankiweb.net/), which combines both. It's free on computers and Android, and the iPhone app is paid. Any other flashcard app works too. You see a prompt, you try to answer, and the app decides when to show it again. Paper cards in three boxes labeled *daily*, *weekly* and *monthly* work too.
 
 ### What a good card looks like
 | Weak card | Strong card |
