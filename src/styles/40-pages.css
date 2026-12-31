@@ -346,3 +346,6 @@ td:first-child { font-weight: 600; color: var(--ink); }
   .lesson-grid { display: block; }
   .prose { max-width: none; }
 }
+
+.credit-small a { color: var(--on-deep); }
+.terms section { scroll-margin-top: 6rem; }

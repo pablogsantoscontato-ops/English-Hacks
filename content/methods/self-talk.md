@@ -6,11 +6,11 @@ need: A private place and your voice
 line: Talk to yourself in English, out loud.
 summary: Practice speaking every day, even when there's nobody to talk to.
 lessons: narrate-your-day, stop-freezing, say-it-another-way
-study_title: The Production Effect: Delineation of a Phenomenon
-study_authors: Colin M. MacLeod, Nigel Gopie, Kathleen L. Hourihan, Karen R. Neary and Jason D. Ozubko
-study_source: Journal of Experimental Psychology: Learning, Memory, and Cognition, 2010
-study_url: https://pubmed.ncbi.nlm.nih.gov/20438265/
-study_finding: In a series of experiments, words read aloud were remembered better than words read silently in the same list.
+study_title: The effect of vocal production on vocabulary learning in a second language
+study_authors: Michal Icht and Yaniv Mama
+study_source: Language Teaching Research, 2022
+study_url: https://doi.org/10.1177/1362168819883894
+study_finding: Students learned new words in another language. They remembered the words they said aloud better than the ones they didn't, even a week later.
 study_note: It tested memory for single words, not conversation. It supports saying things aloud, which is one part of self-talk.
 ---
 

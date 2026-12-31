@@ -18,6 +18,7 @@ import { methodPage, methodsPage } from './src/pages/methods.mjs';
 import { pillarsPage } from './src/pages/pillars.mjs';
 import { afterB1Page } from './src/pages/after-b1.mjs';
 import { planPage } from './src/pages/plan.mjs';
+import { termsPage } from './src/pages/terms.mjs';
 import { summaryPage } from './src/pages/summary.mjs';
 import { aboutPage, faqPage, notFoundPage, settingsPage } from './src/pages/static.mjs';
 
@@ -33,7 +34,7 @@ const lessonData = loadLessons(join(here, 'content/lessons'));
 const data = { ...lessonData, ...loadMethods(join(here, 'content/methods'), lessonData.bySlug) };
 data.pillars = loadPillars(join(here, 'content/pillars'), data);
 const build = (data) => [
-  homePage(data), libraryPage(data), pillarsPage(data), methodsPage(data), planPage(data), afterB1Page(data), summaryPage(data), aboutPage(data), faqPage(data), settingsPage(), notFoundPage(),
+  homePage(data), libraryPage(data), pillarsPage(data), methodsPage(data), planPage(data), afterB1Page(data), summaryPage(data), aboutPage(data), termsPage(), faqPage(data), settingsPage(), notFoundPage(),
   ...data.lessons.map((l) => lessonPage(l, data)),
   ...data.methods.map((m) => methodPage(m, data)),
 ];
@@ -64,7 +65,7 @@ const searchIndex = (data, say) => `window.EM_INDEX=${JSON.stringify([...data.le
   s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: [...m.skills.map((s) => say(s.name)), m.englishTitle].join(' '), c: say('Learning method'), x: m.searchText,
 })), ...data.pillars.map((p) => ({
   s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: ['pillar pillars', p.englishTitle].join(' '), c: say('Pillar of learning'), x: p.searchText,
-})), { s: 'plan', u: 'plan.html', t: say('Study plan'), d: say('Six stages, about 40 minutes a day.'), k: 'plan schedule timeline cronograma plano estudo', c: say('Study plan'), x: '' }, { s: 'after-b1', u: 'after-b1.html', t: say('You finished the course. Now what?'), d: say('What matters when you’re around B1 and feel stuck.'), k: 'b1 b2 plateau stuck intermediate platô estagnado travado parado perdido curso evolução', c: say('Study plan'), x: '' }, { s: 'summary', u: 'summary.html', t: say('Summary'), d: say('The whole site on one page'), k: 'summary resumo cheat sheet', c: say('The whole site on one page'), x: '' }])};\n`;
+})), { s: 'plan', u: 'plan.html', t: say('Study plan'), d: say('Six stages, about 40 minutes a day.'), k: 'plan schedule timeline cronograma plano estudo', c: say('Study plan'), x: '' }, { s: 'after-b1', u: 'after-b1.html', t: say('You finished the course. Now what?'), d: say('What matters when you’re around B1 and feel stuck.'), k: 'b1 b2 plateau stuck intermediate platô estagnado travado parado perdido curso evolução', c: say('Study plan'), x: '' }, { s: 'terms', u: 'terms.html', t: say('Terms, copyright and privacy'), d: say('Where the content comes from and what happens to your data.'), k: 'terms copyright privacy legal termos direitos autorais privacidade lgpd', c: say('About'), x: '' }, { s: 'summary', u: 'summary.html', t: say('Summary'), d: say('The whole site on one page'), k: 'summary resumo cheat sheet', c: say('The whole site on one page'), x: '' }])};\n`;
 write('assets/search-index.js', searchIndex(data, (s) => s));
 write('assets/search-index.pt.js', searchIndex(dataPt, (s) => lookup(s) ?? s).replace(/\*/g, ''));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'pt/'].flatMap((dir) => pages.filter((p) => !p.noindex).map((p) => `<url><loc>${site.url}${dir}${p.path === 'index.html' ? '' : p.path}</loc></url>`)).join('\n')}\n</urlset>\n`);

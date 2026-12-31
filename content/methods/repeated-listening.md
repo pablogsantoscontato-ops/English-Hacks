@@ -6,11 +6,12 @@ need: A clip of one minute or less, with a transcript
 line: Play one short clip until every word is clear.
 summary: Go back to the same short clip and hear a little more each time.
 lessons: connected-speech, improve-listening, use-subtitles
-study_title: Does Repeated Exposure Affect Performance on an L2 Dictation Task Differently According to Proficiency Level?
-study_authors: Hideki Sakai
-study_source: Shinshu University Journal of Educational Research and Practice, 2013
-study_url: https://soar-ir.repo.nii.ac.jp/record/2283/files/EducationR06-02.pdf
-study_finding: 43 students wrote down what they heard. Hearing it again improved their scores by a large margin, at both the lower and the higher level.
+study_title: The Effects of Listening Support on the Listening Performance of EFL Learners
+study_authors: Anna Ching-Shyang Chang and John Read
+study_source: TESOL Quarterly, 2006
+study_url: https://doi.org/10.2307/40264527
+study_finding: The study compared four kinds of help in a listening test. Hearing the audio again was the second most effective, after getting information about the topic.
+study_note: It measured understanding in a test, not progress over months.
 ---
 
 ## What is it?

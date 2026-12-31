@@ -709,6 +709,9 @@ td:first-child { font-weight: 600; color: var(--ink); }
   .prose { max-width: none; }
 }
 
+.credit-small a { color: var(--on-deep); }
+.terms section { scroll-margin-top: 6rem; }
+
 /* Methods: built from the library, card and lesson styles */
 .page-intro { max-width: 42rem; color: var(--ink-2); }
 .card-line { padding: var(--s5) var(--s5) var(--s4); min-height: 6.5rem; display: grid; align-content: center; background: var(--sunken); font-size: var(--t-lg); line-height: 1.25; font-weight: 720; letter-spacing: -0.01em; text-wrap: balance; transition: background var(--base); }

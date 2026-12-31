@@ -4,7 +4,7 @@ time: 5 minutos por dia
 need: Um lugar reservado e a sua voz
 line: Fale com você mesmo em inglês, em voz alta.
 summary: Pratique a fala todo dia, mesmo quando não há com quem conversar.
-study_finding: Em uma série de experimentos, palavras lidas em voz alta foram mais lembradas do que palavras lidas em silêncio na mesma lista.
+study_finding: Estudantes aprenderam palavras novas em outra língua. Eles lembraram melhor das palavras que disseram em voz alta do que das outras, mesmo uma semana depois.
 study_note: O estudo testou a memória de palavras soltas, não conversa. Ele apoia dizer as coisas em voz alta, que é uma parte deste método.
 ---
 

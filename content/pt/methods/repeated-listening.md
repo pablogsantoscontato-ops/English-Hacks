@@ -4,7 +4,8 @@ time: 10 minutos por dia
 need: Um trecho de até um minuto, com transcrição
 line: Toque um trecho curto até cada palavra ficar clara.
 summary: Volte ao mesmo trecho curto e ouça um pouco mais a cada vez.
-study_finding: 43 estudantes escreveram o que ouviram. Ouvir de novo melhorou bastante as notas, no nível mais baixo e no mais alto.
+study_finding: O estudo comparou quatro tipos de ajuda em um teste de escuta. Ouvir o áudio de novo foi a segunda mais eficaz, atrás de receber informações sobre o assunto.
+study_note: Ele mediu a compreensão em um teste, não o progresso ao longo de meses.
 ---
 
 ## what

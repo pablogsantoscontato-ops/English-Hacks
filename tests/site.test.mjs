@@ -118,6 +118,16 @@ test('English examples on the Portuguese pages are marked for screen readers', (
   }
 });
 
+test('every method cites a study, and the privacy promises are true', () => {
+  for (const m of methods) assert.ok(m.study, `${m.slug} has no study`);
+  const code = readFileSync(join(DOCS, 'assets/site.js'), 'utf8');
+  assert.doesNotMatch(code, /document\.cookie|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/);
+  for (const [file, text] of html) {
+    assert.ok(text.includes('terms.html'), `${file} has no link to the terms`);
+    assert.doesNotMatch(text, /<(iframe|video|audio|embed)|<(script|img)[^>]+src="https?:|<link[^>]+rel="stylesheet"[^>]+href="https?:/, `${file} loads something from outside`);
+  }
+});
+
 test('the study plan has six stages of 40 minutes in both languages', () => {
   for (const file of ['plan.html', join('pt', 'plan.html')]) {
     const stages = html.get(file).split('class="pillar stage"').slice(1);
