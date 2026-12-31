@@ -30,7 +30,7 @@ const PATHS = [
   { title: 'I know the basics', text: 'You understand simple things, but you still get stuck when listening or speaking.', go: 'See the seven lessons',
     steps: [['#start', 'Seven lessons to start with'], ['methods.html', 'One method for two weeks'], ['plan.html', 'A one-year study plan']] },
   { title: 'Do you feel stuck?', text: 'You’ve studied for a year or more and it seems you stopped improving.', go: 'See what to change',
-    steps: [['after-b1.html', 'What changes after the course'], ['after-b1.html#first-month', 'A four-week plan'], ['pillars.html', 'The skill that needs attention']] },
+    steps: [['after-b1.html', 'What changes after the course'], ['after-b1.html#keep', 'What to keep doing'], ['after-b1.html#first-month', 'A four-week plan']] },
 ];
 /** The idea behind the site: contact with the language first, study as support. */
 const NATURAL = [

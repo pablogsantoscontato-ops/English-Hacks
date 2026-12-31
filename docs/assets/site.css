@@ -1075,6 +1075,9 @@ td:first-child { font-weight: 600; color: var(--ink); }
 .after-source .button-row .btn { margin-top: 0; }
 .after-source .button-row { margin-top: var(--s5); }
 
+#keep { scroll-margin-top: 6rem; }
+.keep-note { margin-top: var(--s5); padding: var(--s4) var(--s5); background: var(--brand-soft); border-radius: var(--r-md); line-height: 1.55; }
+
 /* Home: three starting points */
 .where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
 .where > li { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s3); padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }

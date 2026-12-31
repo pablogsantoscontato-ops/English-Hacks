@@ -11,6 +11,14 @@ const REASONS = [
   ['What you know is enough to get by', 'When simple phrases solve everything, nothing pushes you to use new ones. You get faster at the same English.'],
 ];
 
+const KEEP = [
+  ['Contact with English every day', 'Even ten minutes count. Choose something you like and can follow, not something that proves how much is missing.'],
+  ['Speaking, even with mistakes', 'Talk to someone or to yourself. If you stop speaking until you feel ready, that day tends not to come.'],
+  ['A short review', 'On a bad day, review what you already have and add nothing new. The phrases you know stay within reach.'],
+  ['Things you enjoy', 'Rewatch an episode or reread an easy text. Easy English is still practice, and it reminds you how much you understand.'],
+  ['The smallest version of your routine', 'If thirty minutes feel heavy, do five. Keeping the habit alive is easier than building it again.'],
+];
+
 const SHIFT_HEAD = ['Until now', 'From here on'];
 const SHIFT = [
   ['The course decided what came next', 'You choose, based on what you want to do in English'],
@@ -62,12 +70,15 @@ export function afterB1Page({ bySlug, methodBySlug }) {
 <div class="pillar-body"><div><h4>Why it matters now</h4><p>${esc(f.why)}</p></div><div class="pillar-how"><h4>What to do</h4><ul>${f.todo.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
 <div class="pillar-links"><div><h4>Methods that help</h4><ul class="link-list">${links(methodBySlug, f.methods, 'methods')}</ul></div><div><h4>Lessons to start with</h4><ul class="link-list">${links(bySlug, f.lessons, 'lessons')}</ul></div></div></div></section>`;
   const body = `<div class="wrap page-top">
-<header class="page-head"><h1>You finished the course. Now what?</h1><p class="lede">You’ve studied for a year or more, you’re around B1, and it feels like you stopped improving. You didn’t break anything. You’ve reached the point where the way you study has to change.</p><p class="page-intro">This page shows what matters from here on and gives you a simple place to start.</p><div class="button-row"><a class="btn btn-primary" href="#first-month">Go to the four-week plan</a><a class="btn btn-quiet" href="#stuck">Find where you’re stuck</a></div></header>
+<header class="page-head"><h1>You finished the course. Now what?</h1><p class="lede">You’ve studied for a year or more, you’re around B1, and it feels like you stopped improving. You didn’t break anything. You’ve reached the point where the way you study has to change.</p><p class="page-intro">This page shows what matters from here on and gives you a simple place to start.</p><div class="button-row"><a class="btn btn-primary" href="#first-month">Go to the four-week plan</a><a class="btn btn-quiet" href="#keep">What to keep doing</a><a class="btn btn-quiet" href="#stuck">Find where you’re stuck</a></div></header>
 </div>
 <section class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>Why it feels like you stopped</h2><p>It’s so common that it has a name: the intermediate plateau.</p></div>
 ${rows(REASONS)}
 <div class="research after-source"><h3>B1 doesn’t mean understanding everything</h3><p>In the European scale, someone at B1 understands the main points of clear speech about familiar topics. Getting lost in a movie or in a fast group conversation is expected at this level. It isn’t a sign that your course failed.</p><p class="research-note">Cambridge English estimates 150 to 200 more hours of guided study to go from B1 to B2.</p><div class="button-row">${outside(CEFR, 'See the European scale')}${outside(RICHARDS, 'Read about the plateau')}</div></div>
+<div class="section-head map-head" id="keep"><h2>What to keep doing, even when nothing seems to change</h2><p>Feeling stuck doesn’t mean you stopped learning. On those days, do less, but don’t drop these five things.</p></div>
+${rows(KEEP)}
+<p class="keep-note"><strong>What to avoid:</strong> starting over from zero, changing apps every week or waiting for motivation to come back. If you’re tired, rest for a day or two and return with the smallest step.</p>
 </div></section>
 <section class="section wrap"><div class="section-head"><h2>What changes now</h2><p>The course gave you the base. More of the same brings less and less, so the balance changes.</p></div>
 <div class="table-wrap"><table><thead><tr>${SHIFT_HEAD.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${SHIFT.map((r) => `<tr>${r.map((c, i) => `<td data-label="${SHIFT_HEAD[i]}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
