@@ -838,6 +838,12 @@ td:first-child { font-weight: 600; color: var(--ink); }
 .after-source .button-row .btn { margin-top: 0; }
 .after-source .button-row { margin-top: var(--s5); }
 
+/* Home: the two lessons for people starting out */
+.base-first { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4) var(--s6); margin-top: var(--s6); padding: var(--s5); background: var(--sunken); border-radius: var(--r-lg); }
+.base-first h3 { font-size: var(--t-lg); }
+.base-first p { color: var(--ink-2); }
+.base-first .button-row { margin-top: 0; }
+
 /*
  * Lift: titles, text and rows rise a little under the mouse. Only with a real mouse and full motion,
  * so phones and people who asked for less movement never see it.

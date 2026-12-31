@@ -27,7 +27,7 @@ function table(lines) {
   const [head, ...rows] = lines.map(cells);
   const th = head.map((c) => `<th scope="col">${inline(c) || '<span class="sr-only">Category</span>'}</th>`).join('');
   const body = rows
-    .map((r) => `<tr>${r.map((c, i) => `<td data-label="${esc(plain(head[i] || ''))}">${inline(c)}</td>`).join('')}</tr>`)
+    .map((r) => `<tr>${r.map((c, i) => `<td data-label="${esc(plain(head[i] || ''))}">${/[*`]/.test(c) ? `<span class="cell">${inline(c)}</span>` : inline(c)}</td>`).join('')}</tr>`)
     .join('');
   return `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(plain(head.filter(Boolean).join(', ')))}"><table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
 }

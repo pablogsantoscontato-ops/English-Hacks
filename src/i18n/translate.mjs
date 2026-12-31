@@ -65,7 +65,7 @@ export function translatePage(html, english) {
     // Already Portuguese, or the name of someone in a dialogue
     if (/lang="pt-BR"|data-label="Português"|class="who"/.test(parent?.tag) && lookup(core) === undefined) return text;
     // A table cell or a bold term that is the same on both pages is an English example.
-    if (/^(td|th|strong)$/.test(tag) && lookup(core) === undefined && known.has(keyOf(core))) return `${before}<span lang="en">${core}</span>${after}`;
+    if ((/^(td|th|strong)$/.test(tag) || /class="cell"/.test(parent?.tag)) && lookup(core) === undefined && known.has(keyOf(core))) return `${before}<span lang="en">${core}</span>${after}`;
     if (tag === 'title') return swap(core).replace(/\*/g, '');
     return before + starred(swap(core)) + after;
   }, (tag, name, skip) => {

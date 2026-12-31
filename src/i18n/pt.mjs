@@ -348,6 +348,9 @@ export const pt = {
   'After the course: what to do at B#': 'Depois do curso: o que fazer no B#',
   'For people who have studied English for a year or more, are around B# and feel stuck: why it happens, what matters now and a four-week plan.': 'Para quem estuda inglês há um ano ou mais, está por volta do B# e se sente parado: por que isso acontece, o que importa agora e um plano de quatro semanas.',
 
+  // The base
+  'New to English? Learn the base first': 'Está começando? Aprenda primeiro a base', 'Two short lessons, good up to level A#.': 'Duas lições curtas, que servem até o nível A#.', 'The verb': 'O verbo', 'Statements and questions': 'Afirmações e perguntas',
+
   // Terms
   'Why this site exists': 'Por que este site existe',
   'We don\'t sell anything': 'Não vendemos nada',

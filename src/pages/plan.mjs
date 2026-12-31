@@ -11,7 +11,7 @@ const STAGES = [
     goal: 'Greet people, introduce yourself and get used to showing up every day.',
     todo: ['Learn ten short greetings as whole phrases.', 'Listen to each one, then say it out loud with the speaker.', 'Choose a fixed time of day and protect it.'],
     say: [['Hi, I’m Ana. Nice to meet you.', 'Oi, eu sou a Ana. Prazer em conhecer você.'], ['How’s it going?', 'Tudo bem?'], ['Pretty good. How about you?', 'Tudo bem. E você?']],
-    methods: ['vocabulary-chunking', 'shadowing'], lessons: ['consistency', 'contractions', 'age-and-have'],
+    methods: ['vocabulary-chunking', 'shadowing'], lessons: ['verb-to-be', 'contractions', 'age-and-have', 'consistency'],
     ready: 'You can greet someone and say your name, your age and where you’re from without reading.',
   },
   {
@@ -19,7 +19,7 @@ const STAGES = [
     goal: 'Fill your ears with English you can mostly follow.',
     todo: ['Listen to short, easy audio or video with a clear topic.', 'Play the same piece again on another day.', 'Save three phrases a day and review them the next day.'],
     say: [['Could you say that again?', 'Você pode repetir?'], ['What does that mean?', 'O que isso quer dizer?'], ['I don’t get it.', 'Não entendi.']],
-    methods: ['comprehensible-input', 'repeated-listening', 'spaced-repetition'], lessons: ['comprehensible-input', 'use-subtitles', 'stop-translating'],
+    methods: ['comprehensible-input', 'repeated-listening', 'spaced-repetition'], lessons: ['statements-and-questions', 'comprehensible-input', 'use-subtitles', 'stop-translating'],
     ready: 'You get the main idea of an easy video the first time, even when you miss words.',
   },
   {

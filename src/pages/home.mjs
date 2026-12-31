@@ -47,6 +47,7 @@ ${rhythmDemo()}
 <section class="section wrap" id="start" data-reveal>
 <div class="section-head"><h2>Start with these seven</h2><p>Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.</p></div>
 <ol class="path">${path.map((l) => `<li data-lesson="${l.slug}"><a href="lessons/${l.slug}.html"><span class="path-title">${esc(smart(l.title))}</span><span class="path-sum">${esc(smart(l.summary))}</span></a><span class="path-meta">${l.minutes} min<span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></span></li>`).join('')}</ol>
+<div class="base-first"><div><h3>New to English? Learn the base first</h3><p>Two short lessons, good up to level A2.</p></div><div class="button-row"><a class="btn btn-quiet" href="lessons/verb-to-be.html"><span>The verb <span lang="en">to be</span></span></a><a class="btn btn-quiet" href="lessons/statements-and-questions.html">Statements and questions</a></div></div>
 <div class="button-row section-more"><a class="btn btn-quiet" href="plan.html">See a one-year study plan</a><a class="btn btn-quiet" href="after-b1.html">Do you feel stuck?</a></div>
 </section>
 

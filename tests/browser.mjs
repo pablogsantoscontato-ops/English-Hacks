@@ -235,7 +235,7 @@ const checks = {
     await p.waitForURL(/library/);
     await p.locator('.more-filters summary').tap();
     await p.locator('.filter-opt', { hasText: 'Beginner' }).tap();
-    await p.waitForFunction(() => document.querySelectorAll('#lib-grid .card:not([hidden])').length < 42);
+    await p.waitForFunction(() => document.querySelectorAll('#lib-grid .card:not([hidden])').length < 44);
   },
   async '404: styled at any depth, with working links'() {
     const p = await open('some/missing/page');
@@ -271,7 +271,7 @@ const checks = {
     const p = await open('pt/index.html');
     await p.locator('.main-nav a', { hasText: 'Resumo' }).click();
     await p.waitForURL('**/pt/summary.html');
-    assert.equal(await p.locator('.digest-list > li').count(), 42);
+    assert.equal(await p.locator('.digest-list > li').count(), 44);
     await p.locator('.toc-wide a', { hasText: 'Jeitos de estudar' }).click();
     await p.waitForFunction(() => { const r = document.querySelector('#study').getBoundingClientRect(); return r.top >= 0 && r.top < 300; });
     await p.evaluate(() => { window.print = () => { window.printed = true; }; });
