@@ -80,6 +80,26 @@ const checks = {
     await p.goto(`${url}index.html`);
     assert.equal(await p.locator('.card').first().evaluate((n) => getComputedStyle(n).transform), 'none');
   },
+  async 'lift: text rises under the mouse without flickering, and stays still with less motion'() {
+    const p = await open('pt/lessons/get.html');
+    const lifted = (sel) => p.locator(sel).first().evaluate((n) => getComputedStyle(n).translate);
+    for (const [sel, expected] of [['h1', '0px -5px'], ['#idea p', '0px -3px'], ['.examples li', '0px -3px'], ['.tips li', '0px -3px'], ['.claims > div', '0px -3px'], ['.pair-why', '0px -3px'], ['.card', '0px -5px']]) {
+      const target = p.locator(sel).first();
+      await target.scrollIntoViewIfNeeded();
+      await p.waitForTimeout(500);
+      // The very bottom edge is where a rising element could lose the pointer
+      const box = await target.boundingBox();
+      await p.mouse.move(box.x + 40, box.y + box.height - 1);
+      await p.waitForTimeout(400);
+      assert.equal(await lifted(sel), expected, sel);
+      await p.waitForTimeout(150);
+      assert.equal(await lifted(sel), expected, `${sel} flickers`);
+      await p.mouse.move(0, 0);
+    }
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    await p.locator('h1').hover();
+    assert.equal(await lifted('h1'), 'none');
+  },
   async 'library: search, filters, sorting, address and empty state'() {
     const p = await open('library.html');
     const total = await visibleCards(p);

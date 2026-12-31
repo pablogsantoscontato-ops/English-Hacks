@@ -1,0 +1,25 @@
+/*
+ * Lift: titles, text and rows rise a little under the mouse. Only with a real mouse and full motion,
+ * so phones and people who asked for less movement never see it.
+ */
+@media (hover: hover) and (pointer: fine) {
+  [data-motion='full'] :is(
+    main :is(h1, h2, h3, p, li:not(.pair)):not(:is(.card, .bench, .toc, .crumbs, form, dialog, .path, .cat-index, .examples, .together, .claims, .digest-list, .digest-top, .link-list) *),
+    main .faq-item h3,
+    main :is(.path, .cat-index, .examples, .digest-list, .digest-top, .link-list) > li,
+    main :is(.together, .claims) > div,
+    main .turn, .card, .footer-brand p, .footer-credit
+  ) {
+    transition: translate var(--base) var(--ease), opacity var(--slow) var(--ease), transform var(--slow) var(--ease), color var(--fast);
+    &:hover { translate: 0 var(--rise, -3px); }
+    /* Keeps the pointer on the element after it rises, so the edge doesn't flicker */
+    &:hover::after { content: ''; position: absolute; inset: 0 0 -5px; z-index: -1; }
+  }
+  main :is(h1, h2, h3), .card { --rise: -5px; }
+  [data-motion='full'] :is(.btn, .step, .quiz-opt):not(:disabled) { transition: translate var(--base) var(--ease), background var(--fast), border-color var(--fast), color var(--fast); }
+  [data-motion='full'] :is(.btn, .step, .quiz-opt):not(:disabled):hover { translate: 0 -2px; box-shadow: var(--shadow-2); }
+  .card { overflow: visible; }
+  .card > :first-child { border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }
+  [data-motion='full'] .card.card { transition: translate var(--base) var(--ease), box-shadow var(--base), border-color var(--base); }
+  [data-motion='full'] .card:hover { transform: none; }
+}
