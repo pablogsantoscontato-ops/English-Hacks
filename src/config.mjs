@@ -22,6 +22,7 @@ export const nav = [
 /** Footer pages. The ones marked `menu` are in the phone menu too. */
 export const footerNav = [
   { id: 'why', href: 'why-english.html', label: 'Why English?', menu: true },
+  { id: 'curiosities', href: 'curiosities.html', label: 'Curiosities', menu: true },
   { id: 'faq', href: 'faq.html', label: 'FAQ', menu: true },
   { id: 'after-b1', href: 'after-b1.html', label: 'Do you feel stuck?', menu: true },
   { id: 'about', href: 'about.html', label: 'About' },

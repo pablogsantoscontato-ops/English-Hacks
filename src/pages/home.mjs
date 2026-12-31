@@ -58,7 +58,7 @@ ${stressHeading('h1', '[Learn] the [Eng]lish [peo]ple [ac]tually [speak].', 'her
 <div class="hero-copy">
 <p class="lede">English squeezes some words and stretches others. It has favorite phrases, quiet rules and shortcuts nobody writes on the board. We explain them clearly, one short lesson at a time.</p>
 <div class="button-row"><a class="btn btn-primary" href="#where">See where to start</a><a class="btn btn-quiet" href="library.html">Explore the library</a></div>
-<p class="hero-fine">${lessons.length} lessons, free, no account needed. <a href="why-english.html">Why learn English?</a></p>
+<p class="hero-fine">${lessons.length} lessons, free, no account needed. <a href="why-english.html">Why learn English?</a> <a href="curiosities.html">Curiosities about languages</a></p>
 </div>
 ${rhythmDemo()}
 </div>

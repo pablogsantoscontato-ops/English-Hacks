@@ -159,7 +159,7 @@ const checks = {
   },
   async 'works: searches in both languages find the right page, even with a slip'() {
     const wanted = {
-      'pt/about.html': { 'verbo to be': 'verb-to-be', 'verbos modais': 'modal-verbs', modal: 'modal-verbs', should: 'modal-verbs', 'phrasal verb': 'phrasal-verbs', preposicao: 'grammar', 'preposições': 'grammar', 'falsos cognatos': 'false-friends', 'como fazer perguntas': 'statements-and-questions', 'tenho medo de falar': 'stop-freezing', 'legendas': 'use-subtitles', 'entender nativos falando rapido': 'connected-speech', schawdowing: 'shadowing', 'pronuncia do ed': 'ed-endings', 'diferença entre say e tell': 'say-tell-speak-talk', 'make ou do': 'make-vs-do', cronograma: 'plan', estagnado: 'after-b1', 'por que aprender ingles': 'why-english', carreira: 'why-english', 'modo escuro': 'settings', 'voz passiva': 'grammar', 'comparativos': 'grammar', 'pronomes': 'grammar', 'used to': 'grammar', 'inverter auxiliar': 'grammar', 'going to': 'grammar', "don't": 'do-and-does', 'contracoes': 'contractions', idade: 'age-and-have', 'forma negativa': 'statements-and-questions', 'present perfect': 'present-perfect-vs-past-simple' },
+      'pt/about.html': { 'verbo to be': 'verb-to-be', 'verbos modais': 'modal-verbs', modal: 'modal-verbs', should: 'modal-verbs', 'phrasal verb': 'phrasal-verbs', preposicao: 'grammar', 'preposições': 'grammar', 'falsos cognatos': 'false-friends', 'como fazer perguntas': 'statements-and-questions', 'tenho medo de falar': 'stop-freezing', 'legendas': 'use-subtitles', 'entender nativos falando rapido': 'connected-speech', schawdowing: 'shadowing', 'pronuncia do ed': 'ed-endings', 'diferença entre say e tell': 'say-tell-speak-talk', 'make ou do': 'make-vs-do', cronograma: 'plan', estagnado: 'after-b1', 'por que aprender ingles': 'why-english', carreira: 'why-english', curiosidades: 'curiosities', mitos: 'curiosities', 'modo escuro': 'settings', 'voz passiva': 'grammar', 'comparativos': 'grammar', 'pronomes': 'grammar', 'used to': 'grammar', 'inverter auxiliar': 'grammar', 'going to': 'grammar', "don't": 'do-and-does', 'contracoes': 'contractions', idade: 'age-and-have', 'forma negativa': 'statements-and-questions', 'present perfect': 'present-perfect-vs-past-simple' },
       'about.html': { 'modal verbs': 'modal-verbs', "isn't": 'verb-to-be', preposition: 'grammar', 'fast speech': 'connected-speech', colocations: 'collocations', 'say or tell': 'say-tell-speak-talk', 'false friends': 'false-friends', 'past tense': 'present-perfect-vs-past-simple' },
     };
     const wrong = [];
@@ -343,6 +343,28 @@ const checks = {
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await p.locator('.after-stuck a').first().click();
     await p.waitForURL('**/pt/methods/captioned-video.html');
+  },
+  async 'curiosities: every experiment answers, by keyboard too, and starts over'() {
+    const p = await open('pt/curiosities.html');
+    const zib = p.locator('[data-zib]');
+    assert.equal(await zib.locator('.zib-why').isVisible(), false);
+    await zib.locator('[data-correct=false]').first().click();
+    assert.ok(await zib.locator('.zib-again').isVisible());
+    await zib.locator('[data-correct=true]').click();
+    assert.ok(await zib.locator('.zib-why').isVisible());
+    assert.equal(await p.locator('.is-odd').count(), 20);
+    await p.locator('#share').focus();
+    for (const left of [10, 5, 2]) { await p.keyboard.press('ArrowRight'); assert.equal(await p.locator('.is-odd').count(), left); }
+    assert.equal(await p.locator('[data-share-now]').textContent(), '98%');
+    for (const card of await p.locator('.guess').all()) await card.locator('[data-guess=true]').click();
+    assert.equal(await p.locator('.guess-score').textContent(), 'Você acertou 4 de 8.');
+    assert.equal(await p.locator('.guess-why:visible').count(), 8);
+    await p.locator('[data-guess-again]').click();
+    assert.equal(await p.locator('.guess-why:visible').count(), 0);
+    await p.locator('.stress-line button', { hasText: 'money' }).click();
+    assert.equal(await p.locator('.stress-meaning').textContent(), 'Ela pegou outra coisa.');
+    await p.locator('.travelers summary').first().click();
+    assert.ok(await p.locator('.travelers details p').first().isVisible());
   },
   async 'summary: menu, outline, print button and learned marks'() {
     const p = await open('pt/index.html');
