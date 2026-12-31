@@ -11,72 +11,53 @@ related: do-and-does, polite-requests, statements-and-questions
 ---
 
 ## The idea
-A modal verb goes before another verb and changes the attitude of the sentence: you're able to do it, you ought to do it, or maybe you will.
+A modal goes before another verb and says if you can, should or might do it. The pattern never changes: **person + modal + basic verb**.
 
-| Modal | Main use | Example |
-| can | ability, permission | I can drive. |
-| could | past ability, polite requests | Could you help me? |
-| should | advice | You should rest. |
-| must | strong obligation, near certainty | You must be tired. |
-| may | formal permission, possibility | May I come in? |
-| might | possibility | It might rain. |
-| will | future, promises, offers | I'll call you. |
-| would | imagined situations, polite offers | I would love to go. |
-
-The pattern never changes: **person + modal + basic verb**. No -s, no `to` and no `do`: *She can swim. She can't swim. Can she swim?*
+| Modal | Negative | Main use |
+| can | can't | ability, permission |
+| could | couldn't | past ability |
+| should | shouldn't | advice |
+| must | must not | obligation |
+| may | may not | formal permission |
+| might | might not | possibility |
+| will | won't | future, promises |
+| would | wouldn't | imagined situations |
 
 ### The negative form
-Put `not` right after the modal: **person + modal + not + basic verb**. In conversation, most of them get shorter.
-
-| Negative | What it means | Example |
-| can't | not able, not allowed | I can't swim. |
-| couldn't | wasn't able | I couldn't sleep. |
-| shouldn't | not a good idea | You shouldn't drive tired. |
-| must not (mustn't) | forbidden | You must not smoke here. |
-| may not | formal: not allowed, or possibly not | You may not enter. |
-| might not | possibly not | I might not go. |
-| won't | refusal, or not in the future | I won't tell anyone. |
-| wouldn't | not in an imagined situation | I wouldn't do that. |
-
-Watch out for one pair: *You must not go* forbids it, but *You don't have to go* means it's optional. *May not* has no everyday short form, and people usually say *might not* in full too.
+Add `not` after the modal, without `do`: *I can't go. You shouldn't go. I might not go.* Watch out for one: *You must not go* forbids it. To say there's no need, use *You don't have to go*.
 ## Why it matters
-With the same verb you can say what you're able to do, what's a good idea and what's only a possibility. *I go*, *I should go* and *I might go* are three different messages.
+*I can go*, *I should go* and *I might go* are three different messages with the same verb.
 ## Examples
 - Can you hear me? = Você consegue me ouvir?
 - You should see a doctor. = Você deveria ir ao médico.
-- I might be late. = Talvez eu me atrase.
-- We have to leave now. = Temos que ir agora.
-- You must be Ana. = Você deve ser a Ana.
+- You shouldn't drive tired. = Você não deveria dirigir cansado.
+- I might not go. = Talvez eu não vá.
+- I couldn't sleep. = Não consegui dormir.
+- I won't tell anyone. = Não vou contar para ninguém.
 - Would you like some water? = Você quer um pouco de água?
 ## Right and wrong
 - He can speaks English. | He can speak English. | After a modal, the verb stays in its basic form.
 - You should to study. | You should study. | A modal goes straight to the verb, without *to*.
-- Do you can help me? | Can you help me? | Modals make questions on their own, without *do*.
+- I don't can go. | I can't go. | Modals make questions and negatives without *do*.
 ## In real life
 @ Planning a trip
 Leo: Can you come with us on Saturday?
 Ana: I might. I have to check with my boss first.
 Leo: You should bring a jacket. It could get cold.
-Ana: Good idea. I'll text you tonight.
-> *Can* asks, *might* leaves it open, *should* gives advice and *I'll* promises.
+> *Can* asks, *might* leaves it open and *should* gives advice.
 ## Make it stick
-- Use one verb with four modals: *I can go. I should go. I might go. I'll go.* Notice how the message changes.
-- Write three pieces of advice for a friend, starting with *You should*.
+- Use one verb with four modals: *I can go. I should go. I might go. I won't go.*
 - Learn *can't* with a clear, strong vowel, so nobody hears *can*.
 ## Common mistakes
 - Using *must* for every obligation. In American conversation, *have to* is more common: *I have to work tomorrow*.
-- Making the negative with *don't*, as in *I don't can go*. Say *I can't go*.
 - Putting two modals together, as in *I will can go*. Say *I'll be able to go*.
 ## How firm is this
 - rule: A modal is followed by the basic verb, without *to* and without -s.
-- rule: Modals make questions and negatives without *do*: *Can you? You shouldn't.*
-- preference: In American conversation, people usually choose *have to* over *must* for obligations.
 - context: *Have to* isn't a true modal. It takes -s and *do*: *She has to work. Do you have to go?*
 ## Check yourself
-Q: Which sentence gives advice correctly?
-- [ ] You should to rest.
-- [x] You should rest.
-- [ ] You shoulds rest.
-> After *should*, the verb comes right away, with no *to* and no -s.
+Q: Which sentence says there's no need to pay?
+- [ ] You must not pay.
+- [x] You don't have to pay.
+> *Must not* forbids it. *Don't have to* means it's optional.
 ## Remember this
-Person + modal + basic verb. No -s, no TO, no DO.
+Person + modal + basic verb. To deny, add NOT. No -s, no TO, no DO.

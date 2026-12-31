@@ -47,7 +47,7 @@ ${rhythmDemo()}
 <section class="section wrap" id="where" data-reveal>
 <div class="section-head"><h2>Where are you now?</h2><p>Choose the option that sounds like you. You can change it whenever you like.</p></div>
 <ul class="where">
-<li><h3>I’m starting out</h3><p>Learn the base first. Two short lessons, good up to level A2.</p><div class="where-links"><a href="lessons/verb-to-be.html">The verb <span lang="en">to be</span></a><a href="lessons/statements-and-questions.html">Statements and questions</a></div></li>
+<li><h3>I’m starting out</h3><p>Learn the base first. Two short lessons, good up to level A2.</p><div class="where-links"><a href="lessons/verb-to-be.html">The verb <span lang="en">to be</span></a><a href="lessons/statements-and-questions.html">Statements, questions and negatives</a></div></li>
 <li><h3>I know the basics</h3><p>Improve how you study and how you sound, or follow a route with a place for everything.</p><div class="where-links"><a href="#start">Seven lessons to start with</a><a href="plan.html">See a one-year study plan</a></div></li>
 <li><h3>Do you feel stuck?</h3><p>You’ve studied for a year or more and it seems you stopped improving. See what changes from here.</p><div class="where-links"><a href="after-b1.html">You finished the course. Now what?</a></div></li>
 </ul>

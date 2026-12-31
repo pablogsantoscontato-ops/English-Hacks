@@ -355,7 +355,7 @@ export const pt = {
   "I'm starting out": 'Estou começando', 'Learn the base first. Two short lessons, good up to level A#.': 'Aprenda primeiro a base. São duas lições curtas, que servem até o nível A#.',
   'I know the basics': 'Já sei o básico', 'Improve how you study and how you sound, or follow a route with a place for everything.': 'Melhore o jeito de estudar e de falar, ou siga um caminho já organizado.',
   "You've studied for a year or more and it seems you stopped improving. See what changes from here.": 'Você estuda há um ano ou mais e parece que parou de evoluir. Veja o que muda daqui para a frente.',
-  'The verb': 'O verbo', 'Statements and questions': 'Afirmações e perguntas',
+  'The verb': 'O verbo', 'Statements, questions and negatives': 'Afirmações, perguntas e negativas',
 
   // Terms
   'Why this site exists': 'Por que este site existe',

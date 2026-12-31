@@ -341,12 +341,12 @@ td:first-child { font-weight: 600; color: var(--ink); }
   .toc-narrow ol { columns: 1; }
 
   /* Three-column tables become stacked records instead of scrolling sideways */
-  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; }
-  .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .table-wrap tr { padding: var(--s3) var(--s4); }
-  .table-wrap tr + tr { border-top: 1px solid var(--line); }
-  .table-wrap td { padding: 0.15rem 0; border: 0; display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--s3); }
-  .table-wrap td::before { content: attr(data-label); font-weight: 500; color: var(--ink-2); font-size: var(--t-xs); line-height: 1.75; }
+  .table-wrap:not(.table-small) table, .table-wrap:not(.table-small) tbody, .table-wrap:not(.table-small) tr, .table-wrap:not(.table-small) td { display: block; }
+  .table-wrap:not(.table-small) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-wrap:not(.table-small) tr { padding: var(--s3) var(--s4); }
+  .table-wrap:not(.table-small) tr + tr { border-top: 1px solid var(--line); }
+  .table-wrap:not(.table-small) td { padding: 0.15rem 0; border: 0; display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--s3); }
+  .table-wrap:not(.table-small) td::before { content: attr(data-label); font-weight: 500; color: var(--ink-2); font-size: var(--t-xs); line-height: 1.75; }
 }
 @media (min-width: 100rem) { .wrap { max-width: 92rem; } .library .card-grid, .card-grid { gap: var(--s6); } }
 
@@ -364,3 +364,4 @@ td:first-child { font-weight: 600; color: var(--ink); }
   .key-terms button { flex: none; }
 }
 .library-filters { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 44rem) { .table-small :is(th, td) { padding: var(--s2) var(--s3); } }
