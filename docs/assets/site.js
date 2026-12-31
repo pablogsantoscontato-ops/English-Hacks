@@ -3,6 +3,7 @@
 /* Shared helpers */
 const EM = window.EM;
 const root = document.body.dataset.root;
+const assets = document.body.dataset.assets;
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const el = (tag, props = {}, ...kids) => {
@@ -23,7 +24,7 @@ function toast(message, undo) {
   ($('dialog[open]') || document.body).append(box);
   box.replaceChildren(el('span', { textContent: message }));
   if (undo) {
-    const button = el('button', { type: 'button', textContent: 'Undo' });
+    const button = el('button', { type: 'button', textContent: tr('Undo') });
     button.addEventListener('click', () => { undo(); box.classList.remove('is-on'); });
     box.append(button);
   }
@@ -34,6 +35,7 @@ function toast(message, undo) {
 
 /* The base element on the 404 page would send "#main" to the home page. */
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#main').focus(); $('#main').scrollIntoView(); });
+$('.to-top').addEventListener('click', (e) => { e.preventDefault(); scrollTo(0, 0); $('.logo').focus({ preventScroll: true }); });
 
 /* Dialogs: native focus trap and Escape, plus backdrop click and focus return */
 $$('[data-open]').forEach((opener) => {
@@ -55,8 +57,41 @@ $$('dialog').forEach((d) => {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   d.addEventListener('close', () => document.body.append($('#toast')));
 });
-const wide = matchMedia('(min-width: 52rem)');
+const wide = matchMedia('(min-width: 58rem)');
 wide.addEventListener?.('change', () => { if (wide.matches) $('#menu-dialog').close(); });
+
+/* Language: messages written by scripts, and the PT/EN link */
+const pt = document.documentElement.lang === 'pt-BR';
+const PT = {
+  'Undo': 'Desfazer',
+  'Switch to light mode': 'Mudar para o modo claro', 'Switch to dark mode': 'Mudar para o modo escuro',
+  'This browser is blocking storage, so settings will reset when you leave.': 'Este navegador bloqueia o armazenamento, então as configurações voltam ao padrão quando você sair.',
+  'Default settings restored.': 'Configurações padrão restauradas.',
+  'Learned': 'Aprendida', 'Mark as learned': 'Marcar como aprendida', 'Marked as learned.': 'Marcada como aprendida.', 'Moved back to not learned.': 'Voltou para não aprendida.',
+  'This browser is blocking storage, so progress can’t be saved.': 'Este navegador bloqueia o armazenamento, então o progresso não pode ser salvo.',
+  'You haven’t marked any lessons yet.': 'Você ainda não marcou nenhuma lição.',
+  'Cleared 1 learned lesson.': '1 lição voltou para não aprendida.', 'Cleared {0} learned lessons.': '{0} lições voltaram para não aprendidas.',
+  'Search didn’t load. Check your connection and try again.': 'A busca não carregou. Confira sua conexão e tente de novo.',
+  'Search in English or Portuguese.': 'Busque em português ou em inglês.',
+  'Nothing for “{0}”. Try a shorter word.': 'Nada para “{0}”. Tente uma palavra mais curta.',
+  'Top {0} of {1} results. Press Enter to open one.': 'Primeiros {0} de {1} resultados. Aperte Enter para abrir.',
+  '1 result': '1 resultado', '{0} results': '{0} resultados',
+  '1 lesson': '1 lição', '{0} lessons': '{0} lições', '1 method': '1 método', '{0} methods': '{0} métodos', '{0} for “{1}”': '{0} para “{1}”',
+  'Open a lesson and choose “Mark as learned” at the end. It will show up here.': 'Abra uma lição e escolha “Marcar como aprendida” no final. Ela vai aparecer aqui.',
+  'Try a shorter word, or remove a filter.': 'Tente uma palavra mais curta ou tire um filtro.',
+  'No English voice is installed on this device.': 'Nenhuma voz em inglês está instalada neste aparelho.',
+  'Show translation': 'Mostrar tradução', 'Hide translation': 'Esconder tradução',
+  'That’s right.': 'Isso mesmo.', 'Not this one. Try another answer.': 'Não é esta. Tente outra resposta.',
+  'Open all answers': 'Abrir todas as respostas', 'Close all answers': 'Fechar todas as respostas',
+};
+function tr(text, ...values) { return ((pt && PT[text]) || text).replace(/\{(\d)\}/g, (_, n) => values[n]); }
+const plural = (n, one, many) => tr(n === 1 ? one : many, n);
+
+$$('[data-lang]').forEach((link) => link.addEventListener('click', () => {
+  store.set('em:lang', link.dataset.lang);
+  // Keep the filters, the search and the section when the language changes.
+  link.href = link.href.split(/[?#]/)[0] + location.search + location.hash;
+}));
 
 /* Settings: one state object drives every control on the page */
 let settings = EM.read();
@@ -74,7 +109,7 @@ function syncControls() {
   });
   $$('[data-motion-note]').forEach((n) => { n.hidden = !(EM.motionQuery.matches && settings.motion === null); });
   const other = EM.theme(settings) === 'dark' ? 'light' : 'dark';
-  $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', `Switch to ${other} mode`));
+  $$('[data-theme-toggle]').forEach((b) => { b.title = tr(`Switch to ${other} mode`); b.setAttribute('aria-label', b.title); });
 }
 
 function update(patch, { save = true } = {}) {
@@ -84,7 +119,7 @@ function update(patch, { save = true } = {}) {
   const themeChanges = EM.theme(settings) !== before;
   if (themeChanges && EM.motion(settings) === 'full' && document.startViewTransition) document.startViewTransition(commit);
   else commit();
-  if (save && !store.set(EM.KEY, settings)) toast('This browser is blocking storage, so settings will reset when you leave.');
+  if (save && !store.set(EM.KEY, settings)) toast(tr('This browser is blocking storage, so settings will reset when you leave.'));
 }
 
 document.addEventListener('change', (e) => {
@@ -103,7 +138,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-reset-settings]')) {
     const previous = settings;
     update({ ...EM.defaults });
-    toast('Default settings restored.', () => update(previous));
+    toast(tr('Default settings restored.'), () => update(previous));
   }
 });
 [EM.darkQuery, EM.motionQuery].forEach((q) => q.addEventListener?.('change', () => update({}, { save: false })));
@@ -127,12 +162,12 @@ function paintProgress() {
   if (button) {
     const is = done.has($('[data-lesson-page]').dataset.lessonPage);
     button.setAttribute('aria-pressed', is);
-    $('span', button).textContent = is ? 'Learned' : 'Mark as learned';
+    $('span', button).textContent = tr(is ? 'Learned' : 'Mark as learned');
   }
   document.dispatchEvent(new Event('progress'));
 }
 function saveProgress(set) {
-  if (!store.set(PROGRESS, [...set])) toast('This browser is blocking storage, so progress can’t be saved.');
+  if (!store.set(PROGRESS, [...set])) toast(tr('This browser is blocking storage, so progress can’t be saved.'));
   paintProgress();
 }
 $('[data-mark-learned]')?.addEventListener('click', () => {
@@ -141,27 +176,27 @@ $('[data-mark-learned]')?.addEventListener('click', () => {
   const added = !done.delete(slug);
   if (added) done.add(slug);
   saveProgress(done);
-  toast(added ? 'Marked as learned.' : 'Moved back to not learned.');
+  toast(tr(added ? 'Marked as learned.' : 'Moved back to not learned.'));
 });
 $$('[data-clear-progress]').forEach((b) => b.addEventListener('click', () => {
   const previous = learned();
-  if (!previous.size) return toast('You haven’t marked any lessons yet.');
+  if (!previous.size) return toast(tr('You haven’t marked any lessons yet.'));
   saveProgress(new Set());
-  toast(`Cleared ${previous.size} learned ${previous.size === 1 ? 'lesson' : 'lessons'}.`, () => saveProgress(previous));
+  toast(plural(previous.size, 'Cleared 1 learned lesson.', 'Cleared {0} learned lessons.'), () => saveProgress(previous));
 }));
 window.addEventListener('storage', (e) => { if (e.key === PROGRESS) paintProgress(); });
 paintProgress();
 
 /* Search engine shared by the quick search dialog and the library */
 const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
-const STOP = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'in', 'is', 'how', 'vs', 'o', 'e', 'de']);
+const STOP = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'in', 'is', 'how', 'vs', 'o', 'e', 'de', 'da', 'um', 'uma', 'ou', 'que', 'para', 'com', 'como']);
 
 let indexReady;
 function loadIndex() {
   indexReady ??= new Promise((resolve, reject) => {
     const prepare = () => resolve(window.EM_INDEX.map((l) => ({ ...l, f: { t: fold(l.t), k: fold(l.k), c: fold(l.c), d: fold(l.d), x: fold(l.x) } })));
     if (window.EM_INDEX) return prepare();
-    const script = el('script', { src: `${root}assets/search-index.js`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
+    const script = el('script', { src: `${assets}assets/search-index${pt ? '.pt' : ''}.js`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
     document.head.append(script);
   });
   return indexReady;
@@ -210,13 +245,13 @@ function setActive(i) {
 }
 async function renderQuick() {
   let index;
-  try { index = await loadIndex(); } catch { quickStatus.textContent = 'Search didn’t load. Check your connection and try again.'; return; }
+  try { index = await loadIndex(); } catch { quickStatus.textContent = tr('Search didn’t load. Check your connection and try again.'); return; }
   const query = quickInput.value;
   const found = query.trim() ? search(index, query) : [];
   const shown = found.slice(0, 7);
-  quickStatus.textContent = !query.trim() ? 'Search in English or Portuguese.'
-    : !found.length ? `Nothing for “${query.trim()}”. Try a shorter word.`
-    : found.length > shown.length ? `Top ${shown.length} of ${found.length} results. Press Enter to open one.` : `${found.length} ${found.length === 1 ? 'result' : 'results'}`;
+  quickStatus.textContent = !query.trim() ? tr('Search in English or Portuguese.')
+    : !found.length ? tr('Nothing for “{0}”. Try a shorter word.', query.trim())
+    : found.length > shown.length ? tr('Top {0} of {1} results. Press Enter to open one.', shown.length, found.length) : plural(found.length, '1 result', '{0} results');
   quickList.replaceChildren(...shown.map((l, i) => {
     const option = el('a', { id: `qr-${i}`, role: 'option', tabIndex: -1, href: root + (l.u || `${l.s.includes('/') ? l.s : `lessons/${l.s}`}.html`) }, el('span', { className: 'qr-title', textContent: l.t }), el('span', { className: 'qr-cat', textContent: l.c }));
     option.addEventListener('mousemove', () => { if (active !== i) setActive(i); });
@@ -252,7 +287,7 @@ if (library) {
   const by = (key) => (a, b) => Number(a.dataset[key]) - Number(b.dataset[key]);
   const SORTS = {
     recommended: by('order'),
-    title: (a, b) => a.dataset.title.localeCompare(b.dataset.title, 'en'),
+    title: (a, b) => a.dataset.title.localeCompare(b.dataset.title, document.documentElement.lang),
     level: (a, b) => LEVELS.indexOf(a.dataset.level) - LEVELS.indexOf(b.dataset.level) || by('order')(a, b),
     short: (a, b) => by('minutes')(a, b) || by('order')(a, b),
   };
@@ -289,13 +324,14 @@ if (library) {
     if (turn > 1 && document.documentElement.dataset.motion === 'full') { grid.classList.remove('refresh'); void grid.offsetWidth; grid.classList.add('refresh'); }
 
     const filtered = state.q.trim() || state.category || state.level || state.progress;
-    count.textContent = `${shown.length} ${shown.length === 1 ? 'lesson' : 'lessons'}${state.q.trim() ? ` for “${state.q.trim()}”` : ''}`;
+    const total = plural(shown.length, '1 lesson', '{0} lessons');
+    count.textContent = state.q.trim() ? tr('{0} for “{1}”', total, state.q.trim()) : total;
     clear.disabled = !filtered;
     grid.hidden = !shown.length;
     empty.hidden = shown.length > 0;
-    $('#lib-empty-hint').textContent = state.progress === 'done' && !done.size
+    $('#lib-empty-hint').textContent = tr(state.progress === 'done' && !done.size
       ? 'Open a lesson and choose “Mark as learned” at the end. It will show up here.'
-      : 'Try a shorter word, or remove a filter.';
+      : 'Try a shorter word, or remove a filter.');
     const params = new URLSearchParams(FIELDS.filter((f) => state[f].trim() && !(f === 'sort' && state[f] === 'recommended')).map((f) => [f, state[f].trim()]));
     try { history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`); } catch { /* opened from disk */ }
   }
@@ -342,7 +378,8 @@ if (methodForm) {
     if (turn > 1 && document.documentElement.dataset.motion === 'full') { grid.classList.remove('refresh'); void grid.offsetWidth; grid.classList.add('refresh'); }
     grid.hidden = !shown.length;
     $('#met-empty').hidden = shown.length > 0;
-    $('#met-count').textContent = `${shown.length} ${shown.length === 1 ? 'method' : 'methods'}${query ? ` for “${query}”` : ''}`;
+    const total = plural(shown.length, '1 method', '{0} methods');
+    $('#met-count').textContent = query ? tr('{0} for “{1}”', total, query) : total;
     clear.disabled = !query && !skill.value;
     const params = new URLSearchParams([['q', query], ['skill', skill.value]].filter(([, v]) => v));
     try { history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`); } catch { /* opened from disk */ }
@@ -375,7 +412,7 @@ if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
     $$('.is-speaking').forEach((b) => b.classList.remove('is-speaking'));
     if (wasPlaying) return;
     const chosen = voice();
-    if (!chosen) return toast('No English voice is installed on this device.');
+    if (!chosen) return toast(tr('No English voice is installed on this device.'));
     const line = new SpeechSynthesisUtterance(text);
     line.voice = chosen;
     line.lang = chosen.lang;
@@ -413,7 +450,7 @@ if (bench) {
 $$('.reveal').forEach((b) => b.addEventListener('click', () => {
   const open = b.parentElement.classList.toggle('is-open');
   b.setAttribute('aria-expanded', open);
-  b.textContent = open ? 'Hide translation' : 'Show translation';
+  b.textContent = tr(open ? 'Hide translation' : 'Show translation');
 }));
 
 /* Quiz: try again until it's right */
@@ -427,9 +464,9 @@ $$('[data-quiz]').forEach((quiz) => {
     option.disabled = true;
     if (right) {
       $$('.quiz-opt', quiz).forEach((o) => { o.disabled = true; });
-      result.replaceChildren(el('p', { className: 'quiz-verdict', textContent: 'That’s right.' }), $('template', quiz).content.cloneNode(true));
+      result.replaceChildren(el('p', { className: 'quiz-verdict', textContent: tr('That’s right.') }), $('template', quiz).content.cloneNode(true));
     } else {
-      result.replaceChildren(el('p', { className: 'quiz-verdict', textContent: 'Not this one. Try another answer.' }));
+      result.replaceChildren(el('p', { className: 'quiz-verdict', textContent: tr('Not this one. Try another answer.') }));
       $('.quiz-opt:not(:disabled)', quiz)?.focus();
     }
   });
@@ -456,7 +493,7 @@ if (faqToggle) {
   const sync = () => {
     const open = all.every((d) => d.open);
     faqToggle.setAttribute('aria-pressed', open);
-    faqToggle.textContent = open ? 'Close all answers' : 'Open all answers';
+    faqToggle.textContent = tr(open ? 'Close all answers' : 'Open all answers');
   };
   faqToggle.addEventListener('click', () => { const open = !all.every((d) => d.open); all.forEach((d) => { d.open = open; }); });
   all.forEach((d) => d.addEventListener('toggle', sync));

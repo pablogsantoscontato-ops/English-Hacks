@@ -29,6 +29,11 @@
 .theme-toggle .icon { grid-area: 1 / 1; transition: transform var(--base) var(--ease), opacity var(--fast); }
 [data-theme='light'] .i-sun, [data-theme='dark'] .i-moon { opacity: 0; transform: rotate(-60deg) scale(0.6); }
 .only-narrow { display: none; }
+.lang { display: flex; margin-right: var(--s2); border: 1px solid var(--line-strong); border-radius: var(--r-md); font-size: var(--t-sm); font-weight: 700; }
+.lang > * { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.65rem; border-radius: calc(var(--r-md) - 1px); }
+.lang-now { background: var(--brand); color: var(--on-brand); }
+.lang a { color: var(--ink); text-decoration: none; }
+.lang a:hover { background: var(--sunken); }
 
 .site-footer { margin-top: auto; border-top: 1px solid var(--line); padding-block: var(--s7); font-size: var(--t-sm); color: var(--ink-2); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s6); align-items: start; }
@@ -37,6 +42,7 @@
 .site-footer nav a { color: var(--ink); text-decoration: none; padding-block: 0.65rem; }
 .site-footer nav a:hover { text-decoration: underline; }
 .footer-credit { justify-self: end; }
+.to-top { display: inline-flex; align-items: center; gap: var(--s2); min-height: 2.75rem; width: max-content; color: var(--ink); font-weight: 600; }
 
 .dialog { border: 0; padding: 0; margin: auto; color: var(--ink); background: var(--surface); box-shadow: var(--shadow-3); border-radius: var(--r-lg); max-width: calc(100vw - 2rem); opacity: 0; transition: opacity var(--base), transform var(--base) var(--ease), overlay var(--base) allow-discrete, display var(--base) allow-discrete; }
 .dialog[open] { opacity: 1; transform: none; }
@@ -82,15 +88,17 @@
   .dialog-settings { width: 100vw; max-width: none; border-radius: 0; }
 }
 /* The header folds by the room it has, so larger text folds it sooner */
-@container (max-width: 62rem) {
+@container (max-width: 68rem) {
   .search-trigger span, .search-trigger kbd { display: none; }
   .search-trigger { border: 0; background: none; margin: 0; width: 2.75rem; padding: 0; justify-content: center; }
 }
-@container (max-width: 52rem) {
+@container (max-width: 58rem) {
   .main-nav, .only-wide { display: none; }
   .only-narrow { display: inline-grid; }
 }
-/* Large text on a small phone: the mark stands in for the name */
+/* On a phone the name takes two lines and the mark steps aside */
 .site-header { container-type: inline-size; }
-@container (max-width: 18.5rem) { .site-header .logo span { display: none; } }
+@container (max-width: 25rem) { .site-header .logo { white-space: normal; line-height: 1.1; } .site-header .logo .mark { display: none; } .site-header .logo span { width: min-content; } .site-header .header-row { gap: var(--s2); } }
+/* With very large text, the switch keeps only the language you can change to */
+@container (max-width: 19rem) { .lang-now { display: none; } .lang { margin-right: 0; } .site-header .logo { font-size: var(--t-sm); } }
 @media (max-width: 23rem) { .logo { gap: var(--s2); font-size: var(--t-sm); } .header-row { gap: var(--s2); } }

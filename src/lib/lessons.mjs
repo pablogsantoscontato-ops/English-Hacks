@@ -37,6 +37,7 @@ function parseQuiz(text, seed) {
   const turn = [...seed].reduce((n, c) => n + c.charCodeAt(0), 0) % options.length;
   return {
     question: lines.find((l) => l.startsWith('Q: '))?.slice(3),
+    turn,
     options: [...options.slice(turn), ...options.slice(0, turn)],
     why: lines.filter((l) => l.startsWith('> ')).map((l) => l.slice(2)).join(' '),
   };

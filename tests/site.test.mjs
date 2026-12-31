@@ -96,3 +96,24 @@ test('no unparsed markup is left in the text', () => {
     assert.doesNotMatch(visible, /\*\*|`|undefined|\[object|\| /, file);
   }
 });
+
+test('every page exists in both languages and links to its twin', () => {
+  const english = files.filter((f) => !f.startsWith('pt'));
+  assert.equal(files.length, english.length * 2);
+  for (const f of english) {
+    const twin = html.get(join('pt', f));
+    assert.match(html.get(f), /<html lang="en"/, f);
+    assert.match(twin, /<html lang="pt-BR"/, f);
+    assert.ok(twin.includes('data-lang="en"') && html.get(f).includes('data-lang="pt"'), f);
+    const visible = twin.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(visible, /\*/, `${f}: a star is left in the text`);
+  }
+});
+
+test('English examples on the Portuguese pages are marked for screen readers', () => {
+  for (const l of lessons) {
+    const page = html.get(join('pt', 'lessons', `${l.slug}.html`));
+    assert.equal((page.match(/class="ex-en" lang="en"/g) || []).length, l.examples.length, l.slug);
+    assert.doesNotMatch(page, /<(em|b class="term")>/, l.slug);
+  }
+});

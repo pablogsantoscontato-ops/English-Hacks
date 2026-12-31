@@ -16,6 +16,8 @@
       try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
       Object.keys(EM.allowed).forEach(function (k) { if (EM.allowed[k].indexOf(saved[k]) > -1) out[k] = saved[k]; });
       if (EM.SCALES.indexOf(saved.scale) > -1) out.scale = saved.scale;
+      // Someone who asks the device for more contrast gets it here too, until they choose otherwise.
+      if (!saved.contrast && media('(prefers-contrast: more)').matches) out.contrast = 'high';
       return out;
     },
     theme: function (s) { return s.theme === 'system' ? (EM.darkQuery.matches ? 'dark' : 'light') : s.theme; },

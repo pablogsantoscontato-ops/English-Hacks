@@ -29,3 +29,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 @view-transition { navigation: auto; }
 ::view-transition-group(root) { animation-duration: 200ms; }
 [data-motion='none']::view-transition-group(*), [data-motion='none']::view-transition-old(*), [data-motion='none']::view-transition-new(*) { animation: none !important; }
+
+/* Windows contrast themes drop background colors, so what's selected needs a border or a system color */
+@media (forced-colors: active) {
+  .lang-now, .segmented input:checked + span, .choices input:checked + span, .filter-opt input:checked + span, .bench-switch [aria-pressed='true'], .bench-picks [aria-pressed='true'], .quick-results a[aria-selected='true'], .btn-primary { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .btn, .chip, .card, .quiz-opt, .icon-btn, .dialog, .toast { border: 1px solid ButtonText; }
+  .main-nav a[aria-current]::after { background: Highlight; }
+  .mark { fill: CanvasText; }
+}

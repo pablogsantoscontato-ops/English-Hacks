@@ -16,7 +16,7 @@ if (bench) {
 $$('.reveal').forEach((b) => b.addEventListener('click', () => {
   const open = b.parentElement.classList.toggle('is-open');
   b.setAttribute('aria-expanded', open);
-  b.textContent = open ? 'Hide translation' : 'Show translation';
+  b.textContent = tr(open ? 'Hide translation' : 'Show translation');
 }));
 
 /* Quiz: try again until it's right */
@@ -30,9 +30,9 @@ $$('[data-quiz]').forEach((quiz) => {
     option.disabled = true;
     if (right) {
       $$('.quiz-opt', quiz).forEach((o) => { o.disabled = true; });
-      result.replaceChildren(el('p', { className: 'quiz-verdict', textContent: 'That’s right.' }), $('template', quiz).content.cloneNode(true));
+      result.replaceChildren(el('p', { className: 'quiz-verdict', textContent: tr('That’s right.') }), $('template', quiz).content.cloneNode(true));
     } else {
-      result.replaceChildren(el('p', { className: 'quiz-verdict', textContent: 'Not this one. Try another answer.' }));
+      result.replaceChildren(el('p', { className: 'quiz-verdict', textContent: tr('Not this one. Try another answer.') }));
       $('.quiz-opt:not(:disabled)', quiz)?.focus();
     }
   });
@@ -59,7 +59,7 @@ if (faqToggle) {
   const sync = () => {
     const open = all.every((d) => d.open);
     faqToggle.setAttribute('aria-pressed', open);
-    faqToggle.textContent = open ? 'Close all answers' : 'Open all answers';
+    faqToggle.textContent = tr(open ? 'Close all answers' : 'Open all answers');
   };
   faqToggle.addEventListener('click', () => { const open = !all.every((d) => d.open); all.forEach((d) => { d.open = open; }); });
   all.forEach((d) => d.addEventListener('toggle', sync));

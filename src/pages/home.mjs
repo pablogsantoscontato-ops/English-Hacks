@@ -25,6 +25,9 @@ function rhythmDemo() {
 </section>`;
 }
 
+/** Someone who chose Portuguese gets it back when they return to the site's address. The EN link clears the choice. */
+const returnToPortuguese = `<script>try{if(localStorage.getItem('em:lang')==='"pt"'&&document.documentElement.lang==='en'&&document.referrer.indexOf(location.origin)!==0)location.replace('pt/index.html'+location.search+location.hash)}catch(e){}</script>`;
+
 export function homePage({ lessons, bySlug, methods, methodBySlug }) {
   const path = startPath.map((slug) => bySlug.get(slug));
   const count = (id) => lessons.filter((l) => l.category === id).length;
@@ -77,7 +80,7 @@ ${rhythmDemo()}
 </div>
 </section>`;
   return {
-    path: 'index.html', active: 'home', title: site.name, description: site.description, body, bodyClass: 'page-home',
+    path: 'index.html', active: 'home', title: site.name, description: site.description, body, head: returnToPortuguese, bodyClass: 'page-home',
     jsonLd: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, description: site.description, inLanguage: 'en' },
   };
 }

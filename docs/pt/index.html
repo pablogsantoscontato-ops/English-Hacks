@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function () {
+var KEY = 'em:settings';
+var root = document.documentElement;
+var media = function (q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; };
+var EM = (window.EM = {
+KEY: KEY,
+SCALES: [87.5, 100, 112.5, 125, 137.5, 150],
+defaults: { theme: 'system', scale: 100, motion: null, font: 'serif', contrast: 'standard', leading: 'comfortable', measure: 'comfortable', translations: 'show' },
+allowed: { theme: ['light', 'dark', 'system'], motion: ['full', 'reduced', 'none'], font: ['serif', 'sans'], contrast: ['soft', 'standard', 'high'], leading: ['compact', 'comfortable', 'relaxed'], measure: ['narrow', 'comfortable', 'wide'], translations: ['show', 'tap'] },
+darkQuery: media('(prefers-color-scheme: dark)'),
+motionQuery: media('(prefers-reduced-motion: reduce)'),
+read: function () {
+var out = Object.assign({}, EM.defaults), saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+Object.keys(EM.allowed).forEach(function (k) { if (EM.allowed[k].indexOf(saved[k]) > -1) out[k] = saved[k]; });
+if (EM.SCALES.indexOf(saved.scale) > -1) out.scale = saved.scale;
+if (!saved.contrast && media('(prefers-contrast: more)').matches) out.contrast = 'high';
+return out;
+},
+theme: function (s) { return s.theme === 'system' ? (EM.darkQuery.matches ? 'dark' : 'light') : s.theme; },
+motion: function (s) { return s.motion || (EM.motionQuery.matches ? 'reduced' : 'full'); },
+apply: function (s) {
+root.dataset.theme = EM.theme(s);
+root.dataset.motion = EM.motion(s);
+['font', 'contrast', 'leading', 'measure', 'translations'].forEach(function (k) { root.dataset[k] = s[k]; });
+root.style.setProperty('--scale', s.scale / 100);
+var tc = document.querySelector('meta[name="theme-color"]');
+if (tc) tc.content = root.dataset.theme === 'dark' ? '#0b1322' : '#f7f9fc';
+},
+});
+root.classList.add('js');
+EM.apply(EM.read());
+})();</script>
+<script>try{if(localStorage.getItem('em:lang')==='"pt"'&&document.documentElement.lang==='en'&&document.referrer.indexOf(location.origin)!==0)location.replace('pt/index.html'+location.search+location.hash)}catch(e){}</script>
+<title>English Mastery: aprenda o inglês que as pessoas realmente falam</title>
+<meta name="description" content="Uma biblioteca gratuita de lições claras e práticas sobre os padrões, os sons e os hábitos que fazem o inglês fazer sentido.">
+<link rel="canonical" href="https://pablogsantoscontato-ops.github.io/English-Hacks/pt/">
+<link rel="alternate" hreflang="en" href="https://pablogsantoscontato-ops.github.io/English-Hacks/">
+<link rel="alternate" hreflang="pt-BR" href="https://pablogsantoscontato-ops.github.io/English-Hacks/pt/">
+<link rel="alternate" hreflang="x-default" href="https://pablogsantoscontato-ops.github.io/English-Hacks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Mastery">
+<meta property="og:title" content="English Mastery: aprenda o inglês que as pessoas realmente falam">
+<meta property="og:description" content="Uma biblioteca gratuita de lições claras e práticas sobre os padrões, os sons e os hábitos que fazem o inglês fazer sentido.">
+<meta property="og:url" content="https://pablogsantoscontato-ops.github.io/English-Hacks/pt/">
+<meta property="og:image" content="https://pablogsantoscontato-ops.github.io/English-Hacks/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f9fc">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"English Mastery","url":"https://pablogsantoscontato-ops.github.io/English-Hacks/pt/","description":"Uma biblioteca gratuita de lições claras e práticas sobre os padrões, os sons e os hábitos que fazem o inglês fazer sentido.","inLanguage":"pt-BR"}</script>
+</head>
+<body id="top" class="page-home" data-root="" data-assets="../">
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+<header class="site-header"><div class="wrap header-row">
+<a class="logo" href="index.html" aria-label="English Mastery, página inicial"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a>
+<nav class="main-nav" aria-label="Principal"><a href="library.html">Biblioteca</a><a href="pillars.html">Pilares</a><a href="methods.html">Métodos</a><a href="about.html">Sobre</a><a href="faq.html">Dúvidas</a></nav>
+<div class="header-tools">
+<div class="lang" role="group" aria-label="Idioma">
+<a href="../index.html" lang="en" hreflang="en" data-lang="en" aria-label="EN: Read this page in English" title="Read this page in English">EN</a><span class="lang-now" lang="pt-BR" aria-current="true"><span aria-hidden="true">PT</span><span class="sr-only">Português</span></span>
+</div>
+<button type="button" class="search-trigger" data-open="search-dialog" aria-label="Buscar no site" title="Buscar no site" aria-keyshortcuts="/"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span>Buscar no site</span><kbd aria-hidden="true">/</kbd></button>
+<button type="button" class="icon-btn only-wide theme-toggle" data-theme-toggle aria-label="Trocar o tema" title="Trocar o tema"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button>
+<a class="icon-btn only-wide" href="settings.html" data-open="settings-dialog" aria-label="Configurações" title="Configurações"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /></svg></a>
+<button type="button" class="icon-btn only-narrow" data-open="menu-dialog" aria-label="Abrir o menu" title="Abrir o menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1">
+<section class="hero wrap">
+<h1 class="stress">Aprenda o inglês que as pessoas realmente falam.</h1>
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="lede">O inglês espreme algumas palavras e estica outras. Tem frases favoritas, regras discretas e atalhos que ninguém escreve no quadro. A gente explica tudo com clareza, uma lição curta de cada vez.</p>
+<div class="button-row"><a class="btn btn-primary" href="library.html">Explorar a biblioteca</a><a class="btn btn-quiet" href="#start">Ver por onde começar</a></div>
+<p class="hero-fine">42 lições, de graça e sem criar conta.</p>
+</div>
+<section class="bench" data-mode="paper" aria-label="Ouça o ritmo de uma frase">
+<div class="bench-bar">
+<div class="bench-switch" role="group" aria-label="Como ver a frase"><button type="button" aria-pressed="true" data-bench-mode="paper">No papel</button><button type="button" aria-pressed="false" data-bench-mode="loud">Em voz alta</button></div>
+<button type="button" class="bench-listen" data-bench-listen hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg><span>Ouvir</span></button>
+</div>
+<div class="bench-stage" aria-live="polite"><div class="bench-panel" id="bench-0" data-speak-text="What are you going to do?">
+<p class="bench-line" lang="en"><span class="tok"><span class="tok-paper">What </span><span class="tok-loud">Whad </span></span><wbr><span class="tok tok-join"><span class="tok-paper">are </span><span class="tok-loud">da </span></span><wbr><span class="tok tok-join"><span class="tok-paper">you </span><span class="tok-loud">ya </span></span><wbr><span class="tok"><span class="tok-paper">going to </span><span class="tok-loud">gonna </span></span><wbr><span class="tok tok-strong"><span class="tok-paper">do? </span><span class="tok-loud">do? </span></span></p>
+<p class="bench-note"><span>“What are you” vira uma palavra só, “going to” encolhe para “gonna”, e só “do” ganha tempo de verdade.</span> <a href="lessons/connected-speech.html">Veja como funciona</a></p>
+</div><div class="bench-panel" id="bench-1" hidden data-speak-text="I should have told him.">
+<p class="bench-line" lang="en"><span class="tok"><span class="tok-paper">I </span><span class="tok-loud">I </span></span><wbr><span class="tok"><span class="tok-paper">should </span><span class="tok-loud">should </span></span><wbr><span class="tok tok-join"><span class="tok-paper">have </span><span class="tok-loud">a </span></span><wbr><span class="tok tok-strong"><span class="tok-paper">told </span><span class="tok-loud">told </span></span><wbr><span class="tok"><span class="tok-paper">him. </span><span class="tok-loud">’im. </span></span></p>
+<p class="bench-note"><span>“Should have” vira “shoulda”, e “him” perde o H. A mensagem se apoia em “told”.</span> <a href="lessons/connected-speech.html">Veja como funciona</a></p>
+</div><div class="bench-panel" id="bench-2" hidden data-speak-text="Did you eat yet?">
+<p class="bench-line" lang="en"><span class="tok"><span class="tok-paper">Did </span><span class="tok-loud">Did </span></span><wbr><span class="tok tok-join"><span class="tok-paper">you </span><span class="tok-loud">ja </span></span><wbr><span class="tok tok-strong"><span class="tok-paper">eat </span><span class="tok-loud">eat </span></span><wbr><span class="tok"><span class="tok-paper">yet? </span><span class="tok-loud">yet? </span></span></p>
+<p class="bench-note"><span>“Did you” se funde em “didja”. Na fala bem relaxada, dá até para ouvir “jeet yet?”</span> <a href="lessons/contractions.html">Veja como funciona</a></p>
+</div><div class="bench-panel" id="bench-3" hidden data-speak-text="I want to get a cup of coffee.">
+<p class="bench-line" lang="en"><span class="tok"><span class="tok-paper">I </span><span class="tok-loud">I </span></span><wbr><span class="tok"><span class="tok-paper">want </span><span class="tok-loud">wan </span></span><wbr><span class="tok tok-join"><span class="tok-paper">to </span><span class="tok-loud">na </span></span><wbr><span class="tok"><span class="tok-paper">get </span><span class="tok-loud">get </span></span><wbr><span class="tok"><span class="tok-paper">a </span><span class="tok-loud">a </span></span><wbr><span class="tok tok-strong"><span class="tok-paper">cup </span><span class="tok-loud">cup </span></span><wbr><span class="tok tok-join"><span class="tok-paper">of </span><span class="tok-loud">pa </span></span><wbr><span class="tok tok-strong"><span class="tok-paper">coffee. </span><span class="tok-loud">coffee. </span></span></p>
+<p class="bench-note"><span>“A cup of” vira “a cuppa”. Toda palavrinha relaxa na mesma vogal preguiçosa.</span> <a href="lessons/schwa.html">Veja como funciona</a></p>
+</div></div>
+<div class="bench-picks" role="group" aria-label="Escolha uma frase"><button type="button" aria-pressed="true" data-bench-pick="0">Fazendo planos</button><button type="button" aria-pressed="false" data-bench-pick="1">Arrependimentos</button><button type="button" aria-pressed="false" data-bench-pick="2">Almoço</button><button type="button" aria-pressed="false" data-bench-pick="3">Café</button></div>
+</section>
+</div>
+</section>
+
+<section class="section wrap" id="start" data-reveal>
+<div class="section-head"><h2>Comece por estas sete</h2><p>Recomendadas para quem está chegando, nesta ordem. As primeiras mudam como você estuda. As outras mudam como você soa.</p></div>
+<ol class="path"><li data-lesson="stop-translating"><a href="lessons/stop-translating.html"><span class="path-title">Pare de traduzir tudo na cabeça</span><span class="path-sum">Traduzir acrescenta uma etapa a cada frase. Veja como ligar o inglês direto ao significado.</span></a><span class="path-meta">4 min<span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></span></li><li data-lesson="understanding-beats-translating"><a href="lessons/understanding-beats-translating.html"><span class="path-title">Por que entender importa mais que traduzir</span><span class="path-sum">Dá para traduzir cada palavra e perder a mensagem. Também dá para perder três palavras e entender tudo.</span></a><span class="path-meta">4 min<span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></span></li><li data-lesson="comprehensible-input"><a href="lessons/comprehensible-input.html"><span class="path-title">Como usar input compreensível de verdade</span><span class="path-sum">Você cresce ao entender mensagens um pouco acima do seu nível. Veja como encontrá-las e o que fazer com elas.</span></a><span class="path-meta">4 min<span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></span></li><li data-lesson="learn-phrases"><a href="lessons/learn-phrases.html"><span class="path-title">Aprenda frases, não só palavras soltas</span><span class="path-sum">Quem é fluente não monta cada frase do zero. Reaproveita peças prontas, e você também pode.</span></a><span class="path-meta">4 min<span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></span></li><li data-lesson="contractions"><a href="lessons/contractions.html"><span class="path-title">Por que nativos usam contrações</span><span class="path-sum"><span lang="en">I’m</span>, <span lang="en">don’t</span> e <span lang="en">we’ll</span> não são preguiça nem erro. São o som padrão do inglês falado.</span></a><span class="path-meta">3 min<span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></span></li><li data-lesson="stop-freezing"><a href="lessons/stop-freezing.html"><span class="path-title">Como parar de travar ao falar inglês</span><span class="path-sum">Sua mente fica em branco porque está fazendo cinco trabalhos ao mesmo tempo. Dê menos trabalhos e um jeito de ganhar tempo.</span></a><span class="path-meta">4 min<span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></span></li><li data-lesson="consistency"><a href="lessons/consistency.html"><span class="path-title">Por que constância vence estudo intenso de vez em quando</span><span class="path-sum">Vinte minutos por dia levam você mais longe que um domingo heroico. A memória funciona com visitas repetidas.</span></a><span class="path-meta">4 min<span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></span></li></ol>
+</section>
+
+<section class="section section-tint" data-reveal><div class="wrap">
+<div class="section-head"><h2>Temas populares</h2><p>As dúvidas que quase todo estudante encontra mais cedo ou mais tarde.</p></div>
+<div class="card-grid"><article class="card" data-lesson="get" data-category="vocabulary" data-level="Intermediate" data-minutes="4" data-order="0" data-title="Como usar GET com naturalidade">
+<dl class="specimen specimen-natural ">
+<div class="sp-before"><dt>Livro</dt><dd lang="en">I received your message when I arrived home.</dd></div>
+<div class="sp-after"><dt>Dia a dia</dt><dd lang="en">I got your message when I got home.</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="lessons/get.html">Como usar GET com naturalidade</a></h3>
+<p class="card-summary">Um verbo pequeno cobre receber, chegar, ficar e entender. A palavra seguinte diz qual é.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><span class="card-cat">Vocabulário e expressões</span><span class="card-facts">Intermediário, 4 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></div>
+</div>
+</article><article class="card" data-lesson="say-tell-speak-talk" data-category="vocabulary" data-level="Beginner" data-minutes="4" data-order="0" data-title="A diferença entre SAY, TELL, SPEAK e TALK">
+<dl class="specimen specimen-fix ">
+<div class="sp-before"><dt>Evite</dt><dd lang="en">She said me the truth.</dd></div>
+<div class="sp-after"><dt>Melhor</dt><dd lang="en">She told me the truth.</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="lessons/say-tell-speak-talk.html">A diferença entre SAY, TELL, SPEAK e TALK</a></h3>
+<p class="card-summary">O português resolve com “falar” e “dizer”. O inglês separa pelo que vem depois.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><span class="card-cat">Vocabulário e expressões</span><span class="card-facts">Iniciante, 4 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></div>
+</div>
+</article><article class="card" data-lesson="textbook-english" data-category="natural" data-level="Intermediate" data-minutes="4" data-order="0" data-title="Pare de usar inglês de livro no dia a dia">
+<dl class="specimen specimen-natural ">
+<div class="sp-before"><dt>Livro</dt><dd lang="en">How do you do? I am very pleased to meet you.</dd></div>
+<div class="sp-after"><dt>Dia a dia</dt><dd lang="en">Hey, nice to meet you.</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="lessons/textbook-english.html">Pare de usar inglês de livro no dia a dia</a></h3>
+<p class="card-summary">As frases que você aprendeu não estão erradas. Só estão de terno em um churrasco.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span class="card-cat">Fale com mais naturalidade</span><span class="card-facts">Intermediário, 4 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></div>
+</div>
+</article><article class="card" data-lesson="present-perfect-vs-past-simple" data-category="grammar" data-level="Intermediate" data-minutes="4" data-order="0" data-title="Present perfect ou past simple?">
+<dl class="specimen specimen-fix ">
+<div class="sp-before"><dt>Evite</dt><dd lang="en">I have seen her yesterday.</dd></div>
+<div class="sp-after"><dt>Melhor</dt><dd lang="en">I saw her yesterday.</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="lessons/present-perfect-vs-past-simple.html">Present perfect ou past simple?</a></h3>
+<p class="card-summary">A escolha não depende de quão recente foi. Depende de você citar ou não um tempo encerrado.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></svg></span><span class="card-cat">Gramática que realmente importa</span><span class="card-facts">Intermediário, 4 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></div>
+</div>
+</article><article class="card" data-lesson="phrasal-verbs" data-category="phrasal" data-level="Intermediate" data-minutes="4" data-order="0" data-title="Como os phrasal verbs realmente funcionam">
+<dl class="specimen specimen-natural ">
+<div class="sp-before"><dt>Livro</dt><dd lang="en">I discovered the answer.</dd></div>
+<div class="sp-after"><dt>Dia a dia</dt><dd lang="en">I figured out the answer.</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="lessons/phrasal-verbs.html">Como os phrasal verbs realmente funcionam</a></h3>
+<p class="card-summary">A palavrinha não é aleatória. <span lang="en">Up, out, off</span> e <span lang="en">on</span> carregam ideias que se repetem em centenas de verbos.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /> <rect x="14" y="2" width="8" height="8" rx="1" /></svg></span><span class="card-cat">Phrasal verbs e collocations</span><span class="card-facts">Intermediário, 4 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></div>
+</div>
+</article><article class="card" data-lesson="age-and-have" data-category="mistakes" data-level="Beginner" data-minutes="4" data-order="0" data-title="Pare de dizer *I have 25 years*">
+<dl class="specimen specimen-fix ">
+<div class="sp-before"><dt>Evite</dt><dd lang="en">I have 25 years.</dd></div>
+<div class="sp-after"><dt>Melhor</dt><dd lang="en">I’m 25.</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="lessons/age-and-have.html">Pare de dizer <span lang="en">I have 25 years</span></a></h3>
+<p class="card-summary">Em português a gente tem fome, medo e anos. Em inglês a gente é ou está. Uma troca resolve uma família inteira de erros.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m20 15-5.5 5.5L12 18" /> <path d="m4 16 6-12 5.115 10.23" /> <path d="M6 12h8" /></svg></span><span class="card-cat">Erros comuns em inglês</span><span class="card-facts">Iniciante, 4 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Aprendida</span></span></div>
+</div>
+</article></div>
+</div></section>
+
+<section class="section wrap" data-reveal>
+<div class="section-head"><h2>O que você quer melhorar?</h2><p>Dez categorias. Escolha a que mais incomoda você agora.</p></div>
+<ul class="cat-index"><li><a href="library.html?category=grammar"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></svg></span><span class="cat-text"><span class="cat-name">Gramática que realmente importa</span><span class="cat-blurb">As poucas estruturas que sustentam quase todas as suas frases.</span></span><span class="cat-count">4 lições</span></a></li><li><a href="library.html?category=natural"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span class="cat-text"><span class="cat-name">Fale com mais naturalidade</span><span class="cat-blurb">Troque as falas de livro pelo que as pessoas dizem.</span></span><span class="cat-count">4 lições</span></a></li><li><a href="library.html?category=thinking"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="cat-text"><span class="cat-name">Pense em inglês</span><span class="cat-blurb">Pule a tradução entre a ideia e a palavra.</span></span><span class="cat-count">4 lições</span></a></li><li><a href="library.html?category=listening"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></svg></span><span class="cat-text"><span class="cat-name">Escuta e compreensão</span><span class="cat-blurb">Ouça as palavras que você já conhece, em velocidade normal.</span></span><span class="cat-count">4 lições</span></a></li><li><a href="library.html?category=pronunciation"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span><span class="cat-text"><span class="cat-name">Pronúncia e sotaque</span><span class="cat-blurb">Primeiro o ritmo, depois os sons isolados.</span></span><span class="cat-count">5 lições</span></a></li><li><a href="library.html?category=vocabulary"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><span class="cat-text"><span class="cat-name">Vocabulário e expressões</span><span class="cat-blurb">Palavras que ficam, aprendidas com as vizinhas.</span></span><span class="cat-count">5 lições</span></a></li><li><a href="library.html?category=phrasal"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" /> <rect x="14" y="2" width="8" height="8" rx="1" /></svg></span><span class="cat-text"><span class="cat-name">Phrasal verbs e collocations</span><span class="cat-blurb">As parcerias que fazem o inglês soar como inglês.</span></span><span class="cat-count">4 lições</span></a></li><li><a href="library.html?category=fluency"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="cat-text"><span class="cat-name">Fluência e fala</span><span class="cat-blurb">Continue falando quando a palavra não vem.</span></span><span class="cat-count">4 lições</span></a></li><li><a href="library.html?category=strategies"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg></span><span class="cat-text"><span class="cat-name">Estratégias de estudo</span><span class="cat-blurb">Estude menos no improviso e mais com um plano.</span></span><span class="cat-count">4 lições</span></a></li><li><a href="library.html?category=mistakes"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m20 15-5.5 5.5L12 18" /> <path d="m4 16 6-12 5.115 10.23" /> <path d="M6 12h8" /></svg></span><span class="cat-text"><span class="cat-name">Erros comuns em inglês</span><span class="cat-blurb">Os deslizes mais comuns de quem fala português, resolvidos.</span></span><span class="cat-count">4 lições</span></a></li></ul>
+</section>
+
+<section class="section section-tint" data-reveal><div class="wrap">
+<div class="section-head"><h2>Estude de um jeito que funciona</h2><p>Saber o que aprender é metade do caminho. Estes métodos ajudam você a entender mais rápido, falar mais cedo e esquecer menos.</p></div>
+<div class="card-grid"><article class="card" data-method="shadowing" data-skills="pronunciation listening speaking">
+<p class="card-line">Fale junto, meio segundo atrás da gravação.</p>
+<div class="card-body">
+<h3 class="card-title"><a href="methods/shadowing.html">Shadowing</a></h3>
+<p class="card-summary">Copie o ritmo de uma pessoa falando ao mesmo tempo que ela.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span><span class="card-cat">Pronúncia, Escuta, Fala</span><span class="card-facts">10 minutos por dia</span></div>
+</div>
+</article><article class="card" data-method="spaced-repetition" data-skills="memory vocabulary">
+<p class="card-line">Revise um pouco antes de esquecer.</p>
+<div class="card-body">
+<h3 class="card-title"><a href="methods/spaced-repetition.html">Repetição espaçada</a></h3>
+<p class="card-summary">Espalhe as revisões por dias e semanas para as palavras ficarem.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="card-cat">Memória, Vocabulário</span><span class="card-facts">10 minutos por dia</span></div>
+</div>
+</article><article class="card" data-method="self-talk" data-skills="speaking">
+<p class="card-line">Fale com você mesmo em inglês, em voz alta.</p>
+<div class="card-body">
+<h3 class="card-title"><a href="methods/self-talk.html">Falar sozinho</a></h3>
+<p class="card-summary">Pratique a fala todo dia, mesmo quando não há com quem conversar.</p>
+<div class="card-meta"><span class="tile"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="card-cat">Fala</span><span class="card-facts">5 minutos por dia</span></div>
+</div>
+</article></div>
+<div class="button-row section-more"><a class="btn btn-quiet" href="methods.html">Ver todos os 21 métodos</a><a class="btn btn-quiet" href="pillars.html">Ver os sete pilares</a></div>
+</div></section>
+
+<section class="section wrap" data-reveal>
+<div class="honesty">
+<div class="section-head"><h2>É regra ou só costume?</h2><p>Muitas aulas apresentam preferências como se fossem leis. Aqui, toda lição termina dizendo o quanto cada ponto é firme, para você saber o que pode flexibilizar.</p></div>
+<dl class="claims claims-legend"><div class="claim"><dt><span class="chip chip-rule">Regra gramatical</span></dt><dd>Se você quebra, a frase fica errada no inglês padrão.<span class="claim-ex"><em lang="en">She doesn’t like it</em>, nunca <em lang="en">She doesn’t likes it</em>.</span></dd></div><div class="claim"><dt><span class="chip chip-tendency">Tendência de uso</span></dt><dd>O que costuma acontecer, com exceções.<span class="claim-ex"><em lang="en">Any</em> é comum em perguntas, mas <em lang="en">some</em> também aparece nelas.</span></dd></div><div class="claim"><dt><span class="chip chip-preference">Preferência dos nativos</span></dt><dd>Várias opções estão corretas, e uma é a preferida.<span class="claim-ex">Americanos costumam dizer <em lang="en">Did you eat yet?</em></span></dd></div><div class="claim"><dt><span class="chip chip-informal">Uso informal</span></dt><dd>Normal entre amigos, deslocado na escrita formal.<span class="claim-ex"><em lang="en">Gonna, wanna, gotta.</em></span></dd></div><div class="claim"><dt><span class="chip chip-context">Depende do contexto</span></dt><dd>A situação decide qual opção cabe.<span class="claim-ex"><em lang="en">Pass me that</em> funciona com o seu irmão.</span></dd></div></dl>
+</div>
+</section>
+
+<section class="section wrap" data-reveal>
+<div class="closing">
+<h2>O que anda confundindo você?</h2>
+<p>Busque em português ou em inglês. A gente procura nos títulos, nos exemplos e nas traduções.</p>
+<form class="search-form" action="library.html" method="get" role="search"><label class="sr-only" for="home-q">Buscar na biblioteca</label><div class="field"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input id="home-q" name="q" type="search" placeholder="say ou tell" autocomplete="off"></div><button class="btn btn-primary" type="submit">Buscar na biblioteca</button></form>
+</div>
+</section></main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><p>English Mastery é uma biblioteca gratuita para quem quer usar o inglês, não só estudar.</p></div>
+<nav aria-label="Rodapé"><a href="library.html">Biblioteca</a><a href="pillars.html">Pilares</a><a href="methods.html">Métodos</a><a href="about.html">Sobre</a><a href="faq.html">Dúvidas</a><a href="settings.html">Configurações</a></nav>
+<p class="footer-credit">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p>
+<a class="to-top" href="#top"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /><!-- @license lucide-static v1.97.0 - ISC --></svg>Voltar ao topo</a>
+</div></footer>
+
+<dialog class="dialog dialog-search" id="search-dialog" aria-label="Buscar no site">
+<div class="search-head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input type="search" id="quick-search" placeholder="Tente “get”, “escuta” ou “saudade”" aria-label="Buscar no site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="quick-results" aria-autocomplete="list"><button type="button" class="icon-btn" data-close aria-label="Fechar a busca"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<div class="search-status" id="quick-status" role="status"></div>
+<div class="quick-results" id="quick-results" role="listbox" aria-label="Resultados"></div>
+</dialog>
+<dialog class="dialog dialog-menu" id="menu-dialog" aria-label="Menu">
+<div class="dialog-head"><a class="logo" href="index.html" aria-label="English Mastery, página inicial"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a><button type="button" class="icon-btn" data-close aria-label="Fechar o menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<nav class="menu-nav" aria-label="Menu"><a href="index.html" aria-current="page">Início</a><a href="library.html">Biblioteca</a><a href="pillars.html">Pilares</a><a href="methods.html">Métodos</a><a href="about.html">Sobre</a><a href="faq.html">Dúvidas</a><a href="settings.html">Configurações</a></nav>
+<div class="menu-foot"><span>Tema</span><button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Trocar o tema" title="Trocar o tema"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button></div>
+</dialog>
+<dialog class="dialog dialog-settings" id="settings-dialog" aria-labelledby="settings-dialog-title">
+<div class="dialog-head"><h2 id="settings-dialog-title">Configurações</h2><button type="button" class="icon-btn" data-close aria-label="Fechar as configurações"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<div class="dialog-scroll"><div class="settings"><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg>Aparência</h3><fieldset class="setting"><legend class="setting-label">Tema</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-theme" value="light" data-setting="theme"><span>Claro</span></label><label class="opt"><input type="radio" name="quick-theme" value="dark" data-setting="theme"><span>Escuro</span></label><label class="opt"><input type="radio" name="quick-theme" value="system" data-setting="theme"><span>Padrão do sistema</span></label></div></fieldset></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></svg>Letras</h3><div class="setting"><span class="setting-label" id="quick-scale">Tamanho do texto</span>
+<div class="stepper" role="group" aria-labelledby="quick-scale">
+<button type="button" data-scale="-1" aria-label="Diminuir o texto"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></button>
+<output data-scale-value aria-live="polite">100%</output>
+<button type="button" data-scale="1" aria-label="Aumentar o texto"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
+<button type="button" class="stepper-reset" data-scale="0">Tamanho padrão</button>
+</div></div></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg>Animações</h3><fieldset class="setting"><legend class="setting-label">Movimento</legend>
+<div class="choices"><label class="opt"><input type="radio" name="quick-motion" value="full" data-setting="motion"><span>Ativar animações<small>Entradas, transições e movimento ao passar o mouse.</small></span></label><label class="opt"><input type="radio" name="quick-motion" value="reduced" data-setting="motion"><span>Reduzir animações<small>Só transições suaves e curtas. Nada desliza nem cresce.</small></span></label><label class="opt"><input type="radio" name="quick-motion" value="none" data-setting="motion"><span>Desativar animações não essenciais<small>As mudanças acontecem na hora.</small></span></label></div><p class="setting-help" data-motion-note hidden>Seu aparelho pede menos movimento, então aqui já começa em Reduzir animações. Você pode mudar.</p></fieldset></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Leitura</h3><fieldset class="setting"><legend class="setting-label">Fonte de leitura</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-font" value="serif" data-setting="font"><span>Com serifa</span></label><label class="opt"><input type="radio" name="quick-font" value="sans" data-setting="font"><span>Sem serifa</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Contraste do texto</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-contrast" value="soft" data-setting="contrast"><span>Suave</span></label><label class="opt"><input type="radio" name="quick-contrast" value="standard" data-setting="contrast"><span>Padrão</span></label><label class="opt"><input type="radio" name="quick-contrast" value="high" data-setting="contrast"><span>Alto</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Espaço entre linhas</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-leading" value="compact" data-setting="leading"><span>Compacto</span></label><label class="opt"><input type="radio" name="quick-leading" value="comfortable" data-setting="leading"><span>Confortável</span></label><label class="opt"><input type="radio" name="quick-leading" value="relaxed" data-setting="leading"><span>Amplo</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Largura do texto</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-measure" value="narrow" data-setting="measure"><span>Estreita</span></label><label class="opt"><input type="radio" name="quick-measure" value="comfortable" data-setting="measure"><span>Confortável</span></label><label class="opt"><input type="radio" name="quick-measure" value="wide" data-setting="measure"><span>Larga</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Tradução dos exemplos</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-translations" value="show" data-setting="translations"><span>Sempre mostrar</span></label><label class="opt"><input type="radio" name="quick-translations" value="tap" data-setting="translations"><span>Tocar para ver</span></label></div></fieldset></section>
+<section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>Preferências</h3>
+<p class="setting-help">Cada mudança é salva neste navegador na mesma hora.</p>
+<div class="button-row"><button type="button" class="btn btn-quiet" data-reset-settings>Restaurar o padrão</button><button type="button" class="btn btn-quiet" data-clear-progress>Limpar lições aprendidas</button></div></section></div></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

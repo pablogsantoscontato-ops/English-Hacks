@@ -223,6 +223,71 @@ const checks = {
     await p.locator('.not-found a', { hasText: 'Browse all lessons' }).click();
     await p.waitForURL(`${url}library.html`);
   },
+  async 'language: the button keeps the page, the filters and the choice'() {
+    const p = await open('library.html?category=listening');
+    const shown = await visibleCards(p);
+    await p.locator('.lang a').click();
+    await p.waitForURL('**/pt/library.html?category=listening');
+    assert.equal(await visibleCards(p), shown);
+    assert.equal(await p.locator('#lib-count').textContent(), `${shown} lições`);
+    await p.locator('#lib-q').fill('zzzz');
+    await p.locator('#lib-empty').waitFor();
+    await p.goto(url + 'pt/lessons/get.html');
+    await p.locator('[data-mark-learned]').click();
+    assert.equal(await p.locator('[data-mark-learned] span').textContent(), 'Aprendida');
+    await p.locator('.quiz-opt[data-correct=true]').click();
+    assert.match(await p.locator('.quiz-result').textContent(), /Isso mesmo/);
+    await p.keyboard.press('/');
+    await p.locator('#quick-search').fill('memória');
+    await p.locator('#quick-results a').first().waitFor();
+    assert.ok((await p.locator('#quick-results a').first().getAttribute('href')).startsWith('../'));
+    await p.keyboard.press('Enter');
+    await p.waitForURL('**/pt/**');
+    // A new visit to the site's address goes back to Portuguese, and EN undoes it. Progress is shared.
+    await p.goto('about:blank');
+    await p.goto(url + 'index.html');
+    await p.waitForURL('**/pt/index.html');
+    await p.locator('.lang a').click();
+    await p.waitForURL((u) => u.pathname === '/index.html');
+    await p.goto(url + 'lessons/get.html');
+    assert.equal(await p.locator('[data-mark-learned] span').textContent(), 'Learned');
+  },
+  async 'access: keyboard reaches everything in order, with a visible focus'() {
+    // Smooth scrolling would still be moving when the position is measured
+    const p = await open('pt/lessons/get.html', { reducedMotion: 'reduce' });
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(() => document.activeElement.className), 'skip-link');
+    await p.keyboard.press('Enter');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'main');
+    await p.goto('about:blank');
+    await p.goto(url + 'pt/lessons/get.html');
+    const total = await p.evaluate(() => [...document.querySelectorAll('a[href], button, input, summary, [tabindex="0"]')].filter((e) => e.checkVisibility() && !e.disabled).length);
+    const hidden = [];
+    for (let i = 0; i < total; i++) {
+      await p.keyboard.press('Tab');
+      const bad = await p.evaluate(() => {
+        const e = document.activeElement;
+        if (e === document.body) return 'focus lost';
+        const ring = e.closest('.card') || e;
+        const box = e.getBoundingClientRect();
+        if (getComputedStyle(ring).outlineStyle === 'none' && !e.closest('.search-head')) return `no ring: ${e.className}`;
+        return box.bottom < 0 || box.top > innerHeight ? `off screen: ${e.className || e.textContent}` : null;
+      });
+      if (bad) hidden.push(bad);
+    }
+    assert.deepEqual(hidden, []);
+  },
+  async 'access: touch targets, zoom and contrast themes'() {
+    const p = await open('pt/index.html', phone);
+    for (const path of ['pt/index.html', 'pt/library.html', 'pt/lessons/get.html', 'pt/settings.html', 'pt/pillars.html']) {
+      await p.goto(url + path);
+      const small = await p.evaluate(() => [...document.querySelectorAll('button, select, summary, .btn, .lang a, .icon-btn, .link-list a, .site-footer a, .opt span, .filter-opt > span')]
+        .filter((e) => e.checkVisibility() && !e.closest('p')).map((e) => [e.className || e.textContent, e.getBoundingClientRect().height]).filter(([, h]) => h > 0 && h < 40).map((x) => x.join(' ')));
+      assert.deepEqual(small, [], path);
+    }
+    const more = await open('pt/lessons/get.html', { contrast: 'more' });
+    assert.equal(await attr(more, 'contrast'), 'high');
+  },
   async 'works when opened from disk, and survives broken saved settings'() {
     const p = await open('index.html');
     await p.evaluate(() => localStorage.setItem('em:settings', '{"theme":"pink","scale":9}'));

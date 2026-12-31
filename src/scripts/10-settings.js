@@ -14,7 +14,7 @@ function syncControls() {
   });
   $$('[data-motion-note]').forEach((n) => { n.hidden = !(EM.motionQuery.matches && settings.motion === null); });
   const other = EM.theme(settings) === 'dark' ? 'light' : 'dark';
-  $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', `Switch to ${other} mode`));
+  $$('[data-theme-toggle]').forEach((b) => { b.title = tr(`Switch to ${other} mode`); b.setAttribute('aria-label', b.title); });
 }
 
 function update(patch, { save = true } = {}) {
@@ -24,7 +24,7 @@ function update(patch, { save = true } = {}) {
   const themeChanges = EM.theme(settings) !== before;
   if (themeChanges && EM.motion(settings) === 'full' && document.startViewTransition) document.startViewTransition(commit);
   else commit();
-  if (save && !store.set(EM.KEY, settings)) toast('This browser is blocking storage, so settings will reset when you leave.');
+  if (save && !store.set(EM.KEY, settings)) toast(tr('This browser is blocking storage, so settings will reset when you leave.'));
 }
 
 document.addEventListener('change', (e) => {
@@ -43,7 +43,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-reset-settings]')) {
     const previous = settings;
     update({ ...EM.defaults });
-    toast('Default settings restored.', () => update(previous));
+    toast(tr('Default settings restored.'), () => update(previous));
   }
 });
 [EM.darkQuery, EM.motionQuery].forEach((q) => q.addEventListener?.('change', () => update({}, { save: false })));

@@ -22,7 +22,8 @@ if (methodForm) {
     if (turn > 1 && document.documentElement.dataset.motion === 'full') { grid.classList.remove('refresh'); void grid.offsetWidth; grid.classList.add('refresh'); }
     grid.hidden = !shown.length;
     $('#met-empty').hidden = shown.length > 0;
-    $('#met-count').textContent = `${shown.length} ${shown.length === 1 ? 'method' : 'methods'}${query ? ` for “${query}”` : ''}`;
+    const total = plural(shown.length, '1 method', '{0} methods');
+    $('#met-count').textContent = query ? tr('{0} for “{1}”', total, query) : total;
     clear.disabled = !query && !skill.value;
     const params = new URLSearchParams([['q', query], ['skill', skill.value]].filter(([, v]) => v));
     try { history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`); } catch { /* opened from disk */ }

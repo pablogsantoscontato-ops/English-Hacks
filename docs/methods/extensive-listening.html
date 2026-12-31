@@ -19,6 +19,7 @@ var out = Object.assign({}, EM.defaults), saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 Object.keys(EM.allowed).forEach(function (k) { if (EM.allowed[k].indexOf(saved[k]) > -1) out[k] = saved[k]; });
 if (EM.SCALES.indexOf(saved.scale) > -1) out.scale = saved.scale;
+if (!saved.contrast && media('(prefers-contrast: more)').matches) out.contrast = 'high';
 return out;
 },
 theme: function (s) { return s.theme === 'system' ? (EM.darkQuery.matches ? 'dark' : 'light') : s.theme; },
@@ -39,6 +40,9 @@ EM.apply(EM.read());
 <title>Extensive Listening: how to practice it | English Mastery</title>
 <meta name="description" content="Build speed and comfort by listening to large amounts of easy audio.">
 <link rel="canonical" href="https://pablogsantoscontato-ops.github.io/English-Hacks/methods/extensive-listening.html">
+<link rel="alternate" hreflang="en" href="https://pablogsantoscontato-ops.github.io/English-Hacks/methods/extensive-listening.html">
+<link rel="alternate" hreflang="pt-BR" href="https://pablogsantoscontato-ops.github.io/English-Hacks/pt/methods/extensive-listening.html">
+<link rel="alternate" hreflang="x-default" href="https://pablogsantoscontato-ops.github.io/English-Hacks/methods/extensive-listening.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="English Mastery">
 <meta property="og:title" content="Extensive Listening: how to practice it | English Mastery">
@@ -52,16 +56,19 @@ EM.apply(EM.read());
 <link rel="stylesheet" href="../assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Extensive Listening","description":"Build speed and comfort by listening to large amounts of easy audio.","inLanguage":"en","isAccessibleForFree":true,"about":["Listening"],"author":{"@type":"Person","name":"Pablo Gonçalves Santos"},"url":"https://pablogsantoscontato-ops.github.io/English-Hacks/methods/extensive-listening.html","citation":{"@type":"ScholarlyArticle","name":"The effect of extensive listening on developing L2 listening fluency: some hard evidence","url":"https://doi.org/10.1093/elt/cct052"}}</script>
 </head>
-<body class="page-lesson page-method" data-root="../">
+<body id="top" class="page-lesson page-method" data-root="../" data-assets="../">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-row">
 <a class="logo" href="../index.html" aria-label="English Mastery, home"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a>
 <nav class="main-nav" aria-label="Main"><a href="../library.html">Library</a><a href="../pillars.html">Pillars</a><a href="../methods.html" aria-current="page">Methods</a><a href="../about.html">About</a><a href="../faq.html">FAQ</a></nav>
 <div class="header-tools">
-<button type="button" class="search-trigger" data-open="search-dialog" aria-label="Search the site" aria-keyshortcuts="/"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span>Search the site</span><kbd aria-hidden="true">/</kbd></button>
-<button type="button" class="icon-btn only-wide theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button>
-<a class="icon-btn only-wide" href="../settings.html" data-open="settings-dialog" aria-label="Settings"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /></svg></a>
-<button type="button" class="icon-btn only-narrow" data-open="menu-dialog" aria-label="Open menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+<div class="lang" role="group" aria-label="Language">
+<span class="lang-now" lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr-only">English</span></span><a href="../pt/methods/extensive-listening.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-label="PT: Ler esta página em português" title="Ler esta página em português">PT</a>
+</div>
+<button type="button" class="search-trigger" data-open="search-dialog" aria-label="Search the site" title="Search the site" aria-keyshortcuts="/"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span>Search the site</span><kbd aria-hidden="true">/</kbd></button>
+<button type="button" class="icon-btn only-wide theme-toggle" data-theme-toggle aria-label="Switch theme" title="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button>
+<a class="icon-btn only-wide" href="../settings.html" data-open="settings-dialog" aria-label="Settings" title="Settings"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /></svg></a>
+<button type="button" class="icon-btn only-narrow" data-open="menu-dialog" aria-label="Open menu" title="Open menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
 </div></div></header>
 <main id="main" tabindex="-1"><article class="lesson method">
 <header class="wrap lesson-head">
@@ -81,16 +88,16 @@ EM.apply(EM.read());
 <section id="example"><h2>Example</h2><div class="scene"><p>You listen to a graded audiobook on the bus every morning, following the text on your phone. In the second week you notice that <em>I used to live there</em> no longer sounds like one long noise. You catch every word.</p></div></section>
 <section id="research" class="research"><h2>Scientific Research</h2>
 <p class="research-ask">Want to explore the research behind this technique?</p>
-<p class="research-title"><cite>The effect of extensive listening on developing L2 listening fluency: some hard evidence</cite></p>
-<p class="research-by">Anna C-S. Chang and Sonia Millett. ELT Journal, 2014.</p>
+<p class="research-title"><cite lang="en">The effect of extensive listening on developing L2 listening fluency: some hard evidence</cite></p>
+<p class="research-by" lang="en">Anna C-S. Chang and Sonia Millett. ELT Journal, 2014.</p>
 <p>Over 13 weeks, students who read while listening to graded readers improved their listening fluency more consistently than those who only read or only listened.</p>
 <a class="btn btn-quiet" href="https://doi.org/10.1093/elt/cct052" target="_blank" rel="noopener">Read the scientific study<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg><span class="sr-only">(opens in a new tab)</span></a></section>
 <nav class="steps" aria-label="More methods"><a class="step step-prev" href="vocabulary-chunking.html" rel="prev"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg><span><small>Previous method</small>Vocabulary Chunking</span></a><a class="step step-next" href="extensive-reading.html" rel="next"><span><small>Next method</small>Extensive Reading</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></nav>
 </div></div>
 <section class="section section-tint"><div class="wrap"><div class="section-head"><h2>Lessons that go well with this</h2></div><div class="card-grid"><article class="card" data-lesson="improve-listening" data-category="listening" data-level="Intermediate" data-minutes="4" data-order="0" data-title="How to improve your listening comprehension">
 <dl class="specimen specimen-idea ">
-<div class="sp-before"><dt>Instead of</dt><dd>Play it again and hope.</dd></div>
-<div class="sp-after"><dt>Try</dt><dd>Listen, find the gap, fix it, listen again.</dd></div>
+<div class="sp-before"><dt>Instead of</dt><dd lang="en">Play it again and hope.</dd></div>
+<div class="sp-after"><dt>Try</dt><dd lang="en">Listen, find the gap, fix it, listen again.</dd></div>
 </dl>
 <div class="card-body">
 <h3 class="card-title"><a href="../lessons/improve-listening.html">How to improve your listening comprehension</a></h3>
@@ -99,8 +106,8 @@ EM.apply(EM.read());
 </div>
 </article><article class="card" data-lesson="comprehensible-input" data-category="listening" data-level="Beginner" data-minutes="4" data-order="0" data-title="How to use comprehensible input effectively">
 <dl class="specimen specimen-idea ">
-<div class="sp-before"><dt>Instead of</dt><dd>Watching the news and understanding 20%.</dd></div>
-<div class="sp-after"><dt>Try</dt><dd>Watching a cooking video and understanding most of it.</dd></div>
+<div class="sp-before"><dt>Instead of</dt><dd lang="en">Watching the news and understanding 20%.</dd></div>
+<div class="sp-after"><dt>Try</dt><dd lang="en">Watching a cooking video and understanding most of it.</dd></div>
 </dl>
 <div class="card-body">
 <h3 class="card-title"><a href="../lessons/comprehensible-input.html">How to use comprehensible input effectively</a></h3>
@@ -109,8 +116,8 @@ EM.apply(EM.read());
 </div>
 </article><article class="card" data-lesson="consistency" data-category="strategies" data-level="Beginner" data-minutes="4" data-order="0" data-title="Why consistency beats occasional intensive studying">
 <dl class="specimen specimen-idea ">
-<div class="sp-before"><dt>Instead of</dt><dd>3 hours every Sunday</dd></div>
-<div class="sp-after"><dt>Try</dt><dd>25 minutes every day</dd></div>
+<div class="sp-before"><dt>Instead of</dt><dd lang="en">3 hours every Sunday</dd></div>
+<div class="sp-after"><dt>Try</dt><dd lang="en">25 minutes every day</dd></div>
 </dl>
 <div class="card-body">
 <h3 class="card-title"><a href="../lessons/consistency.html">Why consistency beats occasional intensive studying</a></h3>
@@ -123,6 +130,7 @@ EM.apply(EM.read());
 <div class="footer-brand"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><p>English Mastery is a free library for people who want to use English, not just study it.</p></div>
 <nav aria-label="Footer"><a href="../library.html">Library</a><a href="../pillars.html">Pillars</a><a href="../methods.html">Methods</a><a href="../about.html">About</a><a href="../faq.html">FAQ</a><a href="../settings.html">Settings</a></nav>
 <p class="footer-credit">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p>
+<a class="to-top" href="#top"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /><!-- @license lucide-static v1.97.0 - ISC --></svg>Back to top</a>
 </div></footer>
 
 <dialog class="dialog dialog-search" id="search-dialog" aria-label="Search the site">
@@ -133,7 +141,7 @@ EM.apply(EM.read());
 <dialog class="dialog dialog-menu" id="menu-dialog" aria-label="Menu">
 <div class="dialog-head"><a class="logo" href="../index.html" aria-label="English Mastery, home"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a><button type="button" class="icon-btn" data-close aria-label="Close menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
 <nav class="menu-nav" aria-label="Menu"><a href="../index.html">Home</a><a href="../library.html">Library</a><a href="../pillars.html">Pillars</a><a href="../methods.html" aria-current="page">Methods</a><a href="../about.html">About</a><a href="../faq.html">FAQ</a><a href="../settings.html">Settings</a></nav>
-<div class="menu-foot"><span>Theme</span><button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button></div>
+<div class="menu-foot"><span>Theme</span><button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme" title="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button></div>
 </dialog>
 <dialog class="dialog dialog-settings" id="settings-dialog" aria-labelledby="settings-dialog-title">
 <div class="dialog-head"><h2 id="settings-dialog-title">Settings</h2><button type="button" class="icon-btn" data-close aria-label="Close settings"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>

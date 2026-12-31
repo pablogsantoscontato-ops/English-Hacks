@@ -46,12 +46,12 @@ const FAQ = [
   ]],
 ];
 
-export function faqPage() {
-  const all = FAQ.flatMap(([, qs]) => qs);
+export function faqPage({ faq = FAQ } = {}) {
+  const all = faq.flatMap(([, qs]) => qs);
   const item = ([q, a, links]) => `<details class="faq-item"><summary><h3>${esc(smart(q))}</h3>${icon('plus')}</summary><div class="faq-answer">${blocks(a)}${links ? `<p class="faq-links">${links.map(([h, t]) => `<a href="${h}">${esc(smart(t))}</a>`).join('')}</p>` : ''}</div></details>`;
   const body = `<div class="wrap page-top"><header class="page-head"><h1>Questions, answered honestly</h1><p class="lede">About the site, and about learning English in general.</p></header>
 <div class="faq"><div class="faq-tools"><button type="button" class="text-btn" data-faq-toggle aria-pressed="false">Open all answers</button></div>
-${FAQ.map(([group, qs]) => `<section class="faq-group"><h2>${group}</h2><div>${qs.map(item).join('')}</div></section>`).join('')}</div></div>`;
+${faq.map(([group, qs]) => `<section class="faq-group"><h2>${group}</h2><div>${qs.map(item).join('')}</div></section>`).join('')}</div></div>`;
   return {
     path: 'faq.html', active: 'faq', title: 'FAQ', description: 'Is it for beginners? Do I need grammar? How often should I practice? Straight answers about the site and about learning English.', body, bodyClass: 'page-faq',
     jsonLd: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a).replace(/\n+/g, ' ') } })) },
@@ -61,13 +61,13 @@ ${FAQ.map(([group, qs]) => `<section class="faq-group"><h2>${group}</h2><div>${q
 export function settingsPage() {
   const body = `<div class="wrap page-top"><header class="page-head"><h1>Settings</h1><p class="lede">Make the site comfortable for your eyes and your pace. Changes apply everywhere, right away.</p></header>
 <div class="settings-page">${settingsPanel('page')}
-<aside class="preview" aria-label="Preview"><h2>Preview</h2><div class="prose"><p>When you hear a phrase you like, <b class="term">write it down whole</b>. A phrase brings its grammar with it, so there’s nothing left to assemble when you need it.</p><ul class="examples"><li><div><p class="ex-en">I changed my mind.</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">Mudei de ideia.</p></div></div></li></ul></div></aside></div></div>`;
+<aside class="preview" aria-label="Preview"><h2>Preview</h2><div class="prose"><p>When you hear a phrase you like, <strong>write it down whole</strong>. A phrase brings its grammar with it, so there’s nothing left to assemble when you need it.</p><ul class="examples"><li><div><p class="ex-en" lang="en">I changed my mind.</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">Mudei de ideia.</p></div></div></li></ul></div></aside></div></div>`;
   return { path: 'settings.html', active: 'settings', title: 'Settings', description: 'Theme, text size, motion and reading preferences for English Mastery.', body, bodyClass: 'page-settings' };
 }
 
 export function notFoundPage() {
   // GitHub Pages serves this file at any depth, so asset paths need an explicit base.
-  const head = `<script>(function(){if(location.protocol==='file:')return;var h=location.hostname,b=/\\.github\\.io$/.test(h)?'/'+location.pathname.split('/')[1]+'/':'/';var e=document.createElement('base');e.href=b;document.head.appendChild(e)})()</script>`;
+  const head = `<script>(function(){if(location.protocol==='file:')return;var h=location.hostname,b=/\\.github\\.io$/.test(h)?'/'+location.pathname.split('/')[1]+'/':'/';var p='pt/',l;try{l=localStorage.getItem('em:lang')}catch(x){}if(document.documentElement.lang==='pt-BR')b+=p;else if(location.pathname.indexOf(b+p)===0||l==='"pt"')location.replace(b+p+'404.html');var e=document.createElement('base');e.href=b;document.head.appendChild(e)})()</script>`;
   const body = `<div class="wrap not-found"><p class="nf-line" aria-hidden="true"><s>This page exist.</s></p>${stressHeading('h1', 'This [page] [doesn’t] e[xist].')}<p class="lede">The grammar is fine. The address isn’t. The page may have moved, or the link may have a typo.</p>
 <form class="search-form" action="library.html" method="get" role="search"><label class="sr-only" for="nf-q">Search the library</label><div class="field">${icon('search')}<input id="nf-q" name="q" type="search" placeholder="Search for a lesson" autocomplete="off"></div><button class="btn btn-primary" type="submit">Search the library</button></form>
 <div class="button-row"><a class="btn btn-quiet" href="index.html">Go to the home page</a><a class="btn btn-quiet" href="library.html">Browse all lessons</a></div></div>`;

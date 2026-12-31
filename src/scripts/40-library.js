@@ -11,7 +11,7 @@ if (library) {
   const by = (key) => (a, b) => Number(a.dataset[key]) - Number(b.dataset[key]);
   const SORTS = {
     recommended: by('order'),
-    title: (a, b) => a.dataset.title.localeCompare(b.dataset.title, 'en'),
+    title: (a, b) => a.dataset.title.localeCompare(b.dataset.title, document.documentElement.lang),
     level: (a, b) => LEVELS.indexOf(a.dataset.level) - LEVELS.indexOf(b.dataset.level) || by('order')(a, b),
     short: (a, b) => by('minutes')(a, b) || by('order')(a, b),
   };
@@ -48,13 +48,14 @@ if (library) {
     if (turn > 1 && document.documentElement.dataset.motion === 'full') { grid.classList.remove('refresh'); void grid.offsetWidth; grid.classList.add('refresh'); }
 
     const filtered = state.q.trim() || state.category || state.level || state.progress;
-    count.textContent = `${shown.length} ${shown.length === 1 ? 'lesson' : 'lessons'}${state.q.trim() ? ` for “${state.q.trim()}”` : ''}`;
+    const total = plural(shown.length, '1 lesson', '{0} lessons');
+    count.textContent = state.q.trim() ? tr('{0} for “{1}”', total, state.q.trim()) : total;
     clear.disabled = !filtered;
     grid.hidden = !shown.length;
     empty.hidden = shown.length > 0;
-    $('#lib-empty-hint').textContent = state.progress === 'done' && !done.size
+    $('#lib-empty-hint').textContent = tr(state.progress === 'done' && !done.size
       ? 'Open a lesson and choose “Mark as learned” at the end. It will show up here.'
-      : 'Try a shorter word, or remove a filter.';
+      : 'Try a shorter word, or remove a filter.');
     const params = new URLSearchParams(FIELDS.filter((f) => state[f].trim() && !(f === 'sort' && state[f] === 'recommended')).map((f) => [f, state[f].trim()]));
     try { history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`); } catch { /* opened from disk */ }
   }

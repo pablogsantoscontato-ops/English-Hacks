@@ -33,8 +33,8 @@ export function methodsPage({ methods, methodBySlug }) {
 
 const research = (s) => `<section id="research" class="research"><h2>Scientific Research</h2>
 <p class="research-ask">Want to explore the research behind this technique?</p>
-<p class="research-title"><cite>${esc(smart(s.title))}</cite></p>
-<p class="research-by">${esc(smart(s.authors))}. ${esc(s.source)}.</p>
+<p class="research-title"><cite lang="en">${esc(smart(s.title))}</cite></p>
+<p class="research-by" lang="en">${esc(smart(s.authors))}. ${esc(s.source)}.</p>
 <p>${inline(s.finding)}</p>${s.note ? `<p class="research-note"><strong>Keep in mind:</strong> ${inline(s.note)}</p>` : ''}
 <a class="btn btn-quiet" href="${esc(s.url)}" target="_blank" rel="noopener">Read the scientific study${icon('external-link')}<span class="sr-only">(opens in a new tab)</span></a></section>`;
 

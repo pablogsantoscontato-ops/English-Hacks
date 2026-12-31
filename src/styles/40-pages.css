@@ -19,7 +19,7 @@ main > .section:last-child:not(.section-tint) { padding-bottom: var(--s9); }
 .bench { background: var(--deep); color: var(--on-deep); border-radius: var(--r-lg); display: grid; overflow: clip; --brand: #fff; }
 .bench-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s4) var(--s5) 0; }
 .bench-switch { display: flex; padding: 3px; border-radius: var(--r-md); background: rgb(0 0 0 / 0.25); }
-.bench-switch button { min-height: 2.5rem; padding-inline: var(--s4); border-radius: 7px; font-size: var(--t-sm); font-weight: 600; color: var(--on-deep-2); transition: background var(--base), color var(--base); }
+.bench-switch button { min-height: 2.75rem; padding-inline: var(--s4); border-radius: 7px; font-size: var(--t-sm); font-weight: 600; color: var(--on-deep-2); transition: background var(--base), color var(--base); }
 .bench-switch button:hover { color: #fff; }
 .bench-switch [aria-pressed='true'], .bench-switch [aria-pressed='true']:hover { background: var(--mark); color: var(--on-mark); }
 .bench-listen { display: inline-flex; align-items: center; gap: var(--s2); min-height: 2.75rem; padding-inline: var(--s3); font-size: var(--t-sm); font-weight: 600; border-radius: var(--r-md); transition: background var(--fast); }
@@ -36,6 +36,7 @@ main > .section:last-child:not(.section-tint) { padding-bottom: var(--s9); }
 .bench-note a { color: #fff; }
 [data-mode='paper'] .bench-note span { display: none; }
 [data-mode='paper'] .bench-note::before { content: 'This is how it’s written. Switch to Out loud to see what your ears receive. '; }
+:lang(pt) [data-mode='paper'] .bench-note::before { content: 'É assim que se escreve. Mude para Em voz alta e veja o que chega aos seus ouvidos. '; }
 .bench-picks { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--deep-line); }
 .bench-picks button { min-height: 3.25rem; padding: var(--s2); font-size: var(--t-sm); font-weight: 560; color: var(--on-deep-2); position: relative; transition: color var(--fast), background var(--fast); }
 .bench-picks button + button { border-left: 1px solid var(--deep-line); }

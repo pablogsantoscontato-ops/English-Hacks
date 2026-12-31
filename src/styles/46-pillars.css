@@ -11,7 +11,7 @@
 .pillar-how li::before, .pillar-try li::before { content: ''; position: absolute; left: 0.1rem; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--brand); }
 .pillar-try li::before { background: var(--mark); }
 .pillar-links { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) clamp(1.5rem, 3vw, 3rem); background: var(--sunken); border-radius: var(--r-lg); padding: var(--s5); }
-.link-list a { display: inline-flex; align-items: center; min-height: 2.5rem; font-weight: 600; line-height: 1.3; }
+.link-list a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; line-height: 1.3; }
 .together > div { display: grid; grid-template-columns: 14rem 1fr; gap: var(--s2) var(--s5); align-items: center; padding-block: var(--s3); border-top: 1px solid var(--line-strong); }
 .together dt { display: flex; align-items: center; gap: var(--s3); font-weight: 650; }
 @media (max-width: 64rem) {

@@ -2,7 +2,7 @@
 
 A free library of practical English lessons: the patterns, sounds and habits that make the language click. Written for learners in general, with extra attention to Portuguese speakers.
 
-42 lessons in 10 categories and 21 learning methods with links to real studies, with search in English and Portuguese, light and dark themes, reading settings, listening buttons and progress saved in the browser.
+42 lessons in 10 categories and 21 learning methods with links to real studies, with search in English and Portuguese, light and dark themes, reading settings, listening buttons and progress saved in the browser. Every page exists in English and in Portuguese, with a PT/EN button at the top.
 
 ## See it
 
@@ -31,6 +31,8 @@ Edit `content/` and `src/`, never `docs/`: each build overwrites those files.
 | `content/lessons/` | One Markdown file per lesson |
 | `content/pillars/` | One Markdown file for each pillar of learning |
 | `content/methods/` | One Markdown file per learning method |
+| `content/pt/` | Portuguese versions of the lessons, methods and pillars |
+| `src/i18n/` | Portuguese text for menus, buttons, the FAQ and other pages |
 | `src/config.mjs` | Name, navigation, categories, recommended and popular picks |
 | `src/components/` | Reusable pieces: card, icon, layout, settings panel |
 | `src/pages/` | Page templates |
@@ -46,6 +48,14 @@ Copy a file in `content/lessons/`, rename it (the file name becomes the address)
 - Comparisons: `- wrong | right | reason`, or `~` at the start when both are possible and one is better
 - Dialogue: `@ Situation`, then `Name: line`, then `> closing note`
 - How firm is this: `- type: text`, where type is `rule`, `tendency`, `preference`, `informal`, `context`, `research` or `advice`
+
+### Two languages
+
+The build makes the English pages and then their Portuguese twins under `docs/pt/`. Each file in `content/` needs a file with the same name in `content/pt/`, holding only what is translated: English examples and dialogues come from the original. In Portuguese text, `*stars*` and backticks mark English, so that screen readers switch voice. The build stops and lists any interface text that `src/i18n/pt.mjs` doesn't have.
+
+### Accessibility
+
+Everything works with a keyboard, controls have names for screen readers, text grows to 150% in the settings (and further with browser zoom), and the site follows the device's preferences for dark mode, less motion and more contrast. `npm run test:browser -- access` checks focus and touch targets.
 
 ### Add a method
 

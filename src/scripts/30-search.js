@@ -1,13 +1,13 @@
 /* Search engine shared by the quick search dialog and the library */
 const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
-const STOP = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'in', 'is', 'how', 'vs', 'o', 'e', 'de']);
+const STOP = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'in', 'is', 'how', 'vs', 'o', 'e', 'de', 'da', 'um', 'uma', 'ou', 'que', 'para', 'com', 'como']);
 
 let indexReady;
 function loadIndex() {
   indexReady ??= new Promise((resolve, reject) => {
     const prepare = () => resolve(window.EM_INDEX.map((l) => ({ ...l, f: { t: fold(l.t), k: fold(l.k), c: fold(l.c), d: fold(l.d), x: fold(l.x) } })));
     if (window.EM_INDEX) return prepare();
-    const script = el('script', { src: `${root}assets/search-index.js`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
+    const script = el('script', { src: `${assets}assets/search-index${pt ? '.pt' : ''}.js`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
     document.head.append(script);
   });
   return indexReady;
@@ -56,13 +56,13 @@ function setActive(i) {
 }
 async function renderQuick() {
   let index;
-  try { index = await loadIndex(); } catch { quickStatus.textContent = 'Search didn’t load. Check your connection and try again.'; return; }
+  try { index = await loadIndex(); } catch { quickStatus.textContent = tr('Search didn’t load. Check your connection and try again.'); return; }
   const query = quickInput.value;
   const found = query.trim() ? search(index, query) : [];
   const shown = found.slice(0, 7);
-  quickStatus.textContent = !query.trim() ? 'Search in English or Portuguese.'
-    : !found.length ? `Nothing for “${query.trim()}”. Try a shorter word.`
-    : found.length > shown.length ? `Top ${shown.length} of ${found.length} results. Press Enter to open one.` : `${found.length} ${found.length === 1 ? 'result' : 'results'}`;
+  quickStatus.textContent = !query.trim() ? tr('Search in English or Portuguese.')
+    : !found.length ? tr('Nothing for “{0}”. Try a shorter word.', query.trim())
+    : found.length > shown.length ? tr('Top {0} of {1} results. Press Enter to open one.', shown.length, found.length) : plural(found.length, '1 result', '{0} results');
   quickList.replaceChildren(...shown.map((l, i) => {
     const option = el('a', { id: `qr-${i}`, role: 'option', tabIndex: -1, href: root + (l.u || `${l.s.includes('/') ? l.s : `lessons/${l.s}`}.html`) }, el('span', { className: 'qr-title', textContent: l.t }), el('span', { className: 'qr-cat', textContent: l.c }));
     option.addEventListener('mousemove', () => { if (active !== i) setActive(i); });

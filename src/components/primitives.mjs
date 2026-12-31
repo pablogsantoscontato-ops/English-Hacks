@@ -29,10 +29,15 @@ export const categoryTile = (cat) => `<span class="tile">${icon(cat.icon)}</span
 export const speakButton = (text) =>
   `<button class="speak" type="button" data-speak="${esc(plain(text))}" aria-label="Listen: ${esc(plain(text))}" hidden>${icon('volume-2')}</button>`;
 
+/** English examples are marked, so that screen readers switch voice on the Portuguese pages. */
+export const english = (is = true) => (is ? ' lang="en"' : '');
+
 export function specimen(lesson, cls = '') {
+  const own = lesson.translated;
+  const mark = (key) => english(lesson.kind !== 'idea' || (own && !own[key]));
   const [a, b] = specimenLabels[lesson.kind];
   return `<dl class="specimen specimen-${lesson.kind} ${cls}">
-<div class="sp-before"><dt>${a}</dt><dd>${inline(lesson.before)}</dd></div>
-<div class="sp-after"><dt>${b}</dt><dd>${inline(lesson.after)}</dd></div>
+<div class="sp-before"><dt>${a}</dt><dd${mark('before')}>${inline(lesson.before)}</dd></div>
+<div class="sp-after"><dt>${b}</dt><dd${mark('after')}>${inline(lesson.after)}</dd></div>
 </dl>`;
 }

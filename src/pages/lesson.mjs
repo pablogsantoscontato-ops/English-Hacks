@@ -1,6 +1,6 @@
 import { claimTypes, site } from '../config.mjs';
 import { blocks, esc, inline, smart } from '../lib/markdown.mjs';
-import { categoryTile, icon, speakButton, specimen } from '../components/primitives.mjs';
+import { categoryTile, english, icon, speakButton, specimen } from '../components/primitives.mjs';
 import { categoryOf, lessonCard } from '../components/lesson-card.mjs';
 
 const SECTIONS = [
@@ -13,19 +13,20 @@ const strategic = (l) => l.kind === 'idea';
 
 function content(l) {
   const soft = strategic(l) ? ['Less useful', 'More useful'] : ['Possible', 'More natural'];
+  const mine = (x, side) => english(Boolean(l.translated) && !(side ? x.translated?.[side] : x.translated));
   return {
     idea: blocks(l.idea),
     why: blocks(l.why),
-    examples: `<ul class="examples">${l.examples.map((e) => `<li>${speakButton(e.en)}<div><p class="ex-en">${inline(e.en)}</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">${inline(e.pt)}</p></div></div></li>`).join('')}</ul>`,
-    compare: `<ul class="pairs">${l.pairs.map((p) => `<li class="pair${p.soft ? ' pair-soft' : ''}"><div class="pair-side pair-no"><span class="pair-label">${icon(p.soft ? 'minus' : 'x')}${p.soft ? soft[0] : 'Not quite'}</span><p>${inline(p.before)}</p></div><div class="pair-side pair-yes"><span class="pair-label">${icon('check')}${p.soft ? soft[1] : 'Better'}</span><p>${inline(p.after)}</p></div><p class="pair-why">${inline(p.reason)}</p></li>`).join('')}</ul>`,
+    examples: `<ul class="examples">${l.examples.map((e) => `<li>${speakButton(e.en)}<div><p class="ex-en" lang="en">${inline(e.en)}</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">${inline(e.pt)}</p></div></div></li>`).join('')}</ul>`,
+    compare: `<ul class="pairs">${l.pairs.map((p) => `<li class="pair${p.soft ? ' pair-soft' : ''}"><div class="pair-side pair-no"><span class="pair-label">${icon(p.soft ? 'minus' : 'x')}${p.soft ? soft[0] : 'Not quite'}</span><p${mine(p, 'before')}>${inline(p.before)}</p></div><div class="pair-side pair-yes"><span class="pair-label">${icon('check')}${p.soft ? soft[1] : 'Better'}</span><p${mine(p, 'after')}>${inline(p.after)}</p></div><p class="pair-why">${inline(p.reason)}</p></li>`).join('')}</ul>`,
     'real-life': l.scenes.map((s) => {
       const first = s.lines[0]?.who;
-      return `<figure class="scene"><figcaption>${inline(s.title)}</figcaption><dl>${s.lines.map((d) => `<div class="turn${d.who === first ? '' : ' turn-b'}"><dt>${esc(smart(d.who))}</dt><dd>${inline(d.text)}</dd></div>`).join('')}</dl>${s.note ? `<p class="scene-note">${inline(s.note)}</p>` : ''}</figure>`;
+      return `<figure class="scene"><figcaption>${inline(s.title)}</figcaption><dl>${s.lines.map((d) => `<div class="turn${d.who === first ? '' : ' turn-b'}"><dt class="who">${esc(smart(d.who))}</dt><dd lang="en">${inline(d.text)}</dd></div>`).join('')}</dl>${s.note ? `<p class="scene-note">${inline(s.note)}</p>` : ''}</figure>`;
     }).join(''),
     stick: `<div class="tips">${blocks(l.tips)}</div>`,
     mistakes: blocks(l.mistakes),
     firm: `<p>Not everything here carries the same weight. This is what you can bend and what you can’t.</p><dl class="claims">${l.claims.map((c) => `<div class="claim"><dt><span class="chip chip-${c.type}" title="${esc(claimTypes[c.type].blurb)}">${claimTypes[c.type].label}</span></dt><dd>${inline(c.text)}</dd></div>`).join('')}</dl>`,
-    check: `<div class="quiz" data-quiz><p class="quiz-q" id="quiz-q">${inline(l.quiz.question)}</p><div class="quiz-opts" role="group" aria-labelledby="quiz-q">${l.quiz.options.map((o) => `<button type="button" class="quiz-opt" data-correct="${o.correct}"><span>${inline(o.text)}</span>${icon(o.correct ? 'check' : 'x')}</button>`).join('')}</div><div class="quiz-result" role="status"></div><template><p class="quiz-why">${inline(l.quiz.why)}</p></template><noscript><p>Answer: ${inline(l.quiz.options.find((o) => o.correct).text)}</p></noscript></div>`,
+    check: `<div class="quiz" data-quiz><p class="quiz-q" id="quiz-q">${inline(l.quiz.question)}</p><div class="quiz-opts" role="group" aria-labelledby="quiz-q">${l.quiz.options.map((o) => `<button type="button" class="quiz-opt" data-correct="${o.correct}"><span${mine(o)}>${inline(o.text)}</span>${icon(o.correct ? 'check' : 'x')}</button>`).join('')}</div><div class="quiz-result" role="status"></div><template><p class="quiz-why">${inline(l.quiz.why)}</p></template><noscript><p>Answer: ${l.quiz.options.filter((o) => o.correct).map((o) => `<span${mine(o)}>${inline(o.text)}</span>`).join('')}</p></noscript></div>`,
   };
 }
 

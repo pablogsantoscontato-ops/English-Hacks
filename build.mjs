@@ -7,6 +7,9 @@ import { smart } from './src/lib/markdown.mjs';
 import { loadLessons } from './src/lib/lessons.mjs';
 import { loadMethods } from './src/lib/methods.mjs';
 import { loadPillars } from './src/lib/pillars.mjs';
+import { localize } from './src/lib/localize.mjs';
+import { lookup, translateData, translatePage } from './src/i18n/translate.mjs';
+import { faqPt } from './src/i18n/faq.pt.mjs';
 import { layout } from './src/components/layout.mjs';
 import { homePage } from './src/pages/home.mjs';
 import { libraryPage } from './src/pages/library.mjs';
@@ -26,29 +29,44 @@ const bundle = (dir, ext) => readdirSync(src(dir)).filter((f) => f.endsWith(ext)
 const lessonData = loadLessons(join(here, 'content/lessons'));
 const data = { ...lessonData, ...loadMethods(join(here, 'content/methods'), lessonData.bySlug) };
 data.pillars = loadPillars(join(here, 'content/pillars'), data);
-const pages = [
-  homePage(data), libraryPage(data), pillarsPage(data), methodsPage(data), aboutPage(data), faqPage(), settingsPage(), notFoundPage(),
+const build = (data) => [
+  homePage(data), libraryPage(data), pillarsPage(data), methodsPage(data), aboutPage(data), faqPage(data), settingsPage(), notFoundPage(),
   ...data.lessons.map((l) => lessonPage(l, data)),
   ...data.methods.map((m) => methodPage(m, data)),
 ];
+const pages = build(data);
+const dataPt = { ...localize(data, join(here, 'content/pt')), faq: faqPt };
+const pagesPt = build(dataPt);
 
 cpSync(src('assets'), join(OUT, 'assets'), { recursive: true });
 const boot = read('scripts', 'boot.js').replace(/^\s*\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').trim();
-for (const page of pages) write(page.path, layout(page, boot));
+const untranslated = new Set();
+pages.forEach((page, i) => {
+  const english = layout(page, boot);
+  write(page.path, english);
+  const twin = pagesPt[i];
+  if (twin.jsonLd) twin.jsonLd = JSON.parse(JSON.stringify({ ...translateData(twin.jsonLd), inLanguage: 'pt-BR' }).replaceAll(`"${site.url}`, `"${site.url}pt/`));
+  const { html, misses } = translatePage(layout(twin, boot, { pt: true }), english);
+  misses.forEach((m) => untranslated.add(m));
+  write(`pt/${twin.path}`, html);
+});
+if (untranslated.size) throw new Error(`Add these to src/i18n/pt.mjs:\n${[...untranslated].join('\n')}`);
 
 write('assets/site.css', bundle('styles', '.css'));
 write('assets/site.js', `(function () {\n'use strict';\n${bundle('scripts', '.js')}\n})();\n`);
-write('assets/search-index.js', `window.EM_INDEX=${JSON.stringify([...data.lessons.map((l) => ({
-  s: l.slug, t: smart(l.title), d: smart(l.summary), k: l.keywords, c: categories.find((c) => c.id === l.category).name,
+const searchIndex = (data, say) => `window.EM_INDEX=${JSON.stringify([...data.lessons.map((l) => ({
+  s: l.slug, t: smart(l.title), d: smart(l.summary), k: l.keywords, c: say(categories.find((c) => c.id === l.category).name),
   l: l.level, m: l.minutes, x: l.searchText,
 })), ...data.methods.map((m) => ({
-  s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: m.skills.map((s) => s.name).join(' '), c: 'Learning method', x: m.searchText,
+  s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: [...m.skills.map((s) => say(s.name)), m.englishTitle].join(' '), c: say('Learning method'), x: m.searchText,
 })), ...data.pillars.map((p) => ({
-  s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: 'pillar pillars', c: 'Pillar of learning', x: p.searchText,
-}))])};\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${site.url}${p.path === 'index.html' ? '' : p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+  s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: ['pillar pillars', p.englishTitle].join(' '), c: say('Pillar of learning'), x: p.searchText,
+}))])};\n`;
+write('assets/search-index.js', searchIndex(data, (s) => s));
+write('assets/search-index.pt.js', searchIndex(dataPt, (s) => lookup(s) ?? s).replace(/\*/g, ''));
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'pt/'].flatMap((dir) => pages.filter((p) => !p.noindex).map((p) => `<url><loc>${site.url}${dir}${p.path === 'index.html' ? '' : p.path}</loc></url>`)).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);
 write('.nojekyll', '');
-const stale = ['lessons', 'methods'].flatMap((dir) => readdirSync(join(OUT, dir)).map((f) => `${dir}/${f}`)).filter((f) => !written.has(f));
+const stale = ['lessons', 'methods', 'pt/lessons', 'pt/methods'].flatMap((dir) => readdirSync(join(OUT, dir)).map((f) => `${dir}/${f}`)).filter((f) => !written.has(f));
 if (stale.length) console.warn(`No longer built, remove by hand if you don't need them: ${stale.map((f) => `docs/${f}`).join(', ')}`);
-console.log(`Built ${pages.length} pages (${data.lessons.length} lessons, ${data.methods.length} methods) into docs/`);
+console.log(`Built ${pages.length} pages in two languages (${data.lessons.length} lessons, ${data.methods.length} methods) into docs/`);

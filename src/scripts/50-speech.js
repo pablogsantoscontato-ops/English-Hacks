@@ -12,7 +12,7 @@ if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
     $$('.is-speaking').forEach((b) => b.classList.remove('is-speaking'));
     if (wasPlaying) return;
     const chosen = voice();
-    if (!chosen) return toast('No English voice is installed on this device.');
+    if (!chosen) return toast(tr('No English voice is installed on this device.'));
     const line = new SpeechSynthesisUtterance(text);
     line.voice = chosen;
     line.lang = chosen.lang;

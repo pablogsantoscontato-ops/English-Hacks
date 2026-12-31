@@ -1,6 +1,7 @@
 /* Shared helpers */
 const EM = window.EM;
 const root = document.body.dataset.root;
+const assets = document.body.dataset.assets;
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const el = (tag, props = {}, ...kids) => {
@@ -21,7 +22,7 @@ function toast(message, undo) {
   ($('dialog[open]') || document.body).append(box);
   box.replaceChildren(el('span', { textContent: message }));
   if (undo) {
-    const button = el('button', { type: 'button', textContent: 'Undo' });
+    const button = el('button', { type: 'button', textContent: tr('Undo') });
     button.addEventListener('click', () => { undo(); box.classList.remove('is-on'); });
     box.append(button);
   }
@@ -32,6 +33,7 @@ function toast(message, undo) {
 
 /* The base element on the 404 page would send "#main" to the home page. */
 $('.skip-link').addEventListener('click', (e) => { e.preventDefault(); $('#main').focus(); $('#main').scrollIntoView(); });
+$('.to-top').addEventListener('click', (e) => { e.preventDefault(); scrollTo(0, 0); $('.logo').focus({ preventScroll: true }); });
 
 /* Dialogs: native focus trap and Escape, plus backdrop click and focus return */
 $$('[data-open]').forEach((opener) => {
@@ -53,5 +55,5 @@ $$('dialog').forEach((d) => {
   d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   d.addEventListener('close', () => document.body.append($('#toast')));
 });
-const wide = matchMedia('(min-width: 52rem)');
+const wide = matchMedia('(min-width: 58rem)');
 wide.addEventListener?.('change', () => { if (wide.matches) $('#menu-dialog').close(); });
