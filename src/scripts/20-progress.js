@@ -1,0 +1,39 @@
+/* Learned lessons, stored only in this browser */
+const PROGRESS = 'em:learned';
+const learned = () => { const v = store.get(PROGRESS, []); return new Set(Array.isArray(v) ? v : []); };
+
+function paintProgress() {
+  const done = learned();
+  $$('[data-lesson]').forEach((item) => {
+    const is = done.has(item.dataset.lesson);
+    item.classList.toggle('is-learned', is);
+    $('.done-flag', item).hidden = !is;
+  });
+  const button = $('[data-mark-learned]');
+  if (button) {
+    const is = done.has($('[data-lesson-page]').dataset.lessonPage);
+    button.setAttribute('aria-pressed', is);
+    $('span', button).textContent = is ? 'Learned' : 'Mark as learned';
+  }
+  document.dispatchEvent(new Event('progress'));
+}
+function saveProgress(set) {
+  if (!store.set(PROGRESS, [...set])) toast('This browser is blocking storage, so progress can’t be saved.');
+  paintProgress();
+}
+$('[data-mark-learned]')?.addEventListener('click', () => {
+  const done = learned();
+  const slug = $('[data-lesson-page]').dataset.lessonPage;
+  const added = !done.delete(slug);
+  if (added) done.add(slug);
+  saveProgress(done);
+  toast(added ? 'Marked as learned.' : 'Moved back to not learned.');
+});
+$$('[data-clear-progress]').forEach((b) => b.addEventListener('click', () => {
+  const previous = learned();
+  if (!previous.size) return toast('You haven’t marked any lessons yet.');
+  saveProgress(new Set());
+  toast(`Cleared ${previous.size} learned ${previous.size === 1 ? 'lesson' : 'lessons'}.`, () => saveProgress(previous));
+}));
+window.addEventListener('storage', (e) => { if (e.key === PROGRESS) paintProgress(); });
+paintProgress();

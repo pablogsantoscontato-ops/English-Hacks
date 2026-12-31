@@ -1,0 +1,221 @@
+/**
+ * End-to-end checks in Chromium. Needs Playwright: npm i -g playwright && npx playwright install chromium
+ * Run after a build with: npm run test:browser
+ */
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { serve } from './server.mjs';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const { server, url } = await serve();
+const browser = await chromium.launch();
+const errors = [];
+let failed = 0;
+
+async function open(path, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(`${path}: ${e.message}`));
+  page.on('console', (m) => m.type() === 'error' && !/404/.test(m.text()) && !page.url().startsWith('file:') && !/file:\/\//.test(m.text()) && errors.push(`${path}: ${m.text()}`));
+  await page.goto(url + path);
+  return page;
+}
+const attr = (page, name) => page.evaluate((n) => document.documentElement.dataset[n], name);
+const visibleCards = (page) => page.locator('#lib-grid .card:visible').count();
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+
+const checks = {
+  async 'theme: follows the system, toggles, persists across pages'() {
+    const p = await open('index.html', { colorScheme: 'dark' });
+    assert.equal(await attr(p, 'theme'), 'dark');
+    await p.locator('.header-tools [data-theme-toggle]').click();
+    await p.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+    for (const path of ['library.html', 'lessons/get.html', 'faq.html', 'about.html', 'settings.html']) {
+      await p.goto(url + path);
+      assert.equal(await attr(p, 'theme'), 'light', path);
+    }
+    await p.locator('.settings-page .opt', { hasText: 'System default' }).click();
+    await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+    await p.emulateMedia({ colorScheme: 'light' });
+    await p.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  },
+  async 'settings: every control changes the page, saves and restores'() {
+    const p = await open('settings.html');
+    const prose = p.locator('.preview .prose');
+    const css = (name) => prose.evaluate((n, k) => getComputedStyle(n)[k], name);
+    const pick = (key, value) => p.locator(`.settings-page [data-setting=${key}][value=${value}]`).check({ force: true });
+    const before = { size: await css('fontSize'), line: await css('lineHeight'), width: await css('maxWidth'), font: await css('fontFamily'), color: await css('color') };
+    await p.locator('.settings-page [data-scale="1"]').click();
+    assert.ok(parseFloat(await css('fontSize')) > parseFloat(before.size));
+    await p.locator('.settings-page [data-scale="0"]').click();
+    assert.equal(await css('fontSize'), before.size);
+    for (let i = 0; i < 4; i++) await p.locator('.settings-page [data-scale="1"]').click();
+    assert.ok(await p.locator('.settings-page [data-scale="1"]').isDisabled());
+    assert.equal(await p.locator('.settings-page output').textContent(), '150%');
+    await pick('leading', 'relaxed'); await pick('measure', 'narrow'); await pick('font', 'sans'); await pick('contrast', 'high');
+    await pick('motion', 'none'); await pick('translations', 'tap');
+    for (const [k, prop] of [['line', 'lineHeight'], ['width', 'maxWidth'], ['font', 'fontFamily'], ['color', 'color']]) assert.notEqual(await css(prop), before[k], k);
+    await p.goto(`${url}lessons/get.html`);
+    assert.equal(await attr(p, 'motion'), 'none');
+    assert.equal(await p.locator('.btn-primary').first().evaluate((n) => getComputedStyle(n).transitionDuration), '0s');
+    assert.equal(await p.locator('.ex-pt p').first().isVisible(), false);
+    await p.locator('.reveal').first().click();
+    assert.ok(await p.locator('.ex-pt p').first().isVisible());
+    await p.locator('.lesson-meta [data-open=settings-dialog]').click();
+    await p.locator('#settings-dialog [data-reset-settings]').click();
+    assert.equal(await attr(p, 'translations'), 'show');
+    await p.locator('#toast button').click();
+    assert.equal(await attr(p, 'translations'), 'tap');
+    await p.locator('#settings-dialog [data-reset-settings]').click();
+    await p.reload();
+    assert.equal(await attr(p, 'motion'), 'full');
+  },
+  async 'motion: prefers-reduced-motion is respected until the visitor chooses'() {
+    const p = await open('settings.html', { reducedMotion: 'reduce' });
+    assert.equal(await attr(p, 'motion'), 'reduced');
+    assert.ok(await p.locator('.settings-page [data-motion-note]').isVisible());
+    await p.goto(`${url}index.html`);
+    assert.equal(await p.locator('.hero-title .st-s').first().evaluate((n) => getComputedStyle(n).animationName), 'none');
+  },
+  async 'library: search, filters, sorting, address and empty state'() {
+    const p = await open('library.html');
+    const total = await visibleCards(p);
+    assert.ok(total >= 40);
+    await p.locator('#lib-q').fill('say or tell');
+    await p.waitForFunction(() => /for “say or tell”/.test(document.querySelector('#lib-count').textContent));
+    assert.equal(await p.locator('#lib-grid .card:visible').first().getAttribute('data-lesson'), 'say-tell-speak-talk');
+    await p.locator('#lib-q').fill('voce');
+    await p.waitForFunction(() => /for “voce”/.test(document.querySelector('#lib-count').textContent));
+    assert.ok(await visibleCards(p) > 3, 'Portuguese without accents');
+    await p.locator('#lib-q').fill('zzzz');
+    await p.locator('#lib-empty').waitFor();
+    await p.locator('[data-clear-filters]').click();
+    await p.waitForFunction((n) => document.querySelectorAll('#lib-grid .card:not([hidden])').length === n, total);
+    await p.locator('.filter-category .filter-opt', { hasText: 'Phrasal Verbs' }).click();
+    assert.equal(await visibleCards(p), 4);
+    assert.match(p.url(), /category=phrasal/);
+    await p.locator('.filter-opt', { hasText: 'Beginner' }).click();
+    assert.equal(await visibleCards(p), 1);
+    await p.reload();
+    assert.equal(await visibleCards(p), 1);
+    await p.locator('#lib-clear').click();
+    await p.locator('select[name=sort]').selectOption('title');
+    const titles = await p.locator('#lib-grid .card:visible').evaluateAll((c) => c.map((x) => x.dataset.title));
+    assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, 'en')));
+    await p.locator('#lib-grid .card:visible').first().click();
+    await p.waitForURL(/lessons\//);
+  },
+  async 'home: search form reaches filtered results, category links work, rhythm demo runs'() {
+    const p = await open('index.html');
+    await p.locator('[data-bench-mode=loud]').click();
+    assert.match(await p.locator('#bench-0 .bench-line').innerText(), /gonna/);
+    await p.locator('[data-bench-pick="2"]').click();
+    assert.ok(await p.locator('#bench-2').isVisible());
+    await p.locator('.cat-index a').nth(3).click();
+    await p.waitForURL(/category=listening/);
+    assert.equal(await visibleCards(p), 4);
+    await p.goto(`${url}index.html`);
+    await p.locator('#home-q').fill('schwa');
+    await p.locator('.closing button').click();
+    await p.waitForURL(/library\.html\?q=schwa/);
+    await p.waitForFunction(() => /for “schwa”/.test(document.querySelector('#lib-count').textContent));
+    assert.equal(await p.locator('#lib-grid .card:visible').first().getAttribute('data-lesson'), 'schwa');
+  },
+  async 'quick search: keyboard only, from open to lesson'() {
+    const p = await open('about.html');
+    await p.keyboard.press('/');
+    await p.keyboard.type('shadowing');
+    await p.locator('#quick-results [role=option]').first().waitFor();
+    await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowUp');
+    await p.keyboard.press('Enter');
+    await p.waitForURL(/lessons\/shadowing/);
+    await p.locator('.search-trigger').click();
+    await p.keyboard.press('Escape');
+    await p.locator('#search-dialog').waitFor({ state: 'hidden' });
+    assert.ok(await p.locator('.search-trigger').evaluate((n) => n === document.activeElement), 'focus returns');
+  },
+  async 'lesson: quiz, learned state, outline and next link'() {
+    const p = await open('lessons/get.html');
+    await p.locator('.quiz-opt[data-correct=false]').first().click();
+    assert.match(await p.locator('.quiz-result').innerText(), /Try another/);
+    await p.locator('.quiz-opt[data-correct=true]').click();
+    assert.match(await p.locator('.quiz-result').innerText(), /That’s right/);
+    await p.locator('[data-mark-learned]').click();
+    await p.locator('.toc-wide a', { hasText: 'Examples' }).click();
+    assert.match(p.url(), /#examples/);
+    await p.goto(`${url}library.html?progress=done`);
+    assert.equal(await visibleCards(p), 1);
+    await p.goto(`${url}settings.html`);
+    await p.locator('.settings-page [data-clear-progress]').click();
+    assert.equal(await p.evaluate(() => localStorage.getItem('em:learned')), '[]');
+  },
+  async 'faq: single items and the open-all button'() {
+    const p = await open('faq.html');
+    await p.locator('.faq-item summary').first().focus();
+    await p.keyboard.press('Enter');
+    assert.equal(await p.locator('.faq-item[open]').count(), 1);
+    await p.locator('[data-faq-toggle]').click();
+    assert.equal(await p.locator('.faq-item:not([open])').count(), 0);
+    await p.locator('[data-faq-toggle]', { hasText: 'Close all' }).click();
+    assert.equal(await p.locator('.faq-item[open]').count(), 0);
+  },
+  async 'phone: menu, theme and filters'() {
+    const p = await open('index.html', phone);
+    await p.locator('[data-open=menu-dialog]').tap();
+    await p.locator('#menu-dialog [data-theme-toggle]').tap();
+    await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+    await p.locator('.menu-nav a', { hasText: 'Library' }).tap();
+    await p.waitForURL(/library/);
+    await p.locator('.more-filters summary').tap();
+    await p.locator('.filter-opt', { hasText: 'Beginner' }).tap();
+    await p.waitForFunction(() => document.querySelectorAll('#lib-grid .card:not([hidden])').length < 42);
+  },
+  async '404: styled at any depth, with working links'() {
+    const p = await open('some/missing/page');
+    assert.equal(await p.locator('h1').evaluate((n) => getComputedStyle(n).fontFamily.includes('Mona')), true);
+    await p.locator('.not-found a', { hasText: 'Browse all lessons' }).click();
+    await p.waitForURL(`${url}library.html`);
+  },
+  async 'works when opened from disk, and survives broken saved settings'() {
+    const p = await open('index.html');
+    await p.evaluate(() => localStorage.setItem('em:settings', '{"theme":"pink","scale":9}'));
+    await p.reload();
+    assert.equal(await attr(p, 'theme'), 'light');
+    await p.goto(new URL('../docs/library.html', import.meta.url).href);
+    await p.locator('#lib-q').fill('schwa');
+    await p.waitForFunction(() => /for “schwa”/.test(document.querySelector('#lib-count').textContent));
+    assert.ok(await p.evaluate(async () => (await document.fonts.load('700 20px "Mona Sans"')).length), 'fonts load from disk');
+  },
+};
+
+/** No page may scroll sideways, at any size, including with the largest text. */
+async function overflow(width, scale) {
+  const context = await browser.newContext({ viewport: { width, height: 900 } });
+  await context.addInitScript((s) => localStorage.setItem('em:settings', JSON.stringify({ scale: s, motion: 'none' })), scale);
+  const page = await context.newPage();
+  const docs = fileURLToPath(new URL('../docs/', import.meta.url));
+  const bad = [];
+  for (const file of readdirSync(docs, { recursive: true }).filter((f) => f.endsWith('.html'))) {
+    await page.goto(url + file, { waitUntil: 'load' });
+    const wide = await page.evaluate(() => {
+      const limit = document.documentElement.clientWidth;
+      if (document.documentElement.scrollWidth <= limit) return null;
+      return [...document.querySelectorAll('main *, header *, footer *')].filter((n) => n.getBoundingClientRect().right > limit + 1).slice(0, 3).map((n) => `${n.tagName}.${n.className}`).join(' ');
+    });
+    if (wide !== null) bad.push(`${file} at ${width}px, ${scale}%: ${wide}`);
+  }
+  await context.close();
+  assert.deepEqual(bad, []);
+}
+for (const [w, s] of [[320, 100], [390, 150], [768, 100], [1024, 125], [1440, 100], [2560, 100]]) checks[`layout: no sideways scroll at ${w}px, text ${s}%`] = () => overflow(w, s);
+
+await Promise.all(Object.entries(checks).map(async ([name, run]) => {
+  try { await run(); console.log(`ok   ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message.split('\n').slice(0, 12).join('\n     ')}`); }
+}));
+if (errors.length) { failed++; console.log('FAIL console errors\n     ' + errors.join('\n     ')); }
+await browser.close();
+server.close();
+console.log(failed ? `${failed} failed` : 'All browser checks passed');
+process.exit(failed ? 1 : 0);

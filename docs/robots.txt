@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pablogsantoscontato-ops.github.io/English-Hacks/sitemap.xml

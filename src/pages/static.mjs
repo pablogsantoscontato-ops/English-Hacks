@@ -1,0 +1,75 @@
+/** About, FAQ, Settings and 404. */
+import { blocks, esc, inline, plain, smart } from '../lib/markdown.mjs';
+import { icon, mark, stressHeading } from '../components/primitives.mjs';
+import { settingsPanel } from '../components/settings-panel.mjs';
+import { site, startPath } from '../config.mjs';
+
+export function aboutPage({ lessons }) {
+  const body = `<div class="wrap page-top about">
+<header class="page-head">${stressHeading('h1', '[Eng]lish makes [sense]. [Some]body just has to ex[plain] it.')}<p class="lede">English Mastery is a free library about how English works when people use it: at work, on the phone, at a party, in a hurry.</p></header>
+<div class="about-body">
+<section data-reveal><h2>Why it exists</h2><p>Many students know the grammar and still can’t follow a movie. They’ve finished three books and still freeze when someone asks a simple question. That gap rarely comes from a lack of effort. It comes from studying a tidy version of the language and then meeting the real one.</p><p>This library is about the space between the two. It covers the things that are easy to miss in a course: how words melt together, why some correct sentences sound odd, which rules are really preferences, and how to practice so that it lasts.</p></section>
+<section data-reveal><h2>What we’re trying to do</h2><ul><li>Explain each idea so that you can use it the same day.</li><li>Show natural American English, and point out where other varieties differ.</li><li>Give Portuguese speakers the comparisons that help them, without turning every lesson into a translation exercise.</li><li>Be honest about how certain each claim is.</li></ul></section>
+<section data-reveal class="beliefs"><h2>How we think people learn</h2>
+<div class="belief"><h3>Meaning comes first</h3><p>You learn a language largely by understanding messages in it. So examples come with situations, and translation is there as support, not as the method.</p></div>
+<div class="belief"><h3>Patterns beat piles of rules</h3><p>A few patterns explain thousands of sentences. We’d rather give you one idea that works on Monday than twelve exceptions for an exam.</p></div>
+<div class="belief"><h3>Grammar is a tool</h3><p>It’s useful when it clears something up, and it gets in the way when it comes before you’ve heard the language. We use as much as the point needs.</p></div>
+<div class="belief"><h3>An accent is not an error</h3><p>The goal is to be understood easily and to feel like yourself. Rhythm and clear endings get you further than trying to erase where you’re from.</p></div>
+<div class="belief"><h3>Small and often wins</h3><p>Twenty minutes today and twenty tomorrow will outlast one long weekend. The lessons are short for that reason.</p></div></section>
+<section data-reveal><h2>What it doesn’t replace</h2><p>Reading about English isn’t the same as using it. These ${lessons.length} lessons work best next to things you enjoy listening to, people you can talk to and a bit of review.</p><div class="button-row"><a class="btn btn-primary" href="lessons/${startPath[0]}.html">Read the first lesson</a><a class="btn btn-quiet" href="library.html">Explore the library</a></div></section>
+<section class="credits" aria-labelledby="credits-title">${mark()}<h2 id="credits-title">Credits</h2><p class="credit-line">Created by Pablo Gonçalves Santos</p><p class="credit-line">Developed with the assistance of Claude.</p><p class="credit-small">Set in Mona Sans and Literata, both under the SIL Open Font License. Icons from Lucide.</p></section>
+</div></div>`;
+  return { path: 'about.html', active: 'about', title: 'About', description: 'Why English Mastery exists, what it aims to do and how we think people learn a language.', body, bodyClass: 'page-about' };
+}
+
+const FAQ = [
+  ['Getting started', [
+    ['Is this platform suitable for beginners?', 'Yes, if you can read simple English. Lessons marked *Beginner* use short explanations, and every example has a Portuguese translation.\n\nIf you’re starting from absolute zero, begin with a basic course or simple videos with images, then come back when you can follow a short paragraph. You can filter the library by level.', [['library.html?level=Beginner', 'See beginner lessons']]],
+    ['How should I use this website?', 'Read one lesson, not five. Then use it the same day: say the examples aloud, write two sentences about your life and listen for the pattern in something you watch.\n\nIf you don’t know where to begin, follow the seven recommended lessons on the home page. If something specific is bothering you, search for it.', [['index.html#start', 'See the seven lessons']]],
+    ['Is this platform free?', 'Yes. Every lesson is open, with no account, no ads and no trial period. Your settings and progress are saved in your own browser and aren’t sent anywhere.'],
+  ]],
+  ['How learning works', [
+    ['Do I need to study grammar?', 'Some, at the right moment. Grammar is most useful when it explains something you’ve already heard or read. It helps least when you memorize rules for sentences you’ve never met.\n\nA good order is: understand it, notice it, look up the explanation, then use it.', [['library.html?category=grammar', 'Grammar that actually matters']]],
+    ['Is comprehensible input effective?', 'Yes. Researchers broadly agree that you need a lot of language you can understand. What they debate is whether input is enough by itself. Speaking, interaction and some attention to form also seem to help, especially with accuracy.\n\nIn practice, make input the largest part of your week, not the only part.', [['lessons/comprehensible-input.html', 'How to use comprehensible input']]],
+    ['Should I memorize vocabulary?', 'Reviewing helps, and lists of isolated words help much less. Save words inside a sentence, review them with growing gaps and meet them again in things you read and hear.', [['lessons/learn-phrases.html', 'Learn phrases, not just words'], ['lessons/spaced-review.html', 'Remember what you learn']]],
+    ['Can I learn English without translating?', 'Mostly, and it gets easier with time. A quick translation is an efficient way to unlock an abstract word. The trouble starts when every sentence passes through Portuguese.\n\nLink words to images, actions and situations, and choose material that’s easy enough to follow without stopping. You can also hide the translations on this site: open Settings and choose *Tap to reveal*.', [['lessons/stop-translating.html', 'Stop translating in your head']]],
+  ]],
+  ['Fluency and practice', [
+    ['How can I become fluent?', 'Listen and read a lot at a level you can follow, speak regularly before you feel ready, and review what you’ve learned. There’s no single trick, and anyone who promises fluency in a few weeks is selling something.\n\nIt also helps to define it. *I can have a ten-minute conversation about my work* is a goal you can plan for.', [['lessons/weekly-plan.html', 'Build a study week that works']]],
+    ['How often should I practice?', 'Daily, if you can, even for a few minutes. Spreading practice out is better for memory than one long session. Twenty to thirty minutes on a normal day and five on a bad one is a realistic plan.', [['lessons/consistency.html', 'Why consistency wins']]],
+    ['Do I need to lose my accent?', 'No. Everyone has an accent, including native speakers. Work on what affects understanding: sentence rhythm, word stress and clear endings.', [['library.html?category=pronunciation', 'Pronunciation lessons']]],
+    ['Which English do you teach?', 'Everyday American English. When British usage differs in a way you’re likely to notice, the lesson says so. Neither one is more correct.'],
+  ]],
+  ['Using the site', [
+    ['Why can’t I hear the examples?', 'The listen buttons use the voices installed on your device, so the sound varies. If no English voice is installed, the site will tell you. You can usually add one in your device’s language or accessibility settings.'],
+    ['Will my settings and progress follow me to another device?', 'No. They’re stored only in the browser you’re using now. Clearing that browser’s data erases them.'],
+  ]],
+];
+
+export function faqPage() {
+  const all = FAQ.flatMap(([, qs]) => qs);
+  const item = ([q, a, links]) => `<details class="faq-item"><summary><h3>${esc(smart(q))}</h3>${icon('plus')}</summary><div class="faq-answer">${blocks(a)}${links ? `<p class="faq-links">${links.map(([h, t]) => `<a href="${h}">${esc(smart(t))}</a>`).join('')}</p>` : ''}</div></details>`;
+  const body = `<div class="wrap page-top"><header class="page-head"><h1>Questions, answered honestly</h1><p class="lede">About the site, and about learning English in general.</p></header>
+<div class="faq"><div class="faq-tools"><button type="button" class="text-btn" data-faq-toggle aria-pressed="false">Open all answers</button></div>
+${FAQ.map(([group, qs]) => `<section class="faq-group"><h2>${group}</h2><div>${qs.map(item).join('')}</div></section>`).join('')}</div></div>`;
+  return {
+    path: 'faq.html', active: 'faq', title: 'FAQ', description: 'Is it for beginners? Do I need grammar? How often should I practice? Straight answers about the site and about learning English.', body, bodyClass: 'page-faq',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a).replace(/\n+/g, ' ') } })) },
+  };
+}
+
+export function settingsPage() {
+  const body = `<div class="wrap page-top"><header class="page-head"><h1>Settings</h1><p class="lede">Make the site comfortable for your eyes and your pace. Changes apply everywhere, right away.</p></header>
+<div class="settings-page">${settingsPanel('page')}
+<aside class="preview" aria-label="Preview"><h2>Preview</h2><div class="prose"><p>When you hear a phrase you like, <b class="term">write it down whole</b>. A phrase brings its grammar with it, so there’s nothing left to assemble when you need it.</p><ul class="examples"><li><div><p class="ex-en">I changed my mind.</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">Mudei de ideia.</p></div></div></li></ul></div></aside></div></div>`;
+  return { path: 'settings.html', active: 'settings', title: 'Settings', description: 'Theme, text size, motion and reading preferences for English Mastery.', body, bodyClass: 'page-settings' };
+}
+
+export function notFoundPage() {
+  // GitHub Pages serves this file at any depth, so asset paths need an explicit base.
+  const head = `<script>(function(){if(location.protocol==='file:')return;var h=location.hostname,b=/\\.github\\.io$/.test(h)?'/'+location.pathname.split('/')[1]+'/':'/';var e=document.createElement('base');e.href=b;document.head.appendChild(e)})()</script>`;
+  const body = `<div class="wrap not-found"><p class="nf-line" aria-hidden="true"><s>This page exist.</s></p>${stressHeading('h1', 'This [page] [doesn’t] e[xist].')}<p class="lede">The grammar is fine. The address isn’t. The page may have moved, or the link may have a typo.</p>
+<form class="search-form" action="library.html" method="get" role="search"><label class="sr-only" for="nf-q">Search the library</label><div class="field">${icon('search')}<input id="nf-q" name="q" type="search" placeholder="Search for a lesson" autocomplete="off"></div><button class="btn btn-primary" type="submit">Search the library</button></form>
+<div class="button-row"><a class="btn btn-quiet" href="index.html">Go to the home page</a><a class="btn btn-quiet" href="library.html">Browse all lessons</a></div></div>`;
+  return { path: '404.html', active: '', title: 'Page not found', description: 'This page doesn’t exist. Search the library or go back to the home page.', body, head, noindex: true, bodyClass: 'page-404' };
+}

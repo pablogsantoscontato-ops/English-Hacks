@@ -1,0 +1,64 @@
+---
+title: How to remember what you learn
+category: strategies
+level: Intermediate
+summary: Rereading feels productive and does little. Pulling the answer out of your head is what builds memory.
+kind: idea
+before: Reading my notes again
+after: Closing my notes and trying to say it
+keywords: spaced repetition, anki, flashcards, retrieval practice, memory, review
+related: consistency, acquire-vocabulary, learn-phrases
+---
+
+## The idea
+Two ideas from memory research are worth more than a drawer full of notebooks.
+
+**Retrieval.** Trying to remember something strengthens it. Looking at it again mostly makes it feel familiar, and familiar isn't the same as known.
+
+**Spacing.** Reviews work better when there's a gap between them, and the gap can grow: one day, three days, a week, a month.
+
+Apps such as Anki combine both. You see a prompt, you try to answer, and the app decides when to show it again. Paper cards in three boxes labeled *daily*, *weekly* and *monthly* work too.
+
+### What a good card looks like
+| Weak card | Strong card |
+| get over = superar | It took me a year to ___ the breakup. (superar) |
+| A list of ten meanings | One meaning, one sentence |
+| A sentence with four new words | A sentence with one new word |
+
+Keep one new thing per card. Use sentences from things you've watched or read, because the memory of the scene comes free.
+## Why it matters
+Most of what you study will fade unless you meet it again. Ten minutes of smart review protects the hours you spent finding those words. It also shows you, honestly, what you know and what you only recognize.
+## Examples
+- I keep forgetting this one. = Vivo esquecendo essa.
+- Let me see if I remember. = Deixa eu ver se lembro.
+- I need to brush up on my English. = Preciso dar uma melhorada no meu inglês.
+- It didn't stick. = Não fixou.
+- I know it by heart. = Sei de cor.
+## Right and wrong
+- Remember me to buy milk. | Remind me to buy milk. | You *remember* by yourself. Someone *reminds* you.
+- I forgot my book at home. | I left my book at home. | With a place, use *leave*.
+~ Reread the page three times. | Read once, cover it, say what you remember. | The effort is the exercise.
+## In real life
+@ A two-minute review
+You (looking at a card): "I'm looking forward ___ you." To see? No. To seeing you.
+You: I'm looking forward to seeing you on Friday.
+> You hesitated, chose, checked and then used it in a new sentence. That short struggle is where the learning is.
+## Make it stick
+- Answer out loud before you flip the card. Silent guessing makes it easy to cheat.
+- Add no more than five to ten new cards a day. Today's new cards are tomorrow's reviews.
+- Delete cards that annoy you. If the word matters, you'll meet it again.
+## Common mistakes
+- Downloading a deck of 5,000 words. Cards you made yourself come with a context.
+- Making review the entire study plan. Cards keep words alive. Reading and conversation teach you to use them.
+- Quitting after a week away because 300 reviews are waiting. Do twenty a day until it's under control.
+## How firm is this
+- research: Retrieval practice and spacing both have strong experimental support across many subjects.
+- advice: The intervals and daily limits are rough guides. Good apps adjust them for you.
+- context: Some people dislike cards. Heavy reading and regular conversation also create spaced encounters, just less predictably.
+## Check yourself
+Q: You've just finished a lesson. Which activity helps you remember it most?
+- [ ] Reading it again right away
+- [x] Closing it and writing down the main points from memory
+> Retrieval is harder than rereading, and that's why it works.
+## Remember this
+Test yourself, wait, and test yourself again. If it feels a little hard, it's working.

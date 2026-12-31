@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function () {
+var KEY = 'em:settings';
+var root = document.documentElement;
+var media = function (q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; };
+var EM = (window.EM = {
+KEY: KEY,
+SCALES: [87.5, 100, 112.5, 125, 137.5, 150],
+defaults: { theme: 'system', scale: 100, motion: null, font: 'serif', contrast: 'standard', leading: 'comfortable', measure: 'comfortable', translations: 'show' },
+allowed: { theme: ['light', 'dark', 'system'], motion: ['full', 'reduced', 'none'], font: ['serif', 'sans'], contrast: ['soft', 'standard', 'high'], leading: ['compact', 'comfortable', 'relaxed'], measure: ['narrow', 'comfortable', 'wide'], translations: ['show', 'tap'] },
+darkQuery: media('(prefers-color-scheme: dark)'),
+motionQuery: media('(prefers-reduced-motion: reduce)'),
+read: function () {
+var out = Object.assign({}, EM.defaults), saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+Object.keys(EM.allowed).forEach(function (k) { if (EM.allowed[k].indexOf(saved[k]) > -1) out[k] = saved[k]; });
+if (EM.SCALES.indexOf(saved.scale) > -1) out.scale = saved.scale;
+return out;
+},
+theme: function (s) { return s.theme === 'system' ? (EM.darkQuery.matches ? 'dark' : 'light') : s.theme; },
+motion: function (s) { return s.motion || (EM.motionQuery.matches ? 'reduced' : 'full'); },
+apply: function (s) {
+root.dataset.theme = EM.theme(s);
+root.dataset.motion = EM.motion(s);
+['font', 'contrast', 'leading', 'measure', 'translations'].forEach(function (k) { root.dataset[k] = s[k]; });
+root.style.setProperty('--scale', s.scale / 100);
+var tc = document.querySelector('meta[name="theme-color"]');
+if (tc) tc.content = root.dataset.theme === 'dark' ? '#0d1a17' : '#f5f8f6';
+},
+});
+root.classList.add('js');
+EM.apply(EM.read());
+})();</script>
+
+<title>Settings | English Mastery</title>
+<meta name="description" content="Theme, text size, motion and reading preferences for English Mastery.">
+<link rel="canonical" href="https://pablogsantoscontato-ops.github.io/English-Hacks/settings.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Mastery">
+<meta property="og:title" content="Settings | English Mastery">
+<meta property="og:description" content="Theme, text size, motion and reading preferences for English Mastery.">
+<meta property="og:url" content="https://pablogsantoscontato-ops.github.io/English-Hacks/settings.html">
+<meta property="og:image" content="https://pablogsantoscontato-ops.github.io/English-Hacks/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f8f6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body class="page-settings" data-root="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-row">
+<a class="logo" href="index.html" aria-label="English Mastery, home"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a>
+<nav class="main-nav" aria-label="Main"><a href="library.html">Library</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
+<div class="header-tools">
+<button type="button" class="search-trigger" data-open="search-dialog" aria-label="Search lessons" aria-keyshortcuts="/"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span>Search lessons</span><kbd aria-hidden="true">/</kbd></button>
+<button type="button" class="icon-btn only-wide theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button>
+<a class="icon-btn only-wide" href="settings.html" data-open="settings-dialog" aria-label="Settings" aria-current="page"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /></svg></a>
+<button type="button" class="icon-btn only-narrow" data-open="menu-dialog" aria-label="Open menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1"><div class="wrap page-top"><header class="page-head"><h1>Settings</h1><p class="lede">Make the site comfortable for your eyes and your pace. Changes apply everywhere, right away.</p></header>
+<div class="settings-page"><div class="settings"><section class="settings-group"><h2 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg>Appearance</h2><fieldset class="setting"><legend class="setting-label">Theme</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="page-theme" value="light" data-setting="theme"><span>Light</span></label><label class="opt"><input type="radio" name="page-theme" value="dark" data-setting="theme"><span>Dark</span></label><label class="opt"><input type="radio" name="page-theme" value="system" data-setting="theme"><span>System default</span></label></div></fieldset></section><section class="settings-group"><h2 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></svg>Typography</h2><div class="setting"><span class="setting-label" id="page-scale">Text size</span>
+<div class="stepper" role="group" aria-labelledby="page-scale">
+<button type="button" data-scale="-1" aria-label="Decrease text size"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></button>
+<output data-scale-value aria-live="polite">100%</output>
+<button type="button" data-scale="1" aria-label="Increase text size"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
+<button type="button" class="stepper-reset" data-scale="0">Default size</button>
+</div></div></section><section class="settings-group"><h2 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg>Animations</h2><fieldset class="setting"><legend class="setting-label">Motion</legend>
+<div class="choices"><label class="opt"><input type="radio" name="page-motion" value="full" data-setting="motion"><span>Enable animations<small>Entrances, transitions and hover movement.</small></span></label><label class="opt"><input type="radio" name="page-motion" value="reduced" data-setting="motion"><span>Reduce animations<small>Short fades only. Nothing slides or grows.</small></span></label><label class="opt"><input type="radio" name="page-motion" value="none" data-setting="motion"><span>Disable non-essential animations<small>Changes happen instantly.</small></span></label></div><p class="setting-help" data-motion-note hidden>Your device asks for reduced motion, so this starts on Reduce animations. You can change it here.</p></fieldset></section><section class="settings-group"><h2 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Reading experience</h2><fieldset class="setting"><legend class="setting-label">Reading typeface</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="page-font" value="serif" data-setting="font"><span>Serif</span></label><label class="opt"><input type="radio" name="page-font" value="sans" data-setting="font"><span>Sans serif</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Text contrast</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="page-contrast" value="soft" data-setting="contrast"><span>Soft</span></label><label class="opt"><input type="radio" name="page-contrast" value="standard" data-setting="contrast"><span>Standard</span></label><label class="opt"><input type="radio" name="page-contrast" value="high" data-setting="contrast"><span>High</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Line spacing</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="page-leading" value="compact" data-setting="leading"><span>Compact</span></label><label class="opt"><input type="radio" name="page-leading" value="comfortable" data-setting="leading"><span>Comfortable</span></label><label class="opt"><input type="radio" name="page-leading" value="relaxed" data-setting="leading"><span>Relaxed</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Reading width</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="page-measure" value="narrow" data-setting="measure"><span>Narrow</span></label><label class="opt"><input type="radio" name="page-measure" value="comfortable" data-setting="measure"><span>Comfortable</span></label><label class="opt"><input type="radio" name="page-measure" value="wide" data-setting="measure"><span>Wide</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Portuguese translations</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="page-translations" value="show" data-setting="translations"><span>Always show</span></label><label class="opt"><input type="radio" name="page-translations" value="tap" data-setting="translations"><span>Tap to reveal</span></label></div></fieldset></section>
+<section class="settings-group"><h2 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>Preferences</h2>
+<p class="setting-help">Every change is saved in this browser as soon as you make it.</p>
+<div class="button-row"><button type="button" class="btn btn-quiet" data-reset-settings>Restore default settings</button><button type="button" class="btn btn-quiet" data-clear-progress>Clear learned lessons</button></div></section></div>
+<aside class="preview" aria-label="Preview"><h2>Preview</h2><div class="prose"><p>When you hear a phrase you like, <b class="term">write it down whole</b>. A phrase brings its grammar with it, so there’s nothing left to assemble when you need it.</p><ul class="examples"><li><div><p class="ex-en">I changed my mind.</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">Mudei de ideia.</p></div></div></li></ul></div></aside></div></div></main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><p>English Mastery is a free library for people who want to use English, not just study it.</p></div>
+<nav aria-label="Footer"><a href="library.html">Library</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="settings.html">Settings</a></nav>
+<p class="footer-credit">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p>
+</div></footer>
+
+<dialog class="dialog dialog-search" id="search-dialog" aria-label="Search lessons">
+<div class="search-head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input type="search" id="quick-search" placeholder="Try “get”, “listening” or “saudade”" aria-label="Search lessons" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="quick-results" aria-autocomplete="list"><button type="button" class="icon-btn" data-close aria-label="Close search"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<div class="search-status" id="quick-status" role="status"></div>
+<div class="quick-results" id="quick-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<dialog class="dialog dialog-menu" id="menu-dialog" aria-label="Menu">
+<div class="dialog-head"><a class="logo" href="index.html" aria-label="English Mastery, home"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a><button type="button" class="icon-btn" data-close aria-label="Close menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<nav class="menu-nav" aria-label="Menu"><a href="index.html">Home</a><a href="library.html">Library</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="settings.html" aria-current="page">Settings</a></nav>
+<div class="menu-foot"><span>Theme</span><button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

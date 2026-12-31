@@ -1,0 +1,76 @@
+import { categories, claimTypes, popular, rhythmSentences, site, startPath } from '../config.mjs';
+import { esc, inline, smart } from '../lib/markdown.mjs';
+import { categoryTile, icon, stressHeading } from '../components/primitives.mjs';
+import { categoryOf, lessonCard } from '../components/lesson-card.mjs';
+
+const token = ([paper, loud, strong], i, joins) =>
+  `<span class="tok${strong ? ' tok-strong' : ''}${joins.includes(i) ? ' tok-join' : ''}"><span class="tok-paper">${esc(paper)} </span><span class="tok-loud">${esc(loud)} </span></span>`;
+
+function rhythmDemo() {
+  const panels = rhythmSentences.map((s, i) => {
+    const written = s.tokens.map((t) => t[0]).join(' ');
+    return `<div class="bench-panel" id="bench-${i}"${i ? ' hidden' : ''} data-speak-text="${esc(written)}">
+<p class="bench-line" lang="en">${s.tokens.map((t, n) => token(t, n, s.joins)).join('<wbr>')}</p>
+<p class="bench-note"><span>${esc(s.note)}</span> <a href="lessons/${s.lesson}.html">See how it works</a></p>
+</div>`;
+  }).join('');
+  return `<section class="bench" data-mode="paper" aria-label="Hear the rhythm of a sentence">
+<div class="bench-bar">
+<div class="bench-switch" role="group" aria-label="Sentence view"><button type="button" aria-pressed="true" data-bench-mode="paper">On paper</button><button type="button" aria-pressed="false" data-bench-mode="loud">Out loud</button></div>
+<button type="button" class="bench-listen" data-bench-listen hidden>${icon('volume-2')}<span>Listen</span></button>
+</div>
+<div class="bench-stage" aria-live="polite">${panels}</div>
+<div class="bench-picks" role="group" aria-label="Choose a sentence">${rhythmSentences.map((s, i) => `<button type="button" aria-pressed="${!i}" data-bench-pick="${i}">${s.label}</button>`).join('')}</div>
+</section>`;
+}
+
+export function homePage({ lessons, bySlug }) {
+  const path = startPath.map((slug) => bySlug.get(slug));
+  const count = (id) => lessons.filter((l) => l.category === id).length;
+  const body = `
+<section class="hero wrap">
+${stressHeading('h1', '[Learn] the [Eng]lish [peo]ple [ac]tually [speak].', 'hero-title')}
+<div class="hero-grid">
+<div class="hero-copy">
+<p class="lede">English squeezes some words and stretches others. It has favorite phrases, quiet rules and shortcuts nobody writes on the board. We explain them clearly, one short lesson at a time.</p>
+<div class="button-row"><a class="btn btn-primary" href="library.html">Explore the library</a><a class="btn btn-quiet" href="#start">See where to start</a></div>
+<p class="hero-fine">${lessons.length} lessons, free, no account needed.</p>
+</div>
+${rhythmDemo()}
+</div>
+</section>
+
+<section class="section wrap" id="start" data-reveal>
+<div class="section-head"><h2>Start with these seven</h2><p>Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.</p></div>
+<ol class="path">${path.map((l) => `<li data-lesson="${l.slug}"><a href="lessons/${l.slug}.html"><span class="path-title">${esc(smart(l.title))}</span><span class="path-sum">${esc(smart(l.summary))}</span></a><span class="path-meta">${l.minutes} min<span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></span></li>`).join('')}</ol>
+</section>
+
+<section class="section section-tint" data-reveal><div class="wrap">
+<div class="section-head"><h2>Popular topics</h2><p>The questions almost every learner runs into sooner or later.</p></div>
+<div class="card-grid">${popular.map((s) => lessonCard(bySlug.get(s), '')).join('')}</div>
+</div></section>
+
+<section class="section wrap" data-reveal>
+<div class="section-head"><h2>What do you want to work on?</h2><p>Ten categories. Pick the one that bothers you most right now.</p></div>
+<ul class="cat-index">${categories.map((c) => `<li><a href="library.html?category=${c.id}">${categoryTile(c)}<span class="cat-text"><span class="cat-name">${esc(c.name)}</span><span class="cat-blurb">${esc(c.blurb)}</span></span><span class="cat-count">${count(c.id)} lessons</span></a></li>`).join('')}</ul>
+</section>
+
+<section class="section wrap" data-reveal>
+<div class="honesty">
+<div class="section-head"><h2>Is it a rule, or just a habit?</h2><p>Teachers often present preferences as laws. Every lesson here ends by telling you how firm each point is, so you know what you can bend.</p></div>
+<dl class="claims claims-legend">${['rule', 'tendency', 'preference', 'informal', 'context'].map((k) => `<div class="claim"><dt><span class="chip chip-${k}">${claimTypes[k].label}</span></dt><dd>${claimTypes[k].blurb}<span class="claim-ex">${inline(claimTypes[k].example)}</span></dd></div>`).join('')}</dl>
+</div>
+</section>
+
+<section class="section wrap" data-reveal>
+<div class="closing">
+<h2>What’s been confusing you?</h2>
+<p>Search in English or Portuguese. We’ll look through titles, examples and translations.</p>
+<form class="search-form" action="library.html" method="get" role="search"><label class="sr-only" for="home-q">Search the library</label><div class="field">${icon('search')}<input id="home-q" name="q" type="search" placeholder="say or tell" autocomplete="off"></div><button class="btn btn-primary" type="submit">Search the library</button></form>
+</div>
+</section>`;
+  return {
+    path: 'index.html', active: 'home', title: site.name, description: site.description, body, bodyClass: 'page-home',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, description: site.description, inLanguage: 'en' },
+  };
+}

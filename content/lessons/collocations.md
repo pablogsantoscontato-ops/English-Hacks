@@ -1,0 +1,64 @@
+---
+title: Words that belong together
+category: phrasal
+level: Advanced
+summary: Why is it heavy rain but strong wind? Because words have habits, and natural English follows them.
+kind: natural
+before: strong rain, heavy wind
+after: heavy rain, strong wind
+keywords: collocation, heavy, strong, partners, natural, adjectives
+related: make-vs-do, learn-phrases, context-over-translation
+---
+
+## The idea
+English says `heavy rain`, `strong wind` and `thick fog`. Swap the adjectives and the grammar is still perfect, but something feels off. Words keep company with certain partners, and those partnerships are called **collocations**.
+
+You have hundreds in Portuguese. You say *chuva forte* and *café forte*, and you'd never say *chuva potente*. Nobody taught you why. You just heard it.
+
+| Partner | Goes with |
+| heavy | rain, traffic, smoker, accent |
+| strong | coffee, wind, opinion, accent |
+| deeply | sorry, moved, concerned |
+| highly | recommend, likely, successful |
+| fast | food, car, learner |
+| quick | question, shower, look |
+
+Look at `accent`. It takes both. Collocations are habits, and some words have more than one.
+## Why it matters
+Past the intermediate level, much of what sounds *a little foreign* isn't a grammar issue. It's an unexpected partner. Collocations also speed you up, because the second word comes along with the first.
+## Examples
+- Sorry, I got stuck in heavy traffic. = Desculpa, fiquei preso no trânsito pesado.
+- Can I ask you a quick question? = Posso te fazer uma pergunta rápida?
+- I highly recommend it. = Recomendo muito.
+- I'm a light sleeper. = Tenho sono leve.
+- It's highly unlikely. = É muito improvável.
+## Right and wrong
+- We had a strong rain. | We had heavy rain. | Rain and traffic are heavy.
+- I took a coffee this morning. | I had coffee this morning. | You *have* or *drink* coffee. You *take* medicine.
+- I'm very agree. | I totally agree. | *Agree* is a verb, so *very* can't modify it.
+## In real life
+@ Recommending a place to stay
+Vic: How was the hotel?
+Sara: I'd highly recommend it. Great location, and the staff went out of their way to help.
+Vic: Is it noisy? I'm a light sleeper.
+Sara: There's heavy traffic during the day, but it's quiet at night.
+> *Highly recommend, great location, light sleeper, heavy traffic*. Each pair arrives as one piece.
+## Make it stick
+- When you learn a noun, ask three questions: which verb goes before it, which adjective describes it, which preposition follows it?
+- Test a doubtful pair by searching for it in quotation marks. Compare how often each version appears and where.
+- Keep a page for strong nouns such as *decision, attention, risk* and add partners as you find them.
+## Common mistakes
+- Using `very` for everything. *Wide awake, fast asleep* and *brand new* are more natural than *very awake*.
+- Asking *why* too many times. Often the honest answer is habit.
+- Learning rare pairs from long lists before you control the common ones.
+## How firm is this
+- preference: Collocations are shared preferences. Breaking one usually sounds unusual, not ungrammatical.
+- rule: *Very* can't modify verbs such as *agree* or *like*. That part is grammar.
+- context: Writers sometimes break collocations on purpose to surprise the reader.
+## Check yourself
+Q: Which sounds natural?
+- [ ] I have a fast question.
+- [x] I have a quick question.
+> `Quick` pairs with short events such as questions, looks and showers.
+## Remember this
+Don't only ask what a word means. Ask who it hangs out with.

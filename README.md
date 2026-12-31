@@ -1,0 +1,60 @@
+# English Mastery
+
+A free library of practical English lessons: the patterns, sounds and habits that make the language click. Written for learners in general, with extra attention to Portuguese speakers.
+
+42 lessons in 10 categories, with search in English and Portuguese, light and dark themes, reading settings, listening buttons and progress saved in the browser.
+
+## See it
+
+The built site is in [`docs/`](docs). Open `docs/index.html` in a browser, or run a local server:
+
+```bash
+npm run serve   # http://127.0.0.1:4173
+```
+
+To publish it with GitHub Pages, go to **Settings > Pages**, choose **Deploy from a branch**, then pick this branch and the `/docs` folder. If the address isn't `https://pablogsantoscontato-ops.github.io/English-Hacks/`, change `site.url` in `src/config.mjs` and rebuild.
+
+## Work on it
+
+It needs Node 20 or newer and has no dependencies to install.
+
+```bash
+npm run build          # content/ + src/ -> docs/
+npm test               # build, then check links, structure and content
+npm run test:browser   # features and layout in Chromium (needs Playwright)
+```
+
+Edit `content/` and `src/`, never `docs/`: each build overwrites those files.
+
+| Path | What it holds |
+| --- | --- |
+| `content/lessons/` | One Markdown file per lesson |
+| `src/config.mjs` | Name, navigation, categories, recommended and popular picks |
+| `src/components/` | Reusable pieces: card, icon, layout, settings panel |
+| `src/pages/` | Page templates |
+| `src/styles/` | CSS in order: tokens, base, chrome, components, pages |
+| `src/scripts/` | Browser code: settings, progress, search, library, speech |
+| `tests/` | Local server, site checks and browser checks |
+
+### Add a lesson
+
+Copy a file in `content/lessons/`, rename it (the file name becomes the address) and edit it. The build stops with a clear message if a section is missing. Conventions inside a lesson:
+
+- Examples: `- English sentence = Portuguese translation`
+- Comparisons: `- wrong | right | reason`, or `~` at the start when both are possible and one is better
+- Dialogue: `@ Situation`, then `Name: line`, then `> closing note`
+- How firm is this: `- type: text`, where type is `rule`, `tendency`, `preference`, `informal`, `context`, `research` or `advice`
+
+"Recommended" and "Popular" are picked by hand in `src/config.mjs`. The site collects no visitor data.
+
+## Design
+
+The identity comes from English rhythm. Stressed syllables are set wide and heavy, and reduced ones narrow and light, using the width axis of Mona Sans. The logo is the stress pattern of the name: **Eng**-lish **Mas**-te-ry. Marigold marks stress and the one thing to remember.
+
+## Credits
+
+Created by Pablo Gonçalves Santos
+
+Developed with the assistance of Claude.
+
+Fonts: Mona Sans and Literata (SIL Open Font License). Icons: Lucide (ISC). License texts are next to the files in `src/`.
