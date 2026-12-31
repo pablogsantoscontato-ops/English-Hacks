@@ -1,0 +1,29 @@
+/** Essential grammar: twenty topics in three stages, each with a statement, a negative and a question. */
+import { inversion, stages } from '../../content/grammar.mjs';
+import { icon, speakButton } from '../components/primitives.mjs';
+import { blocks, esc, inline, smart } from '../lib/markdown.mjs';
+
+export const topics = stages.flatMap((s) => s.topics);
+const LABELS = ['Statement', 'Negative', 'Question'];
+const words = (s) => s.replace(/`/g, '');
+
+export function grammarPage({ lang = 0, bySlug }) {
+  const say = (pair) => inline(pair[lang]);
+  const form = ([en, pt], i) => `<li>${speakButton(words(en))}<div><p class="form-label">${LABELS[i]}</p><p class="ex-en" lang="en">${inline(en)}</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">${esc(pt)}</p></div></div></li>`;
+  const table = (rows) => blocks(rows.map((r) => `| ${r.join(' | ')} |`).join('\n'));
+  const topic = (t) => `<details class="faq-item topic" id="${t.id}"><summary><span class="topic-n">${topics.indexOf(t) + 1}</span><div><h3>${say(t.title)}</h3><p>${say(t.use)}</p></div>${icon('plus')}</summary>
+<div class="topic-body"><ul class="examples">${t.forms.map(form).join('')}</ul>${t.table ? table(t.table) : ''}<p class="topic-note">${say(t.note)}</p>${t.lesson ? `<p class="faq-links"><a href="lessons/${t.lesson}.html">${esc(smart(bySlug.get(t.lesson).title))}</a></p>` : ''}</div></details>`;
+
+  const body = `<div class="wrap page-top">
+<header class="page-head"><h1>Essential grammar for conversation</h1><p class="lede">A quick reference, not a course. Open what you need, take the three sentences and use them today.</p></header>
+<section class="swap" id="invert"><div class="swap-text"><h2>To ask, swap the helper</h2>
+<p>In English, the voice alone isn’t enough. The helper verb trades places with the person.</p>
+<ol><li>Find the helper: a form of <b class="term">be</b>, <b class="term">have</b> or a modal such as <b class="term">can</b>.</li><li>Put it before the person.</li><li>If there’s no helper, bring <b class="term">do</b>, <b class="term">does</b> or <b class="term">did</b>.</li></ol>
+<p>To deny, nothing moves: put <b class="term">not</b> after the helper.</p></div>
+<div class="swap-list" role="list">${inversion.map(([a, b]) => `<div role="listitem"><p lang="en">${inline(a)}</p>${icon('chevron-down')}<p lang="en">${inline(b)}</p></div>`).join('')}</div></section>
+<div class="faq grammar"><div class="faq-tools"><button type="button" class="text-btn" data-faq-toggle="topics" aria-pressed="false">Open all topics</button></div>
+${stages.map((s) => `<section class="faq-group" id="${s.id}"><div class="stage-head"><h2>${say(s.title)}</h2><p>${say(s.text)}</p></div><div>${s.topics.map(topic).join('')}</div></section>`).join('\n')}</div>
+<div class="button-row section-more"><a class="btn btn-quiet" href="library.html?category=grammar">See the grammar lessons</a><a class="btn btn-quiet" href="plan.html">See a one-year study plan</a></div></div>`;
+  return { path: 'grammar.html', active: 'grammar', title: 'Essential grammar', bodyClass: 'page-grammar', body,
+    description: 'The twenty grammar topics that matter most in English, from A1 to B2, each with a statement, a negative, a question and a short note.' };
+}

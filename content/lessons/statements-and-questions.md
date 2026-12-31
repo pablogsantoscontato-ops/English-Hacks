@@ -20,6 +20,9 @@ A statement goes in this order: **who + verb + the rest**. A question and a nega
 | You liked it. | Did you like it? | You didn't like it. |
 | You can swim. | Can you swim? | You can't swim. |
 
+### To ask, swap the helper
+The helper (*are, can, do, does, did*) trades places with the person: *You can swim* becomes *Can you swim?* If the statement has no helper, bring `do`, `does` or `did`.
+
 To ask for information, put the question word first: *Where do you live? What is your name?*
 ## Why it matters
 With this table you can already introduce yourself, ask for help and say no.

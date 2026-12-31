@@ -16,7 +16,7 @@ O português tem "ser" e "estar". O inglês usa um verbo só para os dois: `to b
 *He* e *it* funcionam como *she*. *You* e *we* funcionam como *they*.
 
 ### A forma negativa
-Coloque `not` depois do verbo: *is not*, ou *isn't* na forma curta. *I am not* vira *I'm not*. Para perguntar, o verbo vem primeiro. Você nunca precisa de `do`.
+Coloque `not` depois do verbo: *is not*, ou *isn't* na forma curta. *I am not* vira *I'm not*. Para perguntar, inverta os dois: *She is home* vira *Is she home?* Você nunca precisa de `do`.
 ## Why it matters
 Com esse verbo você diz seu nome, sua profissão, onde está e como se sente.
 ## Pairs

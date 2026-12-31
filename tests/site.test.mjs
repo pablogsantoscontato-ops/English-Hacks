@@ -155,3 +155,11 @@ test('every lesson has a place in the reading order, and lists follow it', () =>
     assert.deepEqual(at, [...at].sort((a, b) => a - b), page);
   }
 });
+
+test('essential grammar has twenty topics with a statement, a negative and a question', () => {
+  for (const page of ['grammar.html', join('pt', 'grammar.html')]) {
+    const topics = html.get(page).split('<details class="faq-item topic"').slice(1);
+    assert.equal(topics.length, 20, page);
+    for (const t of topics) assert.equal(t.split('class="form-label"').length - 1, 3, page);
+  }
+});

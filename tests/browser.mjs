@@ -159,8 +159,8 @@ const checks = {
   },
   async 'works: searches in both languages find the right page, even with a slip'() {
     const wanted = {
-      'pt/about.html': { 'verbo to be': 'verb-to-be', 'verbos modais': 'modal-verbs', modal: 'modal-verbs', should: 'modal-verbs', 'phrasal verb': 'phrasal-verbs', preposicao: 'prepositions-in-on-at', 'preposições': 'prepositions-in-on-at', 'falsos cognatos': 'false-friends', 'como fazer perguntas': 'statements-and-questions', 'tenho medo de falar': 'stop-freezing', 'legendas': 'use-subtitles', 'entender nativos falando rapido': 'connected-speech', schawdowing: 'shadowing', 'pronuncia do ed': 'ed-endings', 'diferença entre say e tell': 'say-tell-speak-talk', 'make ou do': 'make-vs-do', cronograma: 'plan', estagnado: 'after-b1', 'modo escuro': 'settings', "don't": 'do-and-does', 'contracoes': 'contractions', idade: 'age-and-have', 'forma negativa': 'statements-and-questions', 'present perfect': 'present-perfect-vs-past-simple' },
-      'about.html': { 'modal verbs': 'modal-verbs', "isn't": 'verb-to-be', preposition: 'prepositions-in-on-at', 'fast speech': 'connected-speech', colocations: 'collocations', 'say or tell': 'say-tell-speak-talk', 'false friends': 'false-friends', 'past tense': 'present-perfect-vs-past-simple' },
+      'pt/about.html': { 'verbo to be': 'verb-to-be', 'verbos modais': 'modal-verbs', modal: 'modal-verbs', should: 'modal-verbs', 'phrasal verb': 'phrasal-verbs', preposicao: 'grammar', 'preposições': 'grammar', 'falsos cognatos': 'false-friends', 'como fazer perguntas': 'statements-and-questions', 'tenho medo de falar': 'stop-freezing', 'legendas': 'use-subtitles', 'entender nativos falando rapido': 'connected-speech', schawdowing: 'shadowing', 'pronuncia do ed': 'ed-endings', 'diferença entre say e tell': 'say-tell-speak-talk', 'make ou do': 'make-vs-do', cronograma: 'plan', estagnado: 'after-b1', 'modo escuro': 'settings', 'voz passiva': 'grammar', 'comparativos': 'grammar', 'pronomes': 'grammar', 'used to': 'grammar', 'inverter auxiliar': 'grammar', 'going to': 'grammar', "don't": 'do-and-does', 'contracoes': 'contractions', idade: 'age-and-have', 'forma negativa': 'statements-and-questions', 'present perfect': 'present-perfect-vs-past-simple' },
+      'about.html': { 'modal verbs': 'modal-verbs', "isn't": 'verb-to-be', preposition: 'grammar', 'fast speech': 'connected-speech', colocations: 'collocations', 'say or tell': 'say-tell-speak-talk', 'false friends': 'false-friends', 'past tense': 'present-perfect-vs-past-simple' },
     };
     const wrong = [];
     for (const [page, list] of Object.entries(wanted)) {
@@ -170,10 +170,19 @@ const checks = {
         await p.locator('#quick-search').fill(query);
         await p.waitForTimeout(60);
         const found = await p.locator('#quick-results [role=option]').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
-        if (!new RegExp(`(^|/)${slug}\\.html$`).test(found[0] ?? '')) wrong.push(`${query}: ${found.slice(0, 3).join(' ') || 'nothing'}`);
+        if (!new RegExp(`(^|/)${slug}\\.html(#|$)`).test(found[0] ?? '')) wrong.push(`${query}: ${found.slice(0, 3).join(' ') || 'nothing'}`);
       }
     }
     assert.deepEqual(wrong, []);
+  },
+  async 'works: grammar topics open from a link, one by one and all together'() {
+    const p = await open('pt/grammar.html#passive');
+    assert.ok(await p.locator('#passive').evaluate((d) => d.open));
+    await p.locator('#articles summary').click();
+    await p.locator('#articles .examples').waitFor();
+    await p.locator('[data-faq-toggle]').click();
+    assert.equal(await p.locator('.topic[open]').count(), 20);
+    await p.waitForFunction(() => document.querySelector('[data-faq-toggle]').textContent === 'Fechar todos os tópicos');
   },
   async 'library: key terms search with one tap and categories count the results'() {
     const p = await open('pt/library.html');
@@ -399,6 +408,7 @@ async function overflow(width, scale) {
   for (const file of readdirSync(docs, { recursive: true }).filter((f) => f.endsWith('.html'))) {
     await page.goto(url + file, { waitUntil: 'load' });
     const wide = await page.evaluate(() => {
+      document.querySelectorAll('.faq-item').forEach((d) => { d.open = true; });
       const limit = document.documentElement.clientWidth;
       if (document.documentElement.scrollWidth <= limit) return null;
       return [...document.querySelectorAll('main *, header *, footer *')].filter((n) => n.getBoundingClientRect().right > limit + 1).slice(0, 3).map((n) => `${n.tagName}.${n.className}`).join(' ');

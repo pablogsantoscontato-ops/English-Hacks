@@ -20,6 +20,7 @@ const PT = {
   'No English voice is installed on this device.': 'Nenhuma voz em inglês está instalada neste aparelho.',
   'Show translation': 'Mostrar tradução', 'Hide translation': 'Esconder tradução',
   'That’s right.': 'Isso mesmo.', 'Not this one. Try another answer.': 'Não é esta. Tente outra resposta.',
+  'Open all topics': 'Abrir todos os tópicos', 'Close all topics': 'Fechar todos os tópicos',
   'Open all answers': 'Abrir todas as respostas', 'Close all answers': 'Fechar todas as respostas',
 };
 function tr(text, ...values) { return ((pt && PT[text]) || text).replace(/\{(\d)\}/g, (_, n) => values[n]); }

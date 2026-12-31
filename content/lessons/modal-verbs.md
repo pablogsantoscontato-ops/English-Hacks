@@ -23,6 +23,8 @@ A modal goes before another verb and says if you can, should or might do it. The
 | will | won't | future, promises |
 | would | wouldn't | imagined situations |
 
+To ask, swap the modal and the person: *You can help* becomes *Can you help?*
+
 ### The negative form
 Add `not` after the modal, without `do`: *I can't go. You shouldn't go. I might not go.* Watch out for one: *You must not go* forbids it. To say there's no need, use *You don't have to go*.
 ## Why it matters

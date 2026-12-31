@@ -47,6 +47,14 @@ export const searchTerms = {
   'prepositions-in-on-at': 'preposições, preposição, preposition, in, on, at, em, no, na, horas, dias, datas, lugar, tempo, erros comuns, common mistakes',
   'uncountable-nouns': 'incontáveis, contáveis, plural, information, informações, advice, conselho, much, many, muito, muitos, erros comuns, common mistakes, quantidade',
 
+  'grammar/simple-present': 'presente simples, present simple, rotina, hábito', 'grammar/present-continuous': 'presente contínuo, present progressive, gerúndio, ing, estou fazendo, agora',
+  'grammar/simple-past': 'passado simples, past simple, passado, verbos irregulares, irregular verbs, did', 'grammar/past-continuous': 'passado contínuo, past progressive, estava fazendo',
+  'grammar/future': 'futuro, will, going to, gonna, vou fazer, planos', 'grammar/articles': 'artigos, artigo, um, uma, o, a',
+  'grammar/quantifiers': 'quantificadores, quantidade, muito, muitos, pouco, poucos, a few, a little', 'grammar/pronouns': 'pronomes, pronome, possessivos, meu, seu, dele, dela, me, him, her, mine, theirs',
+  'grammar/comparatives': 'comparativo, superlativo, comparação, comparar, mais que, menos que, tão quanto, better, best, worse, than', 'grammar/conditionals': 'condicional, if, se, hipótese, conditional, if clauses',
+  'grammar/passive': 'voz passiva, passiva, foi feito, by', 'grammar/relative': 'pronomes relativos, relativas, relative pronouns, whose, que, quem',
+  'grammar/used-to': 'used to, costumava, hábitos passados, be used to, acostumado', 'grammar/questions': 'inversão, inverter, auxiliar, auxiliares',
+
   'methods/comprehensible-input': 'entender, ouvir, ler, krashen, input', 'methods/shadowing': 'imitar, repetir, ritmo, sotaque',
   'methods/spaced-repetition': 'revisão, revisar, anki, flashcards, memorizar, esquecer', 'methods/active-recall': 'lembrar, testar, memorizar, flashcards, anki',
   'methods/self-talk': 'falar sozinho, sem parceiro, vergonha', 'methods/immersion': 'morar fora, imersão em casa, intercâmbio',

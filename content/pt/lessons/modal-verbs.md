@@ -16,6 +16,8 @@ O modal vem antes de outro verbo e diz se você pode, deveria ou talvez vá faze
 | will | won't | futuro, promessa |
 | would | wouldn't | situação imaginada |
 
+Para perguntar, inverta o modal e a pessoa: *You can help* vira *Can you help?*
+
 ### A forma negativa
 Coloque `not` depois do modal, sem `do`: *I can't go. You shouldn't go. I might not go.* Cuidado com um: *You must not go* proíbe. Para dizer que não precisa, use *You don't have to go*.
 ## Why it matters

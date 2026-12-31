@@ -18,6 +18,7 @@ import { lessonPage } from './src/pages/lesson.mjs';
 import { methodPage, methodsPage } from './src/pages/methods.mjs';
 import { pillarsPage } from './src/pages/pillars.mjs';
 import { afterB1Page } from './src/pages/after-b1.mjs';
+import { grammarPage, topics } from './src/pages/grammar.mjs';
 import { planPage } from './src/pages/plan.mjs';
 import { termsPage } from './src/pages/terms.mjs';
 import { summaryPage } from './src/pages/summary.mjs';
@@ -35,12 +36,12 @@ const lessonData = loadLessons(join(here, 'content/lessons'));
 const data = { ...lessonData, ...loadMethods(join(here, 'content/methods'), lessonData.bySlug) };
 data.pillars = loadPillars(join(here, 'content/pillars'), data);
 const build = (data) => [
-  homePage(data), libraryPage(data), pillarsPage(data), methodsPage(data), planPage(data), afterB1Page(data), summaryPage(data), aboutPage(data), termsPage(), faqPage(data), settingsPage(), notFoundPage(),
+  homePage(data), libraryPage(data), pillarsPage(data), methodsPage(data), planPage(data), grammarPage(data), afterB1Page(data), summaryPage(data), aboutPage(data), termsPage(), faqPage(data), settingsPage(), notFoundPage(),
   ...data.lessons.map((l) => lessonPage(l, data)),
   ...data.methods.map((m) => methodPage(m, data)),
 ];
 const pages = build(data);
-const dataPt = { ...localize(data, join(here, 'content/pt')), faq: faqPt };
+const dataPt = { ...localize(data, join(here, 'content/pt')), faq: faqPt, lang: 1 };
 const pagesPt = build(dataPt);
 
 cpSync(src('assets'), join(OUT, 'assets'), { recursive: true });
@@ -67,7 +68,9 @@ const searchIndex = (data, say) => `window.EM_INDEX=${JSON.stringify([...data.le
   s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: terms(`methods/${m.slug}`, ...m.skills.map((s) => say(s.name)), m.englishTitle), c: say('Learning method'), x: m.searchText,
 })), ...data.pillars.map((p) => ({
   s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: terms(`pillars/${p.id}`, 'pillar', p.englishTitle), c: say('Pillar of learning'), x: p.searchText,
-})), { s: 'plan', u: 'plan.html', t: say('Study plan'), d: say('Six stages, about 40 minutes a day.'), k: 'plan schedule timeline cronograma plano estudo', c: say('Study plan'), x: '' }, { s: 'after-b1', u: 'after-b1.html', t: say('You finished the course. Now what?'), d: say('What matters when you’re around B1 and feel stuck.'), k: 'b1 b2 plateau stuck intermediate platô estagnado travado parado perdido curso evolução', c: say('Study plan'), x: '' }, { s: 'terms', u: 'terms.html', t: say('Terms, copyright and privacy'), d: say('Where the content comes from and what happens to your data.'), k: 'terms copyright privacy legal termos direitos autorais privacidade lgpd', c: say('About'), x: '' }, { s: 'summary', u: 'summary.html', t: say('Summary'), d: say('The whole site on one page'), k: 'summary resumo cheat sheet', c: say('The whole site on one page'), x: '' }, { s: 'library', u: 'library.html', t: say('Library'), d: say('Browse every lesson by topic and level.'), k: 'library lessons topics biblioteca lições aulas temas categorias níveis', c: say('Library'), x: '' }, { s: 'faq', u: 'faq.html', t: say('Questions, answered honestly'), d: say('About the site and about learning English in general.'), k: 'faq questions help perguntas dúvidas ajuda grátis gratuito fluente fluência sotaque', c: say('FAQ'), x: '' }, { s: 'settings', u: 'settings.html', t: say('Settings'), d: say('Theme, text size, reading font and motion.'), k: 'settings theme dark mode font size accessibility configurações tema escuro claro letra tamanho acessibilidade contraste', c: say('Settings'), x: '' }, { s: 'about', u: 'about.html', t: say('About'), d: say('Why this site exists.'), k: 'about author credits sobre autor criador créditos pablo', c: say('About'), x: '' }])};\n`;
+})), ...topics.map((t) => ({
+  s: `grammar/${t.id}`, u: `grammar.html#${t.id}`, t: smart(t.title[data.lang ?? 0]).replace(/\*/g, ''), d: smart(t.use[data.lang ?? 0]).replace(/\*/g, ''), k: terms(`grammar/${t.id}`, t.title[0], t.title[1].replace(/\*/g, '')), c: say('Essential grammar'), x: [...t.forms.flat(), t.note[data.lang ?? 0]].join(' ').replace(/[`*]/g, ''),
+})), { s: 'grammar', u: 'grammar.html', t: say('Essential grammar for conversation'), d: say('Twenty topics in three stages.'), k: 'grammar essential gramática essencial básica básico resumo inversão inverter auxiliar regras tempos verbais verb tenses', c: say('Essential grammar'), x: '' }, { s: 'plan', u: 'plan.html', t: say('Study plan'), d: say('Six stages, about 40 minutes a day.'), k: 'plan schedule timeline cronograma plano estudo', c: say('Study plan'), x: '' }, { s: 'after-b1', u: 'after-b1.html', t: say('You finished the course. Now what?'), d: say('What matters when you’re around B1 and feel stuck.'), k: 'b1 b2 plateau stuck intermediate platô estagnado travado parado perdido curso evolução', c: say('Study plan'), x: '' }, { s: 'terms', u: 'terms.html', t: say('Terms, copyright and privacy'), d: say('Where the content comes from and what happens to your data.'), k: 'terms copyright privacy legal termos direitos autorais privacidade lgpd', c: say('About'), x: '' }, { s: 'summary', u: 'summary.html', t: say('Summary'), d: say('The whole site on one page'), k: 'summary resumo cheat sheet', c: say('The whole site on one page'), x: '' }, { s: 'library', u: 'library.html', t: say('Library'), d: say('Browse every lesson by topic and level.'), k: 'library lessons topics biblioteca lições aulas temas categorias níveis', c: say('Library'), x: '' }, { s: 'faq', u: 'faq.html', t: say('Questions, answered honestly'), d: say('About the site and about learning English in general.'), k: 'faq questions help perguntas dúvidas ajuda grátis gratuito fluente fluência sotaque', c: say('FAQ'), x: '' }, { s: 'settings', u: 'settings.html', t: say('Settings'), d: say('Theme, text size, reading font and motion.'), k: 'settings theme dark mode font size accessibility configurações tema escuro claro letra tamanho acessibilidade contraste', c: say('Settings'), x: '' }, { s: 'about', u: 'about.html', t: say('About'), d: say('Why this site exists.'), k: 'about author credits sobre autor criador créditos pablo', c: say('About'), x: '' }])};\n`;
 write('assets/search-index.js', searchIndex(data, (s) => s));
 write('assets/search-index.pt.js', searchIndex(dataPt, (s) => lookup(s) ?? s).replace(/\*/g, ''));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'pt/'].flatMap((dir) => pages.filter((p) => !p.noindex).map((p) => `<url><loc>${site.url}${dir}${p.path === 'index.html' ? '' : p.path}</loc></url>`)).join('\n')}\n</urlset>\n`);

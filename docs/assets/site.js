@@ -82,6 +82,7 @@ const PT = {
   'No English voice is installed on this device.': 'Nenhuma voz em inglês está instalada neste aparelho.',
   'Show translation': 'Mostrar tradução', 'Hide translation': 'Esconder tradução',
   'That’s right.': 'Isso mesmo.', 'Not this one. Try another answer.': 'Não é esta. Tente outra resposta.',
+  'Open all topics': 'Abrir todos os tópicos', 'Close all topics': 'Fechar todos os tópicos',
   'Open all answers': 'Abrir todas as respostas', 'Close all answers': 'Fechar todas as respostas',
 };
 function tr(text, ...values) { return ((pt && PT[text]) || text).replace(/\{(\d)\}/g, (_, n) => values[n]); }
@@ -544,10 +545,15 @@ if (faqToggle) {
   const sync = () => {
     const open = all.every((d) => d.open);
     faqToggle.setAttribute('aria-pressed', open);
-    faqToggle.textContent = tr(open ? 'Close all answers' : 'Open all answers');
+    const topics = faqToggle.dataset.faqToggle === 'topics';
+    faqToggle.textContent = tr(topics ? (open ? 'Close all topics' : 'Open all topics') : open ? 'Close all answers' : 'Open all answers');
   };
   faqToggle.addEventListener('click', () => { const open = !all.every((d) => d.open); all.forEach((d) => { d.open = open; }); });
   all.forEach((d) => d.addEventListener('toggle', sync));
+  // A link to one topic opens it.
+  const openLinked = () => { const linked = document.getElementById(location.hash.slice(1)); if (linked?.matches('.faq-item')) { linked.open = true; linked.scrollIntoView(); } };
+  addEventListener('hashchange', openLinked);
+  openLinked();
 }
 
 /* Sections settle into place once, only with full motion */

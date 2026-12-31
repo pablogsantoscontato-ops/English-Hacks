@@ -59,10 +59,15 @@ if (faqToggle) {
   const sync = () => {
     const open = all.every((d) => d.open);
     faqToggle.setAttribute('aria-pressed', open);
-    faqToggle.textContent = tr(open ? 'Close all answers' : 'Open all answers');
+    const topics = faqToggle.dataset.faqToggle === 'topics';
+    faqToggle.textContent = tr(topics ? (open ? 'Close all topics' : 'Open all topics') : open ? 'Close all answers' : 'Open all answers');
   };
   faqToggle.addEventListener('click', () => { const open = !all.every((d) => d.open); all.forEach((d) => { d.open = open; }); });
   all.forEach((d) => d.addEventListener('toggle', sync));
+  // A link to one topic opens it.
+  const openLinked = () => { const linked = document.getElementById(location.hash.slice(1)); if (linked?.matches('.faq-item')) { linked.open = true; linked.scrollIntoView(); } };
+  addEventListener('hashchange', openLinked);
+  openLinked();
 }
 
 /* Sections settle into place once, only with full motion */

@@ -13,6 +13,9 @@ A afirmação segue esta ordem: **quem + verbo + o resto**. A pergunta e a negat
 | You liked it. | Did you like it? | You didn't like it. |
 | You can swim. | Can you swim? | You can't swim. |
 
+### Para perguntar, inverta o auxiliar
+O auxiliar (*are, can, do, does, did*) troca de lugar com a pessoa: *You can swim* vira *Can you swim?* Se a afirmação não tem auxiliar, traga `do`, `does` ou `did`.
+
 Para pedir uma informação, coloque a palavra interrogativa primeiro: *Where do you live? What is your name?*
 ## Why it matters
 Com essa tabela você já consegue se apresentar, pedir ajuda e dizer não.

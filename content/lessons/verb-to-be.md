@@ -23,7 +23,7 @@ Portuguese has *ser* and *estar*. English uses one verb for both: `to be`.
 *He* and *it* work like *she*. *You* and *we* work like *they*.
 
 ### The negative form
-Add `not` after the verb: *is not*, or *isn't* for short. *I am not* becomes *I'm not*. To ask, put the verb first. You never need `do`.
+Add `not` after the verb: *is not*, or *isn't* for short. *I am not* becomes *I'm not*. To ask, swap the two: *She is home* becomes *Is she home?* You never need `do`.
 ## Why it matters
 With this verb you say your name, your job, where you are and how you feel.
 ## Examples

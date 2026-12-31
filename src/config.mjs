@@ -14,13 +14,14 @@ export const nav = [
   { id: 'library', href: 'library.html', label: 'Library' },
   { id: 'methods', href: 'methods.html', label: 'Methods' },
   { id: 'pillars', href: 'pillars.html', label: 'Pillars' },
+  { id: 'grammar', href: 'grammar.html', label: 'Grammar' },
   { id: 'summary', href: 'summary.html', label: 'Summary' },
-  { id: 'about', href: 'about.html', label: 'About' },
   { id: 'faq', href: 'faq.html', label: 'FAQ' },
 ];
 /** Pages that are only in the footer. */
 export const footerNav = [
   { id: 'after-b1', href: 'after-b1.html', label: 'After B1' },
+  { id: 'about', href: 'about.html', label: 'About' },
   { id: 'settings', href: 'settings.html', label: 'Settings' },
   { id: 'terms', href: 'terms.html', label: 'Terms and privacy' },
 ];

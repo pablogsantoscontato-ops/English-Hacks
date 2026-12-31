@@ -37,7 +37,7 @@ const dialogs = (root, active) => `
 </dialog>
 <dialog class="dialog dialog-menu" id="menu-dialog" aria-label="Menu">
 <div class="dialog-head">${logo(root)}${closeButton('Close menu')}</div>
-<nav class="menu-nav" aria-label="Menu"><a href="${root}index.html"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>${navLinks(root, active)}<a href="${root}settings.html"${active === 'settings' ? ' aria-current="page"' : ''}>Settings</a></nav>
+<nav class="menu-nav" aria-label="Menu"><a href="${root}index.html"${active === 'home' ? ' aria-current="page"' : ''}>Home</a>${navLinks(root, active)}<a href="${root}about.html"${active === 'about' ? ' aria-current="page"' : ''}>About</a><a href="${root}settings.html"${active === 'settings' ? ' aria-current="page"' : ''}>Settings</a></nav>
 <div class="menu-foot"><span>Theme</span>${themeToggle()}</div>
 </dialog>
 ${active === 'settings' ? '' : `<dialog class="dialog dialog-settings" id="settings-dialog" aria-labelledby="settings-dialog-title">

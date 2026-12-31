@@ -754,6 +754,38 @@ td:first-child { font-weight: 600; color: var(--ink); }
 @media (max-width: 44rem) { .method-hero { grid-template-columns: 1fr; } }
 .section-more { margin-top: var(--s6); }
 
+/* Essential grammar */
+.swap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6) var(--s7); align-items: center; margin-bottom: var(--s8); padding: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem); background: var(--deep); color: var(--on-deep); border-radius: var(--r-lg); scroll-margin-top: 6rem; }
+.swap h2 { color: inherit; font-size: var(--t-xl); }
+.swap .term { color: inherit; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+.swap-text { display: grid; gap: var(--s4); line-height: 1.6; }
+.swap ol { display: grid; gap: var(--s2); padding-left: 1.4rem; list-style: decimal; }
+.swap-list { display: grid; }
+.swap-list > div { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr); align-items: center; gap: var(--s4); padding-block: var(--s4); border-top: 1px solid var(--deep-line); font-weight: 600; font-size: 1.125rem; line-height: 1.35; }
+.swap-list > div:last-child { border-bottom: 1px solid var(--deep-line); }
+.swap-list .icon { rotate: -90deg; }
+.stage-head { padding-top: var(--s4); }
+.stage-head h2 { padding-top: 0; }
+.stage-head p { margin-top: var(--s2); color: var(--ink-2); line-height: 1.55; max-width: 24rem; }
+.topic { scroll-margin-top: 5.5rem; }
+.topic summary { justify-content: flex-start; padding-block: var(--s4); }
+.topic summary > div { flex: 1; min-width: 0; }
+.topic summary p { margin-top: 0.2rem; color: var(--ink-2); font-size: var(--t-sm); line-height: 1.5; }
+.topic summary > .icon { flex: none; }
+.topic h3 em { font-style: normal; }
+.topic-n { flex: none; width: 2rem; font-size: var(--t-lg); font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+.topic-body { display: grid; gap: var(--s4); padding: 0 0 var(--s6) calc(2rem + var(--s4)); }
+.topic-body .examples { margin: 0; }
+.topic-body .table-wrap { margin-top: 0; }
+.form-label { font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
+.topic .ex-en .term { font: inherit; color: var(--brand); }
+.topic-note { line-height: 1.6; color: var(--ink-2); max-width: 42rem; }
+@media (max-width: 64rem) { .swap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 44rem) {
+  .topic-body { padding-left: 0; }
+  .swap-list > div { gap: var(--s2); font-size: 1rem; }
+}
+
 /* Pillars: one section each, name on the left, practice on the right */
 .pillar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: var(--s5) clamp(2rem, 5vw, 5rem); border-top: 1px solid var(--line); padding-block: var(--s7) var(--s8); scroll-margin-top: -1rem; }
 .pillar-head { align-self: start; position: sticky; top: 6.5rem; display: grid; gap: var(--s3); justify-items: start; }
