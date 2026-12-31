@@ -1,5 +1,5 @@
 ---
-title: Não perca o sujeito
+title: Não esqueça o sujeito da frase
 summary: O português pode começar pelo verbo. O inglês quase nunca pode, nem quando é só o tempo lá fora.
 ---
 

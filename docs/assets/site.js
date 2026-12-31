@@ -188,13 +188,40 @@ window.addEventListener('storage', (e) => { if (e.key === PROGRESS) paintProgres
 paintProgress();
 
 /* Search engine shared by the quick search dialog and the library */
-const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").toLowerCase();
-const STOP = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'in', 'is', 'how', 'vs', 'o', 'e', 'de', 'da', 'um', 'uma', 'ou', 'que', 'para', 'com', 'como']);
+const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’‘]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// Words that say little about the topic. They only count when there is nothing else in the search.
+const STOP = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'in', 'is', 'how', 'when', 'what', 'vs', 'use', 'about', 'between', 'difference', 'learn', 'english',
+  'o', 'os', 'e', 'de', 'da', 'das', 'dos', 'em', 'um', 'uma', 'ou', 'que', 'para', 'pra', 'com', 'como', 'meu', 'minha', 'quando', 'qual', 'usar', 'entre', 'diferenca', 'sobre', 'aprender', 'ingles', 'nao']);
+// Singular and plural count as the same word: verbos and verbo, preposições and preposição, modais and modal.
+const stem = (w) => (w.length < 4 ? w : w.replace(/(oes|aes)$/, 'ao').replace(/ais$/, 'al').replace(/ies$/, 'y').replace(/([^s])s$/, '$1'));
+
+/** Small typing slips: how many letters differ, giving up above the limit. */
+function slips(a, b, limit) {
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
+  let before = [], row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]));
+      if (a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) next[j] = Math.min(next[j], before[j - 2] + 1);
+    }
+    [before, row] = [row, next];
+  }
+  return row[b.length];
+}
 
 let indexReady;
 function loadIndex() {
   indexReady ??= new Promise((resolve, reject) => {
-    const prepare = () => resolve(window.EM_INDEX.map((l) => ({ ...l, f: { t: fold(l.t), k: fold(l.k), c: fold(l.c), d: fold(l.d), x: fold(l.x) } })));
+    const prepare = () => resolve(window.EM_INDEX.map((l) => {
+      const f = {};
+      for (const key of Object.keys(WEIGHTS)) {
+        const text = fold(l[key] || '');
+        const words = [...new Set(text.split(' '))];
+        f[key] = { text: ` ${text} `, words, whole: new Set(words), stems: new Set(words.map(stem)) };
+      }
+      return { ...l, f };
+    }));
     if (window.EM_INDEX) return prepare();
     const script = el('script', { src: `${assets}assets/search-index${pt ? '.pt' : ''}.js`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
     document.head.append(script);
@@ -202,31 +229,43 @@ function loadIndex() {
   return indexReady;
 }
 
+/** Title, key terms, category, summary, full text. */
 const WEIGHTS = { t: 12, k: 9, c: 4, d: 3, x: 1 };
+const PHRASE = { t: 24, k: 16, c: 4, d: 6, x: 3 };
+
+/** How well each entry matches one word. Beginnings count while you type, and near misses only when nothing else does. */
+function matchWord(index, w) {
+  const root = stem(w);
+  const best = (test) => index.map((l) => Math.max(0, ...Object.entries(WEIGHTS).map(([key, weight]) => test(l.f[key], key) * weight)));
+  const exact = best((f) => (f.whole.has(w) ? 2 : f.stems.has(root) ? 1.7 : 0));
+  const known = exact.some(Boolean);
+  const starts = best((f, key) => (w.length > 1 && !(known && key === 'x') && f.words.some((x) => x.startsWith(w)) ? 1 : 0));
+  const scores = exact.map((s, i) => Math.max(s, starts[i]));
+  if (scores.some(Boolean) || w.length < 4) return scores;
+  const limit = w.length > 7 ? 2 : 1;
+  return best((f, key) => (key !== 'x' && f.words.some((x) => x.length > 3 && slips(w, x, limit) <= limit) ? 0.8 : 0));
+}
+
 function search(index, query) {
-  const q = fold(query.trim());
-  let words = q.split(/[^\p{L}\p{N}']+/u).filter(Boolean);
+  const q = fold(query);
+  let words = [...new Set(q.split(' ').filter(Boolean))];
   const content = words.filter((w) => !STOP.has(w));
   if (content.length) words = content;
   if (!words.length) return [];
-  const tests = words.map((w) => {
-    const safe = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return { whole: new RegExp(`(^|[^\\p{L}\\p{N}])${safe}($|[^\\p{L}\\p{N}])`, 'u'), start: new RegExp(`(^|[^\\p{L}\\p{N}])${safe}`, 'u') };
+  const columns = words.map((w) => {
+    const scores = matchWord(index, w);
+    const hits = scores.filter(Boolean).length;
+    return { scores, rare: hits ? 1 + Math.log(index.length / hits) : 0 };
   });
-  return index.map((l) => {
-    let score = 0;
-    for (const t of tests) {
-      let best = 0;
-      for (const [field, weight] of Object.entries(WEIGHTS)) {
-        if (t.whole.test(l.f[field])) best = Math.max(best, weight * 2);
-        else if (t.start.test(l.f[field])) best = Math.max(best, weight);
-      }
-      if (!best) return null; // every word has to appear somewhere
-      score += best;
-    }
-    if (q.includes(' ') && l.f.t.includes(q)) score += 20;
-    return { lesson: l, score };
-  }).filter(Boolean).sort((a, b) => b.score - a.score).map((r) => r.lesson);
+  const rows = index.map((lesson, i) => {
+    let score = 0, matched = 0;
+    for (const { scores, rare } of columns) if (scores[i]) { score += scores[i] * rare; matched++; }
+    if (matched && q.includes(' ')) for (const [key, extra] of Object.entries(PHRASE)) if (lesson.f[key].text.includes(` ${q} `)) score += extra;
+    return { lesson, score, matched };
+  });
+  // Show entries with every word. If there are none, show the ones that come closest.
+  const most = Math.max(...rows.map((r) => r.matched));
+  return most ? rows.filter((r) => r.matched === most).sort((a, b) => b.score - a.score).map((r) => r.lesson) : [];
 }
 
 /* Quick search dialog */
@@ -300,6 +339,9 @@ if (library) {
     else field.value = value;
   });
 
+  const terms = $$('[data-term]', library);
+  const counts = $$('.filter-category input', library).filter((r) => r.value).map((r) => [r.value, $('.filter-count', r.closest('label'))]);
+
   let run = 0;
   async function apply() {
     const turn = ++run;
@@ -311,11 +353,15 @@ if (library) {
       ranked = new Map(results.map((l, i) => [l.s, i]));
     }
     const done = learned();
-    const shown = cards.filter((c) => {
+    const fits = cards.filter((c) => {
       const d = c.dataset;
-      return (!ranked || ranked.has(d.lesson)) && (!state.category || d.category === state.category) && (!state.level || d.level === state.level)
+      return (!ranked || ranked.has(d.lesson)) && (!state.level || d.level === state.level)
         && (!state.progress || done.has(d.lesson) === (state.progress === 'done'));
     });
+    const shown = fits.filter((c) => !state.category || c.dataset.category === state.category);
+    // Each category shows how many lessons it has for the current search.
+    counts.forEach(([id, node]) => { node.textContent = fits.filter((c) => c.dataset.category === id).length; });
+    terms.forEach((b) => b.setAttribute('aria-pressed', fold(b.textContent) === fold(state.q)));
     // A search with the default order shows the best match first.
     shown.sort(ranked && state.sort === 'recommended' ? (a, b) => ranked.get(a.dataset.lesson) - ranked.get(b.dataset.lesson) : SORTS[state.sort]);
     const visible = new Set(shown);
@@ -340,6 +386,11 @@ if (library) {
   library.addEventListener('input', (e) => { if (e.target.name === 'q') apply(); });
   library.addEventListener('change', (e) => { if (e.target.name !== 'q') apply(); });
   clear.addEventListener('click', reset);
+  terms.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    write({ q: on ? '' : b.textContent, sort: library.elements.sort.value });
+    apply();
+  }));
   $('[data-clear-filters]').addEventListener('click', reset);
   document.addEventListener('progress', () => apply());
   write(Object.fromEntries(new URLSearchParams(location.search)));

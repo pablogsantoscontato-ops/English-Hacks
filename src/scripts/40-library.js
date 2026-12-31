@@ -24,6 +24,9 @@ if (library) {
     else field.value = value;
   });
 
+  const terms = $$('[data-term]', library);
+  const counts = $$('.filter-category input', library).filter((r) => r.value).map((r) => [r.value, $('.filter-count', r.closest('label'))]);
+
   let run = 0;
   async function apply() {
     const turn = ++run;
@@ -35,11 +38,15 @@ if (library) {
       ranked = new Map(results.map((l, i) => [l.s, i]));
     }
     const done = learned();
-    const shown = cards.filter((c) => {
+    const fits = cards.filter((c) => {
       const d = c.dataset;
-      return (!ranked || ranked.has(d.lesson)) && (!state.category || d.category === state.category) && (!state.level || d.level === state.level)
+      return (!ranked || ranked.has(d.lesson)) && (!state.level || d.level === state.level)
         && (!state.progress || done.has(d.lesson) === (state.progress === 'done'));
     });
+    const shown = fits.filter((c) => !state.category || c.dataset.category === state.category);
+    // Each category shows how many lessons it has for the current search.
+    counts.forEach(([id, node]) => { node.textContent = fits.filter((c) => c.dataset.category === id).length; });
+    terms.forEach((b) => b.setAttribute('aria-pressed', fold(b.textContent) === fold(state.q)));
     // A search with the default order shows the best match first.
     shown.sort(ranked && state.sort === 'recommended' ? (a, b) => ranked.get(a.dataset.lesson) - ranked.get(b.dataset.lesson) : SORTS[state.sort]);
     const visible = new Set(shown);
@@ -64,6 +71,11 @@ if (library) {
   library.addEventListener('input', (e) => { if (e.target.name === 'q') apply(); });
   library.addEventListener('change', (e) => { if (e.target.name !== 'q') apply(); });
   clear.addEventListener('click', reset);
+  terms.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    write({ q: on ? '' : b.textContent, sort: library.elements.sort.value });
+    apply();
+  }));
   $('[data-clear-filters]').addEventListener('click', reset);
   document.addEventListener('progress', () => apply());
   write(Object.fromEntries(new URLSearchParams(location.search)));

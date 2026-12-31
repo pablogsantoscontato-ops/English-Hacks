@@ -24,6 +24,17 @@ Lists of three hundred phrasal verbs are painful because they look random. They 
 | down | decrease, or onto paper | slow down, calm down, write down |
 
 These ideas won't let you predict every meaning. They'll make the meanings easier to **remember**, because the word has a reason to be there.
+
+### Eight to start with
+| Phrasal verb | Meaning | Example |
+| find out | discover | I found out yesterday. |
+| figure out | understand, solve | I can't figure it out. |
+| give up | stop trying | Don't give up. |
+| look for | search | I'm looking for my keys. |
+| run out of | have no more | We ran out of milk. |
+| pick up | collect, lift | Can you pick me up? |
+| put off | delay | Stop putting it off. |
+| get up | leave bed | I get up at six. |
 ## Why it matters
 Phrasal verbs aren't slang and they aren't optional. They're the ordinary verbs of conversation. People say `find out`, not `discover`, about a party, and `put off`, not `postpone`, about the dentist. Without them, spoken English stays foggy.
 ## Examples

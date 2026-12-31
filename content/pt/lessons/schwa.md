@@ -1,5 +1,5 @@
 ---
-title: A vogal mais comum do inglês
+title: Schwa, a vogal mais comum do inglês
 summary: O schwa é o "ã" preguiçoso escondido em *about, problem* e *banana*. Ele destrava a pronúncia natural.
 ---
 

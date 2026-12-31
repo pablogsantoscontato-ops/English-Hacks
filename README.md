@@ -2,7 +2,7 @@
 
 A free library of practical English lessons: the patterns, sounds and habits that make the language click. Written for learners in general, with extra attention to Portuguese speakers.
 
-44 lessons in 10 categories and 21 learning methods with links to real studies, with search in English and Portuguese, light and dark themes, reading settings, listening buttons and progress saved in the browser. Every page exists in English and in Portuguese, with a PT/EN button at the top.
+45 lessons in 10 categories and 21 learning methods with links to real studies, with search in English and Portuguese, light and dark themes, reading settings, listening buttons and progress saved in the browser. Every page exists in English and in Portuguese, with a PT/EN button at the top.
 
 ## See it
 

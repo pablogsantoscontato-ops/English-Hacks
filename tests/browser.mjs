@@ -134,7 +134,7 @@ const checks = {
     assert.match(await p.locator('#bench-0 .bench-line').innerText(), /gonna/);
     await p.locator('[data-bench-pick="2"]').click();
     assert.ok(await p.locator('#bench-2').isVisible());
-    await p.locator('.cat-index a').nth(3).click();
+    await p.locator('.cat-index a[href*=listening]').click();
     await p.waitForURL(/category=listening/);
     assert.equal(await visibleCards(p), 4);
     await p.goto(`${url}index.html`);
@@ -156,6 +156,37 @@ const checks = {
     await p.keyboard.press('Escape');
     await p.locator('#search-dialog').waitFor({ state: 'hidden' });
     assert.ok(await p.locator('.search-trigger').evaluate((n) => n === document.activeElement), 'focus returns');
+  },
+  async 'works: searches in both languages find the right page, even with a slip'() {
+    const wanted = {
+      'pt/about.html': { 'verbo to be': 'verb-to-be', 'verbos modais': 'modal-verbs', modal: 'modal-verbs', should: 'modal-verbs', 'phrasal verb': 'phrasal-verbs', preposicao: 'prepositions-in-on-at', 'preposições': 'prepositions-in-on-at', 'falsos cognatos': 'false-friends', 'como fazer perguntas': 'statements-and-questions', 'tenho medo de falar': 'stop-freezing', 'legendas': 'use-subtitles', 'entender nativos falando rapido': 'connected-speech', schawdowing: 'shadowing', 'pronuncia do ed': 'ed-endings', 'diferença entre say e tell': 'say-tell-speak-talk', 'make ou do': 'make-vs-do', cronograma: 'plan', estagnado: 'after-b1', 'modo escuro': 'settings', "don't": 'do-and-does', 'contracoes': 'contractions', idade: 'age-and-have', 'present perfect': 'present-perfect-vs-past-simple' },
+      'about.html': { 'modal verbs': 'modal-verbs', "isn't": 'contractions', preposition: 'prepositions-in-on-at', 'fast speech': 'connected-speech', colocations: 'collocations', 'say or tell': 'say-tell-speak-talk', 'false friends': 'false-friends', 'past tense': 'present-perfect-vs-past-simple' },
+    };
+    const wrong = [];
+    for (const [page, list] of Object.entries(wanted)) {
+      const p = await open(page);
+      await p.keyboard.press('/');
+      for (const [query, slug] of Object.entries(list)) {
+        await p.locator('#quick-search').fill(query);
+        await p.waitForTimeout(60);
+        const found = await p.locator('#quick-results [role=option]').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+        if (!new RegExp(`(^|/)${slug}\\.html$`).test(found[0] ?? '')) wrong.push(`${query}: ${found.slice(0, 3).join(' ') || 'nothing'}`);
+      }
+    }
+    assert.deepEqual(wrong, []);
+  },
+  async 'library: key terms search with one tap and categories count the results'() {
+    const p = await open('pt/library.html');
+    const terms = p.locator('[data-term]');
+    for (let i = 0; i < await terms.count(); i++) {
+      await terms.nth(i).click();
+      await p.waitForFunction((n) => document.querySelectorAll('[data-term]')[n].getAttribute('aria-pressed') === 'true', i);
+      assert.ok(await visibleCards(p) > 0, await terms.nth(i).innerText());
+    }
+    await p.locator('#lib-q').fill('schwa');
+    await p.waitForFunction(() => /schwa/.test(document.querySelector('#lib-count').textContent));
+    const sum = await p.locator('.filter-category .filter-count').evaluateAll((all) => all.reduce((n, c) => n + Number(c.textContent), 0));
+    assert.equal(sum, await visibleCards(p));
   },
   async 'methods: search, filters, address, empty state, detail page and quick search'() {
     const p = await open('methods.html');
@@ -235,7 +266,7 @@ const checks = {
     await p.waitForURL(/library/);
     await p.locator('.more-filters summary').tap();
     await p.locator('.filter-opt', { hasText: 'Beginner' }).tap();
-    await p.waitForFunction(() => document.querySelectorAll('#lib-grid .card:not([hidden])').length < 44);
+    await p.waitForFunction(() => document.querySelectorAll('#lib-grid .card:not([hidden])').length < 45);
   },
   async '404: styled at any depth, with working links'() {
     const p = await open('some/missing/page');
@@ -271,7 +302,7 @@ const checks = {
     const p = await open('pt/index.html');
     await p.locator('.main-nav a', { hasText: 'Resumo' }).click();
     await p.waitForURL('**/pt/summary.html');
-    assert.equal(await p.locator('.digest-list > li').count(), 44);
+    assert.equal(await p.locator('.digest-list > li').count(), 45);
     await p.locator('.toc-wide a', { hasText: 'Jeitos de estudar' }).click();
     await p.waitForFunction(() => { const r = document.querySelector('#study').getBoundingClientRect(); return r.top >= 0 && r.top < 300; });
     await p.evaluate(() => { window.print = () => { window.printed = true; }; });
@@ -377,7 +408,7 @@ async function overflow(width, scale) {
   await context.close();
   assert.deepEqual(bad, []);
 }
-for (const [w, s] of [[320, 100], [390, 150], [768, 100], [1024, 125], [1440, 100], [2560, 100]]) checks[`layout: no sideways scroll at ${w}px, text ${s}%`] = () => overflow(w, s);
+for (const [w, s] of [[320, 100], [390, 150], [412, 100], [768, 100], [1024, 125], [1440, 100], [2560, 100]]) checks[`layout: no sideways scroll at ${w}px, text ${s}%`] = () => overflow(w, s);
 
 // Pass part of a name to run only the matching checks: npm run test:browser -- pillars
 const only = process.argv[2] || '';

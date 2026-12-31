@@ -18,6 +18,17 @@ Listas com trezentos phrasal verbs doem porque parecem aleatórias. Não são de
 
 Essas ideias não permitem prever todos os sentidos. Elas deixam os sentidos mais fáceis de **lembrar**, porque a palavra tem um motivo para estar ali.
 
+### Oito para começar
+| Phrasal verb | Quer dizer | Exemplo |
+| find out | descobrir | I found out yesterday. |
+| figure out | entender, resolver | I can't figure it out. |
+| give up | desistir | Don't give up. |
+| look for | procurar | I'm looking for my keys. |
+| run out of | ficar sem | We ran out of milk. |
+| pick up | buscar, pegar | Can you pick me up? |
+| put off | adiar | Stop putting it off. |
+| get up | levantar da cama | I get up at six. |
+
 ## Why it matters
 Phrasal verbs não são gíria nem opcionais. São os verbos comuns da conversa. Sobre uma festa, as pessoas dizem `find out`, não `discover`. Sobre o dentista, `put off`, não `postpone`. Sem eles, o inglês falado continua nebuloso.
 

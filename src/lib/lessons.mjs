@@ -1,7 +1,7 @@
 /** Loads content/lessons/*.md into structured, validated lesson objects. */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { categories, claimTypes, levels, specimenLabels } from '../config.mjs';
+import { categories, claimTypes, lessonOrder, levels, specimenLabels } from '../config.mjs';
 import { plain } from './markdown.mjs';
 
 const REQUIRED = [
@@ -95,6 +95,8 @@ export function parseLesson(slug, raw) {
 export function loadLessons(dir) {
   const lessons = readdirSync(dir).filter((f) => f.endsWith('.md')).sort()
     .map((f) => parseLesson(f.slice(0, -3), readFileSync(join(dir, f), 'utf8')));
+  const place = (l) => { const i = lessonOrder.indexOf(l.slug); return i < 0 ? lessonOrder.length : i; };
+  lessons.sort((a, b) => place(a) - place(b));
   const bySlug = new Map(lessons.map((l) => [l.slug, l]));
   for (const l of lessons) for (const r of l.related) if (!bySlug.has(r) || r === l.slug) throw new Error(`${l.slug}: bad related lesson "${r}"`);
   return { lessons, bySlug };

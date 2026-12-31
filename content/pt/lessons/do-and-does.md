@@ -1,5 +1,5 @@
 ---
-title: O verbinho que monta as perguntas
+title: DO e DOES, os verbinhos que montam as perguntas
 summary: *Do* carrega o tempo verbal para o verbo principal não precisar. Entenda isso e as perguntas deixam de ser um quebra-cabeça.
 ---
 

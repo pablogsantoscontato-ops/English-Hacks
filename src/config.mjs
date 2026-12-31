@@ -8,27 +8,50 @@ export const site = {
   url: 'https://pablogsantoscontato-ops.github.io/English-Hacks/',
 };
 
+/** In the order a visitor needs them: a route, the content, how to study, and then the overview. */
 export const nav = [
-  { id: 'library', href: 'library.html', label: 'Library' },
-  { id: 'pillars', href: 'pillars.html', label: 'Pillars' },
-  { id: 'methods', href: 'methods.html', label: 'Methods' },
   { id: 'plan', href: 'plan.html', label: 'Plan' },
+  { id: 'library', href: 'library.html', label: 'Library' },
+  { id: 'methods', href: 'methods.html', label: 'Methods' },
+  { id: 'pillars', href: 'pillars.html', label: 'Pillars' },
   { id: 'summary', href: 'summary.html', label: 'Summary' },
   { id: 'about', href: 'about.html', label: 'About' },
   { id: 'faq', href: 'faq.html', label: 'FAQ' },
 ];
+/** Pages that are only in the footer. */
+export const footerNav = [
+  { id: 'after-b1', href: 'after-b1.html', label: 'After B1' },
+  { id: 'settings', href: 'settings.html', label: 'Settings' },
+  { id: 'terms', href: 'terms.html', label: 'Terms and privacy' },
+];
+
+/** Reading order inside each category, from the base to the finer points. Files that aren't listed go to the end. */
+export const lessonOrder = [
+  'verb-to-be', 'statements-and-questions', 'do-and-does', 'modal-verbs', 'some-any-no', 'present-perfect-vs-past-simple', 'gerunds-and-infinitives',
+  'contractions', 'textbook-english', 'have-you', 'polite-requests',
+  'stop-translating', 'understanding-beats-translating', 'narrate-your-day', 'context-over-translation',
+  'comprehensible-input', 'use-subtitles', 'improve-listening', 'connected-speech',
+  'final-consonants', 'ed-endings', 'schwa', 'shadowing', 'sentence-stress',
+  'learn-phrases', 'say-tell-speak-talk', 'false-friends', 'acquire-vocabulary', 'get',
+  'make-vs-do', 'phrasal-verbs', 'separable-phrasal-verbs', 'collocations',
+  'stop-freezing', 'say-it-another-way', 'keep-a-conversation-going', 'fillers',
+  'consistency', 'weekly-plan', 'spaced-review', 'useful-mistakes',
+  'missing-subject', 'age-and-have', 'prepositions-in-on-at', 'uncountable-nouns',
+];
+/** The first two lessons for someone starting out. */
+export const baseLessons = ['verb-to-be', 'statements-and-questions'];
 
 export const categories = [
   { id: 'grammar', icon: 'puzzle', name: 'Grammar That Actually Matters', blurb: 'The few structures that carry most of your sentences.' },
-  { id: 'natural', icon: 'message-circle', name: 'Speak More Naturally', blurb: 'Trade textbook lines for what people say.' },
+  { id: 'vocabulary', icon: 'book-open', name: 'Vocabulary & Expressions', blurb: 'Words that stay, learned with their neighbors.' },
+  { id: 'phrasal', icon: 'blocks', name: 'Phrasal Verbs & Collocations', blurb: 'The partnerships that make English sound like English.' },
   { id: 'thinking', icon: 'brain', name: 'Think in English', blurb: 'Skip the translation step between idea and word.' },
   { id: 'listening', icon: 'ear', name: 'Listening & Comprehension', blurb: 'Hear the words you already know, at full speed.' },
   { id: 'pronunciation', icon: 'audio-lines', name: 'Pronunciation & Accent', blurb: 'Rhythm first, single sounds second.' },
-  { id: 'vocabulary', icon: 'book-open', name: 'Vocabulary & Expressions', blurb: 'Words that stay, learned with their neighbors.' },
-  { id: 'phrasal', icon: 'blocks', name: 'Phrasal Verbs & Collocations', blurb: 'The partnerships that make English sound like English.' },
   { id: 'fluency', icon: 'mic', name: 'Fluency & Speaking', blurb: 'Keep talking when the word won’t come.' },
-  { id: 'strategies', icon: 'route', name: 'Learning Strategies', blurb: 'Study less often by accident and more by design.' },
+  { id: 'natural', icon: 'message-circle', name: 'Speak More Naturally', blurb: 'Trade textbook lines for what people say.' },
   { id: 'mistakes', icon: 'spell-check', name: 'Common English Mistakes', blurb: 'The slips Portuguese speakers make most, fixed.' },
+  { id: 'strategies', icon: 'route', name: 'Learning Strategies', blurb: 'Study less often by accident and more by design.' },
 ];
 
 /** What a study method can help with. A method can belong to more than one. */

@@ -28,7 +28,7 @@ export const pt = {
   '"Did you" blends into "didja". In very relaxed speech, you may even hear "jeet yet?"': '“Did you” se funde em “didja”. Na fala bem relaxada, dá até para ouvir “jeet yet?”',
   '"A cup of" becomes "a cuppa". Every small word relaxes into the same lazy vowel.': '“A cup of” vira “a cuppa”. Toda palavrinha relaxa na mesma vogal preguiçosa.',
   'Choose a sentence': 'Escolha uma frase', 'Making plans': 'Fazendo planos', 'Regrets': 'Arrependimentos', 'Lunch': 'Almoço', 'Coffee': 'Café',
-  'Start with these seven': 'Comece por estas sete', 'Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.': 'Recomendadas para quem está chegando, nesta ordem. As primeiras mudam como você estuda. As outras mudam como você soa.',
+  'Seven lessons to start with': 'Sete lições para começar', 'Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.': 'Recomendadas para quem está chegando, nesta ordem. As primeiras mudam como você estuda. As outras mudam como você soa.',
   'Popular topics': 'Temas populares', 'The questions almost every learner runs into sooner or later.': 'As dúvidas que quase todo estudante encontra mais cedo ou mais tarde.',
   'What do you want to work on?': 'O que você quer melhorar?', 'Ten categories. Pick the one that bothers you most right now.': 'Dez categorias. Escolha a que mais incomoda você agora.',
   'Study in a way that works': 'Estude de um jeito que funciona', 'Knowing what to learn is half of it. These methods help you understand faster, speak sooner and forget less.': 'Saber o que aprender é metade do caminho. Estes métodos ajudam você a entender mais rápido, falar mais cedo e esquecer menos.',
@@ -349,7 +349,13 @@ export const pt = {
   'For people who have studied English for a year or more, are around B# and feel stuck: why it happens, what matters now and a four-week plan.': 'Para quem estuda inglês há um ano ou mais, está por volta do B# e se sente parado: por que isso acontece, o que importa agora e um plano de quatro semanas.',
 
   // The base
-  'New to English? Learn the base first': 'Está começando? Aprenda primeiro a base', 'Two short lessons, good up to level A#.': 'Duas lições curtas, que servem até o nível A#.', 'The verb': 'O verbo', 'Statements and questions': 'Afirmações e perguntas',
+  'Key terms': 'Termos-chave', 'verb to be': 'verbo to be', 'questions': 'perguntas', 'past tense': 'passado', 'modal verbs': 'verbos modais', 'phrasal verbs': 'phrasal verbs', 'prepositions': 'preposições', 'false friends': 'falsos amigos', 'accent': 'sotaque', 'conversation': 'conversação', 'memory': 'memória',
+  'Browse every lesson by topic and level.': 'Veja todas as lições por tema e nível.', 'Theme, text size, reading font and motion.': 'Tema, tamanho do texto, fonte de leitura e animações.', 'Why this site exists.': 'Por que este site existe.',
+  'Where are you now?': 'Onde você está agora?', 'Choose the option that sounds like you. You can change it whenever you like.': 'Escolha a opção que mais parece com você. Dá para mudar quando quiser.',
+  "I'm starting out": 'Estou começando', 'Learn the base first. Two short lessons, good up to level A#.': 'Aprenda primeiro a base. São duas lições curtas, que servem até o nível A#.',
+  'I know the basics': 'Já sei o básico', 'Improve how you study and how you sound, or follow a route with a place for everything.': 'Melhore o jeito de estudar e de falar, ou siga um caminho já organizado.',
+  "You've studied for a year or more and it seems you stopped improving. See what changes from here.": 'Você estuda há um ano ou mais e parece que parou de evoluir. Veja o que muda daqui para a frente.',
+  'The verb': 'O verbo', 'Statements and questions': 'Afirmações e perguntas',
 
   // Terms
   'Why this site exists': 'Por que este site existe',

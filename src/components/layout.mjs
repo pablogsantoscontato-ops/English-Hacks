@@ -1,4 +1,4 @@
-import { nav, site } from '../config.mjs';
+import { footerNav, nav, site } from '../config.mjs';
 import { esc, smart } from '../lib/markdown.mjs';
 import { icon, logo, mark } from './primitives.mjs';
 import { settingsPanel } from './settings-panel.mjs';
@@ -48,7 +48,7 @@ ${active === 'settings' ? '' : `<dialog class="dialog dialog-settings" id="setti
 
 const footer = (root) => `<footer class="site-footer"><div class="wrap footer-grid">
 <div class="footer-brand">${mark()}<p>${site.name} is a free library for people who want to use English, not just study it.</p></div>
-<nav aria-label="Footer"><a href="${root}library.html">Library</a><a href="${root}pillars.html">Pillars</a><a href="${root}methods.html">Methods</a><a href="${root}plan.html">Plan</a><a href="${root}after-b1.html">After B1</a><a href="${root}summary.html">Summary</a><a href="${root}about.html">About</a><a href="${root}faq.html">FAQ</a><a href="${root}settings.html">Settings</a><a href="${root}terms.html">Terms and privacy</a></nav>
+<nav aria-label="Footer">${[...nav, ...footerNav].map((n) => `<a href="${root}${n.href}">${n.label}</a>`).join('')}</nav>
 <p class="footer-credit">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p>
 <a class="to-top" href="#top">${icon('arrow-up')}Back to top</a>
 </div></footer>`;

@@ -1,5 +1,5 @@
 ---
-title: Don't lose the subject
+title: Don't leave out the subject
 category: mistakes
 level: Beginner
 summary: Portuguese can start with the verb. English almost never does, even when it is only the weather.

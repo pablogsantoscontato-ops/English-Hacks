@@ -1,5 +1,5 @@
 ---
-title: The small verb that builds questions
+title: DO and DOES, the small verbs that build questions
 category: grammar
 level: Beginner
 summary: DO carries the tense so the main verb doesn't have to. Understand that and questions stop being a puzzle.

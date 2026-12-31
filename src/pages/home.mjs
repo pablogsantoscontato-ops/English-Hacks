@@ -37,23 +37,25 @@ ${stressHeading('h1', '[Learn] the [Eng]lish [peo]ple [ac]tually [speak].', 'her
 <div class="hero-grid">
 <div class="hero-copy">
 <p class="lede">English squeezes some words and stretches others. It has favorite phrases, quiet rules and shortcuts nobody writes on the board. We explain them clearly, one short lesson at a time.</p>
-<div class="button-row"><a class="btn btn-primary" href="library.html">Explore the library</a><a class="btn btn-quiet" href="#start">See where to start</a></div>
+<div class="button-row"><a class="btn btn-primary" href="library.html">Explore the library</a><a class="btn btn-quiet" href="#where">See where to start</a></div>
 <p class="hero-fine">${lessons.length} lessons, free, no account needed.</p>
 </div>
 ${rhythmDemo()}
 </div>
 </section>
 
-<section class="section wrap" id="start" data-reveal>
-<div class="section-head"><h2>Start with these seven</h2><p>Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.</p></div>
-<ol class="path">${path.map((l) => `<li data-lesson="${l.slug}"><a href="lessons/${l.slug}.html"><span class="path-title">${esc(smart(l.title))}</span><span class="path-sum">${esc(smart(l.summary))}</span></a><span class="path-meta">${l.minutes} min<span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></span></li>`).join('')}</ol>
-<div class="base-first"><div><h3>New to English? Learn the base first</h3><p>Two short lessons, good up to level A2.</p></div><div class="button-row"><a class="btn btn-quiet" href="lessons/verb-to-be.html"><span>The verb <span lang="en">to be</span></span></a><a class="btn btn-quiet" href="lessons/statements-and-questions.html">Statements and questions</a></div></div>
-<div class="button-row section-more"><a class="btn btn-quiet" href="plan.html">See a one-year study plan</a><a class="btn btn-quiet" href="after-b1.html">Do you feel stuck?</a></div>
+<section class="section wrap" id="where" data-reveal>
+<div class="section-head"><h2>Where are you now?</h2><p>Choose the option that sounds like you. You can change it whenever you like.</p></div>
+<ul class="where">
+<li><h3>I’m starting out</h3><p>Learn the base first. Two short lessons, good up to level A2.</p><div class="where-links"><a href="lessons/verb-to-be.html">The verb <span lang="en">to be</span></a><a href="lessons/statements-and-questions.html">Statements and questions</a></div></li>
+<li><h3>I know the basics</h3><p>Improve how you study and how you sound, or follow a route with a place for everything.</p><div class="where-links"><a href="#start">Seven lessons to start with</a><a href="plan.html">See a one-year study plan</a></div></li>
+<li><h3>Do you feel stuck?</h3><p>You’ve studied for a year or more and it seems you stopped improving. See what changes from here.</p><div class="where-links"><a href="after-b1.html">You finished the course. Now what?</a></div></li>
+</ul>
 </section>
 
-<section class="section section-tint" data-reveal><div class="wrap">
-<div class="section-head"><h2>Popular topics</h2><p>The questions almost every learner runs into sooner or later.</p></div>
-<div class="card-grid">${popular.map((s) => lessonCard(bySlug.get(s), '')).join('')}</div>
+<section class="section section-tint" id="start" data-reveal><div class="wrap">
+<div class="section-head"><h2>Seven lessons to start with</h2><p>Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.</p></div>
+<ol class="path">${path.map((l) => `<li data-lesson="${l.slug}"><a href="lessons/${l.slug}.html"><span class="path-title">${esc(smart(l.title))}</span><span class="path-sum">${esc(smart(l.summary))}</span></a><span class="path-meta">${l.minutes} min<span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></span></li>`).join('')}</ol>
 </div></section>
 
 <section class="section wrap" data-reveal>
@@ -62,13 +64,18 @@ ${rhythmDemo()}
 </section>
 
 <section class="section section-tint" data-reveal><div class="wrap">
+<div class="section-head"><h2>Popular topics</h2><p>The questions almost every learner runs into sooner or later.</p></div>
+<div class="card-grid">${popular.map((s) => lessonCard(bySlug.get(s), '')).join('')}</div>
+</div></section>
+
+<section class="section" data-reveal><div class="wrap">
 <div class="section-head"><h2>Study in a way that works</h2><p>Knowing what to learn is half of it. These methods help you understand faster, speak sooner and forget less.</p></div>
 <div class="card-grid">${homeMethods.map((s) => methodCard(methodBySlug.get(s), '')).join('')}</div>
 <div class="button-row section-more"><a class="btn btn-quiet" href="methods.html">See all ${methods.length} methods</a><a class="btn btn-quiet" href="pillars.html">See the seven pillars</a><a class="btn btn-quiet" href="summary.html">See the whole site on one page</a></div>
 </div></section>
 
-<section class="section wrap" data-reveal>
-<div class="honesty">
+<section class="section section-tint" data-reveal>
+<div class="wrap honesty">
 <div class="section-head"><h2>Is it a rule, or just a habit?</h2><p>Teachers often present preferences as laws. Every lesson here ends by telling you how firm each point is, so you know what you can bend.</p></div>
 <dl class="claims claims-legend">${['rule', 'tendency', 'preference', 'informal', 'context'].map((k) => `<div class="claim"><dt><span class="chip chip-${k}">${claimTypes[k].label}</span></dt><dd>${claimTypes[k].blurb}<span class="claim-ex">${inline(claimTypes[k].example)}</span></dd></div>`).join('')}</dl>
 </div>

@@ -1,4 +1,5 @@
 /** Builds the static site from src/ and content/ into docs/. No dependencies. */
+import { searchTerms } from './src/search-terms.mjs';
 import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,14 +59,15 @@ if (untranslated.size) throw new Error(`Add these to src/i18n/pt.mjs:\n${[...unt
 
 write('assets/site.css', bundle('styles', '.css'));
 write('assets/site.js', `(function () {\n'use strict';\n${bundle('scripts', '.js')}\n})();\n`);
+const terms = (slug, ...own) => [...own, searchTerms[slug]].filter(Boolean).join(', ');
 const searchIndex = (data, say) => `window.EM_INDEX=${JSON.stringify([...data.lessons.map((l) => ({
-  s: l.slug, t: smart(l.title), d: smart(l.summary), k: l.keywords, c: say(categories.find((c) => c.id === l.category).name),
+  s: l.slug, t: smart(l.title), d: smart(l.summary), k: terms(l.slug, l.keywords, l.englishTitle), c: say(categories.find((c) => c.id === l.category).name),
   l: l.level, m: l.minutes, x: l.searchText,
 })), ...data.methods.map((m) => ({
-  s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: [...m.skills.map((s) => say(s.name)), m.englishTitle].join(' '), c: say('Learning method'), x: m.searchText,
+  s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: terms(`methods/${m.slug}`, ...m.skills.map((s) => say(s.name)), m.englishTitle), c: say('Learning method'), x: m.searchText,
 })), ...data.pillars.map((p) => ({
-  s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: ['pillar pillars', p.englishTitle].join(' '), c: say('Pillar of learning'), x: p.searchText,
-})), { s: 'plan', u: 'plan.html', t: say('Study plan'), d: say('Six stages, about 40 minutes a day.'), k: 'plan schedule timeline cronograma plano estudo', c: say('Study plan'), x: '' }, { s: 'after-b1', u: 'after-b1.html', t: say('You finished the course. Now what?'), d: say('What matters when you’re around B1 and feel stuck.'), k: 'b1 b2 plateau stuck intermediate platô estagnado travado parado perdido curso evolução', c: say('Study plan'), x: '' }, { s: 'terms', u: 'terms.html', t: say('Terms, copyright and privacy'), d: say('Where the content comes from and what happens to your data.'), k: 'terms copyright privacy legal termos direitos autorais privacidade lgpd', c: say('About'), x: '' }, { s: 'summary', u: 'summary.html', t: say('Summary'), d: say('The whole site on one page'), k: 'summary resumo cheat sheet', c: say('The whole site on one page'), x: '' }])};\n`;
+  s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: terms(`pillars/${p.id}`, 'pillar', p.englishTitle), c: say('Pillar of learning'), x: p.searchText,
+})), { s: 'plan', u: 'plan.html', t: say('Study plan'), d: say('Six stages, about 40 minutes a day.'), k: 'plan schedule timeline cronograma plano estudo', c: say('Study plan'), x: '' }, { s: 'after-b1', u: 'after-b1.html', t: say('You finished the course. Now what?'), d: say('What matters when you’re around B1 and feel stuck.'), k: 'b1 b2 plateau stuck intermediate platô estagnado travado parado perdido curso evolução', c: say('Study plan'), x: '' }, { s: 'terms', u: 'terms.html', t: say('Terms, copyright and privacy'), d: say('Where the content comes from and what happens to your data.'), k: 'terms copyright privacy legal termos direitos autorais privacidade lgpd', c: say('About'), x: '' }, { s: 'summary', u: 'summary.html', t: say('Summary'), d: say('The whole site on one page'), k: 'summary resumo cheat sheet', c: say('The whole site on one page'), x: '' }, { s: 'library', u: 'library.html', t: say('Library'), d: say('Browse every lesson by topic and level.'), k: 'library lessons topics biblioteca lições aulas temas categorias níveis', c: say('Library'), x: '' }, { s: 'faq', u: 'faq.html', t: say('Questions, answered honestly'), d: say('About the site and about learning English in general.'), k: 'faq questions help perguntas dúvidas ajuda grátis gratuito fluente fluência sotaque', c: say('FAQ'), x: '' }, { s: 'settings', u: 'settings.html', t: say('Settings'), d: say('Theme, text size, reading font and motion.'), k: 'settings theme dark mode font size accessibility configurações tema escuro claro letra tamanho acessibilidade contraste', c: say('Settings'), x: '' }, { s: 'about', u: 'about.html', t: say('About'), d: say('Why this site exists.'), k: 'about author credits sobre autor criador créditos pablo', c: say('About'), x: '' }])};\n`;
 write('assets/search-index.js', searchIndex(data, (s) => s));
 write('assets/search-index.pt.js', searchIndex(dataPt, (s) => lookup(s) ?? s).replace(/\*/g, ''));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'pt/'].flatMap((dir) => pages.filter((p) => !p.noindex).map((p) => `<url><loc>${site.url}${dir}${p.path === 'index.html' ? '' : p.path}</loc></url>`)).join('\n')}\n</urlset>\n`);

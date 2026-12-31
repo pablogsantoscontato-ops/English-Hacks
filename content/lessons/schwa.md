@@ -1,5 +1,5 @@
 ---
-title: The most common vowel in English
+title: Schwa, the most common vowel in English
 category: pronunciation
 level: Intermediate
 summary: The schwa is the lazy little "uh" hiding in about, problem and banana. It unlocks natural pronunciation.

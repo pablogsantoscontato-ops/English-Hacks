@@ -6,7 +6,7 @@ after: Assistir a um vídeo de culinária e entender quase tudo.
 ---
 
 ## The idea
-Comprehensible input é linguagem que você consegue **entender como mensagem**, mesmo que ela traga coisas que você ainda não aprendeu. O linguista Stephen Krashen tornou a ideia famosa e descreveu o ideal como um pequeno passo além do seu nível atual.
+Input compreensível (*comprehensible input*) é linguagem que você consegue **entender como mensagem**, mesmo que ela traga coisas que você ainda não aprendeu. O linguista Stephen Krashen tornou a ideia famosa e descreveu o ideal como um pequeno passo além do seu nível atual.
 
 A lógica é simples. Quando você acompanha o sentido, o cérebro liga as formas novas a ele. Se alguém quebra um ovo em uma tigela e diz *now whisk the eggs*, você aprende `whisk` sem definição. Se você não acompanha nada, não há onde ligar.
 
@@ -49,7 +49,7 @@ Isso muda a forma de escolher material. Muita gente escolhe o que impressiona, n
 - A tabela das três zonas é um guia prático, não uma medida científica.
 
 ## Quiz
-Q: Qual é o melhor comprehensible input para você?
+Q: Qual é o melhor input compreensível para você?
 - Um podcast famoso em que você pega algumas palavras
 - Um vídeo sobre o seu hobby em que você segue a história e perde algumas palavras
 > Você entende a mensagem e ainda há algo novo nela.

@@ -1,5 +1,5 @@
 ---
-title: Palavras que andam juntas
+title: Collocations, palavras que andam juntas
 summary: Por que se diz *heavy rain*, mas *strong wind*? Porque palavras têm hábitos, e o inglês natural segue esses hábitos.
 ---
 

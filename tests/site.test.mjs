@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categories, homeMethods, methodProblems, popular, skills, startPath } from '../src/config.mjs';
+import { categories, homeMethods, lessonOrder, methodProblems, popular, skills, startPath } from '../src/config.mjs';
 import { loadLessons } from '../src/lib/lessons.mjs';
 import { loadPillars, PILLAR_SECTIONS } from '../src/lib/pillars.mjs';
 import { loadMethods } from '../src/lib/methods.mjs';
@@ -142,5 +142,16 @@ test('the summary covers every lesson, method and pillar', () => {
     for (const l of lessons) assert.ok(page.includes(`href="lessons/${l.slug}.html"`), `${file} ${l.slug}`);
     for (const m of methods) assert.ok(page.includes(`href="methods/${m.slug}.html"`), `${file} ${m.slug}`);
     assert.equal((page.match(/href="pillars\.html#/g) || []).length, 7);
+  }
+});
+
+test('every lesson has a place in the reading order, and lists follow it', () => {
+  const files = readdirSync(new URL('../content/lessons/', import.meta.url)).map((f) => f.replace('.md', ''));
+  assert.deepEqual([...lessonOrder].sort(), files.sort());
+  const grammar = lessonOrder.slice(0, 7);
+  for (const page of ['summary.html', 'pt/summary.html']) {
+    const html = readFileSync(new URL('../docs/' + page, import.meta.url), 'utf8');
+    const at = grammar.map((s) => html.indexOf(`lessons/${s}.html`));
+    assert.deepEqual(at, [...at].sort((a, b) => a - b), page);
   }
 });

@@ -1,5 +1,5 @@
 ---
-title: Words that belong together
+title: Collocations, words that belong together
 category: phrasal
 level: Advanced
 summary: Why is it heavy rain but strong wind? Because words have habits, and natural English follows them.

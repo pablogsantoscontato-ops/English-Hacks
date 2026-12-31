@@ -4,9 +4,9 @@
  */
 @media (hover: hover) and (pointer: fine) {
   [data-motion='full'] :is(
-    main :is(h1, h2, h3, p, li:not(.pair)):not(:is(.card, .bench, .toc, .crumbs, form, dialog, .path, .cat-index, .examples, .together, .claims, .digest-list, .digest-top, .link-list) *),
+    main :is(h1, h2, h3, p, li:not(.pair)):not(:is(.card, .bench, .toc, .crumbs, form, dialog, .path, .cat-index, .examples, .together, .claims, .digest-list, .digest-top, .link-list, .where) *),
     main .faq-item h3,
-    main :is(.path, .cat-index, .examples, .digest-list, .digest-top, .link-list) > li,
+    main :is(.path, .cat-index, .examples, .digest-list, .digest-top, .link-list, .where) > li,
     main :is(.together, .claims) > div,
     main .turn, .card, .footer-brand p, .footer-credit
   ) {

@@ -15,8 +15,12 @@
 .after-source .button-row .btn { margin-top: 0; }
 .after-source .button-row { margin-top: var(--s5); }
 
-/* Home: the two lessons for people starting out */
-.base-first { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4) var(--s6); margin-top: var(--s6); padding: var(--s5); background: var(--sunken); border-radius: var(--r-lg); }
-.base-first h3 { font-size: var(--t-lg); }
-.base-first p { color: var(--ink-2); }
-.base-first .button-row { margin-top: 0; }
+/* Home: three starting points */
+.where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+.where > li { display: grid; align-content: start; gap: var(--s2); padding: var(--s5); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--brand); border-radius: var(--r-md); }
+.where > li:last-child { border-top-color: var(--mark); }
+.where h3 { font-size: var(--t-lg); }
+.where p { color: var(--ink-2); }
+.where-links { display: grid; justify-items: start; margin-top: var(--s2); }
+.where-links a { display: inline-block; padding-block: 0.6rem; font-weight: 620; }
+@media (max-width: 60rem) { .where { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }

@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: calc(100% * var(--scale)); -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; background: var(--paper); }
 [data-motion='full'] { scroll-behavior: smooth; }
-body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 400 var(--t-md)/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 400 var(--t-md)/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
 main { flex: 1; outline: none; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 h1, h2, h3 { font-weight: 680; line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
