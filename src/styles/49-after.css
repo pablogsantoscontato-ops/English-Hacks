@@ -44,3 +44,15 @@
 @media (max-width: 60rem) { .daily { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } .daily li { grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--s4); } .daily li::before { grid-row: span 2; } }
 @media (max-width: 30rem) { .map a { padding: var(--s4); gap: var(--s3); } .map-name { font-size: 0; gap: 0; } .map-name .icon { font-size: 1.25rem; } }
 @media (max-width: 60rem) { .where { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }
+
+/* Home: the idea behind the site */
+.natural { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.natural-text { display: grid; gap: var(--s4); line-height: 1.6; color: var(--ink-2); }
+.natural-text h2 { color: var(--ink); }
+.natural-text .natural-goal { color: var(--ink); font-size: var(--t-lg); font-weight: 600; line-height: 1.45; padding: var(--s5); background: var(--brand-soft); border-radius: var(--r-md); }
+.natural-list > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); padding-block: var(--s5); border-top: 1px solid var(--line); }
+.natural-list > li:first-child { padding-top: 0; border-top: 0; }
+.natural-list h3 { font-size: var(--t-lg); }
+.natural-list p { margin-top: var(--s1); color: var(--ink-2); line-height: 1.55; }
+.natural-list a { display: inline-block; padding-block: 0.5rem; font-weight: 620; }
+@media (max-width: 60rem) { .natural { grid-template-columns: minmax(0, 1fr); } }

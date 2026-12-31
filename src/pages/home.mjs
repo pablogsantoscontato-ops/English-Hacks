@@ -32,9 +32,16 @@ const PATHS = [
   { title: 'Do you feel stuck?', text: 'You’ve studied for a year or more and it seems you stopped improving.', go: 'See what to change',
     steps: [['after-b1.html', 'What changes after the course'], ['after-b1.html#first-month', 'A four-week plan'], ['pillars.html', 'The skill that needs attention']] },
 ];
+/** The idea behind the site: contact with the language first, study as support. */
+const NATURAL = [
+  ['ear', 'Immersion', 'Keep English around you every day, in videos, shows, podcasts, conversations and books. Choose things you can follow that still bring something new.', 'methods/immersion.html', 'Create immersion at home'],
+  ['languages', 'Acquisition', 'Your brain picks up a language by understanding it and using it with people. That’s different from memorizing rules.', 'lessons/comprehensible-input.html', 'Find your level'],
+  ['message-circle', 'Context', 'Learn words and structures inside real situations, instead of relying only on lists and loose rules.', 'methods/contextual-learning.html', 'Learn from context'],
+  ['scale', 'Balance', 'Grammar, Anki and exercises help. They don’t replace contact with the language.', 'lessons/weekly-plan.html', 'Build a balanced week'],
+];
 const DAILY = [
-  ['Read one short lesson', 'It takes about four minutes. Stop at one.'],
-  ['Say the examples out loud', 'Listen, repeat and change one of them to talk about your life.'],
+  ['Spend time with real English', 'A video, a podcast or a few pages you enjoy and can follow. About 15 minutes.'],
+  ['Read one short lesson', 'It takes about four minutes. Say the examples out loud and change one to talk about your life.'],
   ['Review it tomorrow', 'Try to remember before you look. Save the best phrases on flashcards.'],
 ];
 
@@ -70,17 +77,24 @@ ${rhythmDemo()}
 <ul class="map">${nav.filter((n) => n.use).map((n) => `<li><a href="${n.href}"><span class="tile">${icon(n.icon)}</span><span><span class="map-use">${n.use}</span><span class="map-about">${n.about}</span></span><span class="map-name">${n.label}${icon('arrow-right')}</span></a></li>`).join('')}</ul>
 </div></section>
 
-<section class="section wrap" id="start" data-reveal>
-<div class="section-head"><h2>Seven lessons to start with</h2><p>Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.</p></div>
-<ol class="path">${path.map((l) => `<li data-lesson="${l.slug}"><a href="lessons/${l.slug}.html"><span class="path-title">${esc(smart(l.title))}</span><span class="path-sum">${esc(smart(l.summary))}</span></a><span class="path-meta">${l.minutes} min<span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></span></li>`).join('')}</ol>
-</section>
-
-<section class="section section-tint" data-reveal><div class="wrap">
-<div class="section-head"><h2>What do you want to work on?</h2><p>Ten categories. Pick the one that bothers you most right now.</p></div>
-<ul class="cat-index">${categories.map((c) => `<li><a href="library.html?category=${c.id}">${categoryTile(c)}<span class="cat-text"><span class="cat-name">${esc(c.name)}</span><span class="cat-blurb">${esc(c.blurb)}</span></span><span class="cat-count">${count(c.id)} lessons</span></a></li>`).join('')}</ul>
+<section class="section wrap" id="natural" data-reveal><div class="natural">
+<div class="natural-text"><h2>Learn English by living with it</h2><p>This is the idea behind the whole site. You learn from frequent contact with English in real situations, and studying supports that contact.</p>
+<p class="natural-goal">The goal is for English to stop being a school subject and become a language you understand, think in and use, without translating every sentence.</p>
+<p class="cover-note">Researchers broadly agree that understanding a lot of the language is essential. Whether that’s enough by itself is still debated, so here it comes with speaking and a little study. <a href="https://doi.org/10.1111/flan.12552" target="_blank" rel="noopener">Read the review by Lichtman and VanPatten, 2021<span class="sr-only"> (opens in a new tab)</span></a></p></div>
+<ul class="natural-list">${NATURAL.map(([i, t, d, href, go]) => `<li><span class="tile">${icon(i)}</span><div><h3>${t}</h3><p>${d}</p><a href="${href}">${go}</a></div></li>`).join('')}</ul>
 </div></section>
 
-<section class="section wrap" id="useful" data-reveal><div class="useful">
+<section class="section section-tint" id="start" data-reveal><div class="wrap">
+<div class="section-head"><h2>Seven lessons to start with</h2><p>Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.</p></div>
+<ol class="path">${path.map((l) => `<li data-lesson="${l.slug}"><a href="lessons/${l.slug}.html"><span class="path-title">${esc(smart(l.title))}</span><span class="path-sum">${esc(smart(l.summary))}</span></a><span class="path-meta">${l.minutes} min<span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></span></li>`).join('')}</ol>
+</div></section>
+
+<section class="section wrap" data-reveal>
+<div class="section-head"><h2>What do you want to work on?</h2><p>Ten categories. Pick the one that bothers you most right now.</p></div>
+<ul class="cat-index">${categories.map((c) => `<li><a href="library.html?category=${c.id}">${categoryTile(c)}<span class="cat-text"><span class="cat-name">${esc(c.name)}</span><span class="cat-blurb">${esc(c.blurb)}</span></span><span class="cat-count">${count(c.id)} lessons</span></a></li>`).join('')}</ul>
+</section>
+
+<section class="section section-tint" id="useful" data-reveal><div class="wrap useful">
 <div class="useful-text"><h2>Learn first what shows up most</h2><p>A small part of the vocabulary does most of the talking. Learn it inside useful phrases, and you’ll recognize most of the words in a real conversation. For the rest, the context helps.</p>
 <p>To keep them, review with flashcards. Anki is a good choice, and any flashcard app works. Ten minutes a day is enough to start.</p>
 <div class="button-row"><a class="btn btn-primary" href="lessons/acquire-vocabulary.html">Choose the right words</a><a class="btn btn-quiet" href="lessons/spaced-review.html">Review with flashcards</a></div></div>
@@ -88,11 +102,11 @@ ${rhythmDemo()}
 <p class="cover-note">A family is a word and its relatives, such as <em>help</em> and <em>helpful</em>. The last figure includes names. Recognizing a word isn’t the same as understanding the whole message. <a href="https://www.wgtn.ac.nz/__data/assets/pdf_file/0018/1626120/2006-How-large-a-vocab.pdf" target="_blank" rel="noopener">Read the study by Paul Nation, 2006<span class="sr-only"> (opens in a new tab)</span></a></p></figure>
 </div></section>
 
-<section class="section section-tint" data-reveal><div class="wrap">
+<section class="section wrap" data-reveal>
 <div class="section-head"><h2>Study in a way that works</h2><p>Knowing what to learn is half of it. These methods help you understand faster, speak sooner and forget less.</p></div>
 <div class="card-grid">${homeMethods.map((s) => methodCard(methodBySlug.get(s), '')).join('')}</div>
 <div class="button-row section-more"><a class="btn btn-quiet" href="methods.html">See all ${methods.length} methods</a></div>
-</div></section>
+</section>
 
 <section class="section wrap" data-reveal>
 <div class="closing">

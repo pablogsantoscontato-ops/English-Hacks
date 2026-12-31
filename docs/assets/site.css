@@ -1105,15 +1105,27 @@ td:first-child { font-weight: 600; color: var(--ink); }
 @media (max-width: 30rem) { .map a { padding: var(--s4); gap: var(--s3); } .map-name { font-size: 0; gap: 0; } .map-name .icon { font-size: 1.25rem; } }
 @media (max-width: 60rem) { .where { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }
 
+/* Home: the idea behind the site */
+.natural { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.natural-text { display: grid; gap: var(--s4); line-height: 1.6; color: var(--ink-2); }
+.natural-text h2 { color: var(--ink); }
+.natural-text .natural-goal { color: var(--ink); font-size: var(--t-lg); font-weight: 600; line-height: 1.45; padding: var(--s5); background: var(--brand-soft); border-radius: var(--r-md); }
+.natural-list > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); padding-block: var(--s5); border-top: 1px solid var(--line); }
+.natural-list > li:first-child { padding-top: 0; border-top: 0; }
+.natural-list h3 { font-size: var(--t-lg); }
+.natural-list p { margin-top: var(--s1); color: var(--ink-2); line-height: 1.55; }
+.natural-list a { display: inline-block; padding-block: 0.5rem; font-weight: 620; }
+@media (max-width: 60rem) { .natural { grid-template-columns: minmax(0, 1fr); } }
+
 /*
  * Lift: titles, text and rows rise a little under the mouse. Only with a real mouse and full motion,
  * so phones and people who asked for less movement never see it.
  */
 @media (hover: hover) and (pointer: fine) {
   [data-motion='full'] :is(
-    main :is(h1, h2, h3, p, li:not(.pair)):not(:is(.card, .bench, .toc, .crumbs, form, dialog, .path, .cat-index, .examples, .together, .claims, .digest-list, .digest-top, .digest-must, .digest-pillars, .digest-strong, .digest-methods, .digest-moves, .digest-week, .digest-head, .link-list, .where, .daily, .map) *),
+    main :is(h1, h2, h3, p, li:not(.pair)):not(:is(.card, .bench, .toc, .crumbs, form, dialog, .path, .cat-index, .examples, .together, .claims, .digest-list, .digest-top, .digest-must, .digest-pillars, .digest-strong, .digest-methods, .digest-moves, .digest-week, .digest-head, .link-list, .where, .daily, .natural-list, .map) *),
     main .faq-item h3,
-    main :is(.path, .cat-index, .examples, .digest-list, .digest-top, .digest-must, .digest-pillars, .digest-strong, .digest-methods, .digest-moves, .digest-week, .digest-head, .link-list, .where, .daily, .map) > li,
+    main :is(.path, .cat-index, .examples, .digest-list, .digest-top, .digest-must, .digest-pillars, .digest-strong, .digest-methods, .digest-moves, .digest-week, .digest-head, .link-list, .where, .daily, .natural-list, .map) > li,
     main :is(.together, .claims) > div,
     main .turn, .card, .footer-brand p, .footer-credit
   ) {

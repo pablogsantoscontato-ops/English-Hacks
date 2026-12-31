@@ -16,7 +16,7 @@ export const searchTerms = {
   'understanding-beats-translating': 'entender, compreensão, traduzir, sentido, mensagem, contexto, idioms, expressões',
   'narrate-your-day': 'pensar em inglês, falar sozinho, narrar, prática diária, sem parceiro',
   'context-over-translation': 'contexto, tradução, significado, sentidos, dicionário, decorar, run',
-  'comprehensible-input': 'input compreensível, input, aquisição, imersão, nível, o que assistir, podcast, youtube',
+  'comprehensible-input': 'input compreensível, input, aquisição, aquisição de linguagem, aquisição natural, método natural, i+1, imersão, nível, o que assistir, podcast, youtube',
   'use-subtitles': 'legenda, legendas, subtitles, série, séries, filme, filmes, netflix, assistir, movies',
   'improve-listening': 'escuta, ouvir, listening, compreensão auditiva, entender nativos, podcast, transcrição, ditado',
   'connected-speech': 'fala rápida, falam rápido, entender nativos, reduções, ligação, junção, connected speech, listening, escuta, ouvir',
@@ -57,7 +57,7 @@ export const searchTerms = {
 
   'methods/comprehensible-input': 'entender, ouvir, ler, krashen, input', 'methods/shadowing': 'imitar, repetir, ritmo, sotaque',
   'methods/spaced-repetition': 'revisão, revisar, anki, flashcards, memorizar, esquecer', 'methods/active-recall': 'lembrar, testar, memorizar, flashcards, anki',
-  'methods/self-talk': 'falar sozinho, sem parceiro, vergonha', 'methods/immersion': 'morar fora, imersão em casa, intercâmbio',
+  'methods/self-talk': 'falar sozinho, sem parceiro, vergonha', 'methods/immersion': 'imersão, morar fora, imersão em casa, método natural, intercâmbio',
   'methods/extensive-listening': 'podcast, ouvir, audio', 'methods/extensive-reading': 'livros, ler, leitura, books, reading',
   'methods/conversation-practice': 'conversar, conversação, parceiro, intercâmbio de línguas, professor, speaking', 'methods/thinking-in-english': 'pensar, traduzir na cabeça',
   'pillars/listening': 'ouvir, listening', 'pillars/reading': 'ler, reading, livros', 'pillars/speaking': 'falar, conversação, speaking', 'pillars/vocabulary': 'palavras, vocabulary',

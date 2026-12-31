@@ -10,6 +10,11 @@ Input compreensível (*comprehensible input*) é linguagem que você consegue **
 
 A lógica é simples. Quando você acompanha o sentido, o cérebro liga as formas novas a ele. Se alguém quebra um ovo em uma tigela e diz *now whisk the eggs*, você aprende `whisk` sem definição. Se você não acompanha nada, não há onde ligar.
 
+### Adquirir e estudar
+**Adquirir** é pegar uma língua entendendo e usando com pessoas, parecido com o que você fez com o português. **Estudar** é aprender sobre a língua, com regras e exercícios. Krashen separa os dois e chama o input ideal de *i+1*: o que você já entende, mais um pequeno passo.
+
+Você não precisa escolher. Deixe o contato real ocupar a maior parte do tempo, e use gramática, Anki e exercícios para esclarecer e fixar. Aos poucos, você entende sem traduzir cada frase.
+
 ### Como achar o seu nível
 Você não precisa de teste. Ouça um minuto e observe:
 
@@ -46,6 +51,7 @@ Isso muda a forma de escolher material. Muita gente escolhe o que impressiona, n
 ## Claims
 - Pesquisadores concordam, em geral, que grandes quantidades de input compreensível são essenciais para aprender uma língua.
 - Se o input basta sozinho ainda é debatido. Muitos pesquisadores defendem que falar, interagir e dar alguma atenção à forma também ajudam.
+- A divisão entre adquirir e estudar é uma proposta de Krashen. Muitos pesquisadores acham que o que você estuda também pode ficar automático com a prática.
 - A tabela das três zonas é um guia prático, não uma medida científica.
 
 ## Quiz

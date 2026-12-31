@@ -6,7 +6,7 @@ summary: You grow by understanding messages slightly above your level. Here's ho
 kind: idea
 before: Watching the news and understanding 20%.
 after: Watching a cooking video and understanding most of it.
-keywords: input, Krashen, i+1, acquisition, immersion, level
+keywords: input, Krashen, i+1, acquisition, language acquisition, natural, immersion, level
 related: improve-listening, acquire-vocabulary, use-subtitles
 ---
 
@@ -14,6 +14,11 @@ related: improve-listening, acquire-vocabulary, use-subtitles
 Comprehensible input means language you can **understand as a message**, even though it contains some things you haven't learned yet. The linguist Stephen Krashen made the idea famous, describing the ideal as a small step beyond your current level.
 
 The logic is simple. When you follow the meaning, your brain can link new forms to it. If someone in a video cracks an egg into a bowl and says *now whisk the eggs*, you learn `whisk` without a definition. If you follow nothing, there's nothing to link.
+
+### Acquiring and studying
+**Acquiring** is picking a language up by understanding it and using it with people, much as you did with Portuguese. **Studying** is learning about the language, with rules and exercises. Krashen separates the two and calls the ideal input *i+1*: what you already understand, plus one small step.
+
+You don't have to choose. Let real contact fill most of your time, and use grammar, Anki and exercises to clear things up and hold on to them. Little by little, you understand without translating each sentence.
 
 ### Finding your level
 You don't need a test. Listen for one minute and ask yourself:
@@ -55,6 +60,7 @@ Jon: So watch those in English. You already know what's going on.
 ## How firm is this
 - research: Researchers broadly agree that large amounts of understandable input are essential for learning a language.
 - research: Whether input is enough by itself is debated. Many researchers argue that speaking, interaction and some attention to form also help.
+- context: The line between acquiring and studying is Krashen's proposal. Many researchers think what you study can also become automatic with practice.
 - advice: The three-zone table is a practical guide, not a scientific measurement.
 ## Check yourself
 Q: Which one is the best comprehensible input for you?
