@@ -13,7 +13,7 @@ const header = (root, active) => `<header class="site-header"><div class="wrap h
 ${logo(root)}
 <nav class="main-nav" aria-label="Main">${navLinks(root, active)}</nav>
 <div class="header-tools">
-<button type="button" class="search-trigger" data-open="search-dialog" aria-label="Search lessons" aria-keyshortcuts="/">${icon('search')}<span>Search lessons</span><kbd aria-hidden="true">/</kbd></button>
+<button type="button" class="search-trigger" data-open="search-dialog" aria-label="Search the site" aria-keyshortcuts="/">${icon('search')}<span>Search the site</span><kbd aria-hidden="true">/</kbd></button>
 ${themeToggle('icon-btn only-wide')}
 <a class="icon-btn only-wide" href="${root}settings.html" data-open="settings-dialog" aria-label="Settings"${active === 'settings' ? ' aria-current="page"' : ''}>${icon('settings-2')}</a>
 <button type="button" class="icon-btn only-narrow" data-open="menu-dialog" aria-label="Open menu">${icon('menu')}</button>
@@ -22,8 +22,8 @@ ${themeToggle('icon-btn only-wide')}
 const closeButton = (label) => `<button type="button" class="icon-btn" data-close aria-label="${label}">${icon('x')}</button>`;
 
 const dialogs = (root, active) => `
-<dialog class="dialog dialog-search" id="search-dialog" aria-label="Search lessons">
-<div class="search-head">${icon('search')}<input type="search" id="quick-search" placeholder="Try “get”, “listening” or “saudade”" aria-label="Search lessons" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="quick-results" aria-autocomplete="list">${closeButton('Close search')}</div>
+<dialog class="dialog dialog-search" id="search-dialog" aria-label="Search the site">
+<div class="search-head">${icon('search')}<input type="search" id="quick-search" placeholder="Try “get”, “listening” or “saudade”" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="quick-results" aria-autocomplete="list">${closeButton('Close search')}</div>
 <div class="search-status" id="quick-status" role="status"></div>
 <div class="quick-results" id="quick-results" role="listbox" aria-label="Results"></div>
 </dialog>
@@ -40,7 +40,7 @@ ${active === 'settings' ? '' : `<dialog class="dialog dialog-settings" id="setti
 
 const footer = (root) => `<footer class="site-footer"><div class="wrap footer-grid">
 <div class="footer-brand">${mark()}<p>${site.name} is a free library for people who want to use English, not just study it.</p></div>
-<nav aria-label="Footer"><a href="${root}library.html">Library</a><a href="${root}about.html">About</a><a href="${root}faq.html">FAQ</a><a href="${root}settings.html">Settings</a></nav>
+<nav aria-label="Footer"><a href="${root}library.html">Library</a><a href="${root}methods.html">Methods</a><a href="${root}about.html">About</a><a href="${root}faq.html">FAQ</a><a href="${root}settings.html">Settings</a></nav>
 <p class="footer-credit">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p>
 </div></footer>`;
 

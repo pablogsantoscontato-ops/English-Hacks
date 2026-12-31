@@ -1,0 +1,22 @@
+/* Methods: built from the library, card and lesson styles */
+.page-intro { max-width: 42rem; color: var(--ink-2); }
+.card-line { padding: var(--s5) var(--s5) var(--s4); min-height: 6.5rem; display: grid; align-content: center; background: var(--sunken); font-size: var(--t-lg); line-height: 1.25; font-weight: 720; font-stretch: 108%; letter-spacing: -0.01em; text-wrap: balance; transition: background var(--base); }
+[data-theme='dark'] .card .card-line { background: var(--deep); }
+.card:hover .card-line, [data-theme='dark'] .card:hover .card-line { background: var(--mark-soft); }
+.method-hero { margin-top: var(--s4); display: grid; grid-template-columns: 1.4fr 1fr; border-radius: var(--r-lg); background: var(--deep); color: var(--on-deep); overflow: clip; }
+.method-hero > * { padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); }
+.method-line { font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); line-height: 1.15; font-weight: 760; font-stretch: 112%; letter-spacing: -0.015em; color: #ffd44a; text-wrap: balance; align-self: center; }
+.method-hero dl { background: var(--deep-2); display: grid; gap: var(--s4); align-content: center; }
+.method-hero dt { font-size: var(--t-sm); color: var(--on-deep-2); }
+.method-hero dd { font-weight: 620; line-height: 1.4; }
+.method .scene > p:first-child { margin-top: 0; }
+.research { border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); font-family: var(--sans); font-size: 1rem; line-height: 1.55; background: var(--surface); }
+.prose .research h2 { font-size: var(--t-lg); margin-bottom: var(--s1); }
+.research-ask, .research-by, .research-note { color: var(--ink-2); font-size: var(--t-sm); }
+.research-title { font-weight: 660; line-height: 1.35; color: var(--ink); }
+.research-title cite { font-style: normal; }
+.prose .research-title + p { margin-top: var(--s1); }
+.research .btn { margin-top: var(--s5); }
+.lesson-methods { margin-top: var(--s5); font-family: var(--sans); font-size: var(--t-sm); }
+@media (max-width: 44rem) { .method-hero { grid-template-columns: 1fr; } }
+.section-more { margin-top: var(--s6); }

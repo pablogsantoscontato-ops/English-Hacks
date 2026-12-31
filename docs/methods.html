@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function () {
+var KEY = 'em:settings';
+var root = document.documentElement;
+var media = function (q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; };
+var EM = (window.EM = {
+KEY: KEY,
+SCALES: [87.5, 100, 112.5, 125, 137.5, 150],
+defaults: { theme: 'system', scale: 100, motion: null, font: 'serif', contrast: 'standard', leading: 'comfortable', measure: 'comfortable', translations: 'show' },
+allowed: { theme: ['light', 'dark', 'system'], motion: ['full', 'reduced', 'none'], font: ['serif', 'sans'], contrast: ['soft', 'standard', 'high'], leading: ['compact', 'comfortable', 'relaxed'], measure: ['narrow', 'comfortable', 'wide'], translations: ['show', 'tap'] },
+darkQuery: media('(prefers-color-scheme: dark)'),
+motionQuery: media('(prefers-reduced-motion: reduce)'),
+read: function () {
+var out = Object.assign({}, EM.defaults), saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+Object.keys(EM.allowed).forEach(function (k) { if (EM.allowed[k].indexOf(saved[k]) > -1) out[k] = saved[k]; });
+if (EM.SCALES.indexOf(saved.scale) > -1) out.scale = saved.scale;
+return out;
+},
+theme: function (s) { return s.theme === 'system' ? (EM.darkQuery.matches ? 'dark' : 'light') : s.theme; },
+motion: function (s) { return s.motion || (EM.motionQuery.matches ? 'reduced' : 'full'); },
+apply: function (s) {
+root.dataset.theme = EM.theme(s);
+root.dataset.motion = EM.motion(s);
+['font', 'contrast', 'leading', 'measure', 'translations'].forEach(function (k) { root.dataset[k] = s[k]; });
+root.style.setProperty('--scale', s.scale / 100);
+var tc = document.querySelector('meta[name="theme-color"]');
+if (tc) tc.content = root.dataset.theme === 'dark' ? '#0d1a17' : '#f5f8f6';
+},
+});
+root.classList.add('js');
+EM.apply(EM.read());
+})();</script>
+
+<title>Methods &amp; Techniques | English Mastery</title>
+<meta name="description" content="21 practical methods for learning English: what each one is, how to practice it, and research you can read.">
+<link rel="canonical" href="https://pablogsantoscontato-ops.github.io/English-Hacks/methods.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="English Mastery">
+<meta property="og:title" content="Methods &amp; Techniques | English Mastery">
+<meta property="og:description" content="21 practical methods for learning English: what each one is, how to practice it, and research you can read.">
+<meta property="og:url" content="https://pablogsantoscontato-ops.github.io/English-Hacks/methods.html">
+<meta property="og:image" content="https://pablogsantoscontato-ops.github.io/English-Hacks/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f8f6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body class="page-library page-methods" data-root="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-row">
+<a class="logo" href="index.html" aria-label="English Mastery, home"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a>
+<nav class="main-nav" aria-label="Main"><a href="library.html">Library</a><a href="methods.html" aria-current="page">Methods</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
+<div class="header-tools">
+<button type="button" class="search-trigger" data-open="search-dialog" aria-label="Search the site" aria-keyshortcuts="/"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span>Search the site</span><kbd aria-hidden="true">/</kbd></button>
+<button type="button" class="icon-btn only-wide theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button>
+<a class="icon-btn only-wide" href="settings.html" data-open="settings-dialog" aria-label="Settings"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /></svg></a>
+<button type="button" class="icon-btn only-narrow" data-open="menu-dialog" aria-label="Open menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1"><div class="wrap page-top">
+<header class="page-head"><h1>Methods &amp; Techniques</h1><p class="lede">How you study matters as much as how long you study. Rereading a list feels productive and fades by Friday. Ten minutes with a good method can stay for months.</p><p class="page-intro">Here are 21 methods explained in plain English. Each one tells you what it is, why it works and how to try it today. Start with one, use it for two weeks, then add another.</p></header>
+<form class="library" id="methods" role="search" aria-label="Methods">
+<div class="library-bar"><div class="field"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><label class="sr-only" for="met-q">Search methods</label><input id="met-q" name="q" type="search" placeholder="Search methods" autocomplete="off" spellcheck="false"></div></div>
+<div class="library-filters"><fieldset class="filter filter-category"><legend>What do you want to improve?</legend><div class="filter-list"><label class="filter-opt"><input type="radio" name="skill" value="" checked><span><span class="tile tile-all"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></svg></span><span class="filter-label">All methods</span></span></label><label class="filter-opt"><input type="radio" name="skill" value="listening"><span><span class="tile" style="--hue:235"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></svg></span><span class="filter-label">Listening <span class="filter-count">6</span></span></span></label><label class="filter-opt"><input type="radio" name="skill" value="speaking"><span><span class="tile" style="--hue:20"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="filter-label">Speaking <span class="filter-count">9</span></span></span></label><label class="filter-opt"><input type="radio" name="skill" value="vocabulary"><span><span class="tile" style="--hue:80"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><span class="filter-label">Vocabulary <span class="filter-count">6</span></span></span></label><label class="filter-opt"><input type="radio" name="skill" value="memory"><span><span class="tile" style="--hue:295"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="filter-label">Memory <span class="filter-count">6</span></span></span></label><label class="filter-opt"><input type="radio" name="skill" value="pronunciation"><span><span class="tile" style="--hue:350"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span><span class="filter-label">Pronunciation <span class="filter-count">4</span></span></span></label><label class="filter-opt"><input type="radio" name="skill" value="acquisition"><span><span class="tile" style="--hue:130"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></svg></span><span class="filter-label">Language Acquisition <span class="filter-count">7</span></span></span></label></div></fieldset></div>
+<div class="library-results">
+<div class="results-bar"><p id="met-count" role="status">21 methods</p><button type="button" class="text-btn" id="met-clear" disabled>Clear filters</button></div>
+<div class="card-grid" id="met-grid"><article class="card" data-method="comprehensible-input" data-skills="acquisition listening">
+<p class="card-line">Listen to and read things you mostly understand.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/comprehensible-input.html">Comprehensible Input</a></h2>
+<p class="card-summary">Learn new language from messages you can follow, with a little that’s new each time.</p>
+<div class="card-meta"><span class="tile" style="--hue:130"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></svg></span><span class="card-cat">Language Acquisition, Listening</span><span class="card-facts">20 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="shadowing" data-skills="pronunciation listening speaking">
+<p class="card-line">Speak along, half a second behind the recording.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/shadowing.html">Shadowing</a></h2>
+<p class="card-summary">Copy a speaker’s rhythm by talking at the same time they do.</p>
+<div class="card-meta"><span class="tile" style="--hue:350"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span><span class="card-cat">Pronunciation, Listening, Speaking</span><span class="card-facts">10 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="spaced-repetition" data-skills="memory vocabulary">
+<p class="card-line">Review just before you forget.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/spaced-repetition.html">Spaced Repetition</a></h2>
+<p class="card-summary">Spread your reviews over days and weeks so that words stay.</p>
+<div class="card-meta"><span class="tile" style="--hue:295"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="card-cat">Memory, Vocabulary</span><span class="card-facts">10 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="active-recall" data-skills="memory vocabulary">
+<p class="card-line">Close the notes and say it from memory.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/active-recall.html">Active Recall</a></h2>
+<p class="card-summary">Try to produce the answer before you look at it.</p>
+<div class="card-meta"><span class="tile" style="--hue:295"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="card-cat">Memory, Vocabulary</span><span class="card-facts">5 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="self-talk" data-skills="speaking">
+<p class="card-line">Talk to yourself in English, out loud.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/self-talk.html">Self-Talk</a></h2>
+<p class="card-summary">Practice speaking every day, even when there’s nobody to talk to.</p>
+<div class="card-meta"><span class="tile" style="--hue:20"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="card-cat">Speaking</span><span class="card-facts">5 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="vocabulary-chunking" data-skills="vocabulary speaking">
+<p class="card-line">Learn groups of words, not single words.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/vocabulary-chunking.html">Vocabulary Chunking</a></h2>
+<p class="card-summary">Collect ready-made pieces of language that you can use right away.</p>
+<div class="card-meta"><span class="tile" style="--hue:80"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><span class="card-cat">Vocabulary, Speaking</span><span class="card-facts">10 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="extensive-listening" data-skills="listening">
+<p class="card-line">Hear a lot of easy English, without stopping.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/extensive-listening.html">Extensive Listening</a></h2>
+<p class="card-summary">Build speed and comfort by listening to large amounts of easy audio.</p>
+<div class="card-meta"><span class="tile" style="--hue:235"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></svg></span><span class="card-cat">Listening</span><span class="card-facts">30 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="extensive-reading" data-skills="vocabulary acquisition">
+<p class="card-line">Read a lot of easy pages, for pleasure.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/extensive-reading.html">Extensive Reading</a></h2>
+<p class="card-summary">Meet the same useful words hundreds of times by reading things you enjoy.</p>
+<div class="card-meta"><span class="tile" style="--hue:80"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><span class="card-cat">Vocabulary, Language Acquisition</span><span class="card-facts">15 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="conversation-practice" data-skills="speaking acquisition">
+<p class="card-line">Talk with someone, and clear up what you don’t get.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/conversation-practice.html">Conversation Practice</a></h2>
+<p class="card-summary">Use English to solve a real need: being understood by another person.</p>
+<div class="card-meta"><span class="tile" style="--hue:20"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="card-cat">Speaking, Language Acquisition</span><span class="card-facts">30 minutes, once or twice a week</span></div>
+</div>
+</article><article class="card" data-method="immersion" data-skills="acquisition speaking">
+<p class="card-line">Make English the language of things you already do.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/immersion.html">Immersion</a></h2>
+<p class="card-summary">Surround yourself with English at home, and use it, not only hear it.</p>
+<div class="card-meta"><span class="tile" style="--hue:130"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></svg></span><span class="card-cat">Language Acquisition, Speaking</span><span class="card-facts">All day, in small pieces</span></div>
+</div>
+</article><article class="card" data-method="thinking-in-english" data-skills="acquisition speaking">
+<p class="card-line">Have your small daily thoughts in English.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/thinking-in-english.html">Thinking in English</a></h2>
+<p class="card-summary">Turn quiet moments into practice by using English in your head.</p>
+<div class="card-meta"><span class="tile" style="--hue:130"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></svg></span><span class="card-cat">Language Acquisition, Speaking</span><span class="card-facts">2 minutes, several times a day</span></div>
+</div>
+</article><article class="card" data-method="contextual-learning" data-skills="vocabulary acquisition">
+<p class="card-line">Work out the word from the words around it.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/contextual-learning.html">Contextual Learning</a></h2>
+<p class="card-summary">Use the situation to understand a word, and save the situation with it.</p>
+<div class="card-meta"><span class="tile" style="--hue:80"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></span><span class="card-cat">Vocabulary, Language Acquisition</span><span class="card-facts">While you read or watch</span></div>
+</div>
+</article><article class="card" data-method="captioned-video" data-skills="listening vocabulary">
+<p class="card-line">Watch in English with English captions.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/captioned-video.html">Captioned Video</a></h2>
+<p class="card-summary">Connect the sound of a word with its spelling while you follow a story.</p>
+<div class="card-meta"><span class="tile" style="--hue:235"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></svg></span><span class="card-cat">Listening, Vocabulary</span><span class="card-facts">20 minutes, three times a week</span></div>
+</div>
+</article><article class="card" data-method="repeated-listening" data-skills="listening">
+<p class="card-line">Play one short clip until every word is clear.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/repeated-listening.html">Repeated Listening</a></h2>
+<p class="card-summary">Go back to the same short clip and hear a little more each time.</p>
+<div class="card-meta"><span class="tile" style="--hue:235"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></svg></span><span class="card-cat">Listening</span><span class="card-facts">10 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="retrieval-practice" data-skills="memory">
+<p class="card-line">After a lesson, write down all you remember.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/retrieval-practice.html">Retrieval Practice</a></h2>
+<p class="card-summary">Use the same principle as active recall on whole texts, videos and lessons.</p>
+<div class="card-meta"><span class="tile" style="--hue:295"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="card-cat">Memory</span><span class="card-facts">5 minutes after each lesson</span></div>
+</div>
+</article><article class="card" data-method="pronunciation-training" data-skills="pronunciation speaking">
+<p class="card-line">Work on one sound or pattern, and get feedback.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/pronunciation-training.html">Pronunciation Training</a></h2>
+<p class="card-summary">Choose the sounds that confuse listeners and train them on purpose.</p>
+<div class="card-meta"><span class="tile" style="--hue:350"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span><span class="card-cat">Pronunciation, Speaking</span><span class="card-facts">5 minutes a day</span></div>
+</div>
+</article><article class="card" data-method="interleaving" data-skills="memory acquisition">
+<p class="card-line">Mix topics instead of finishing one at a time.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/interleaving.html">Interleaving</a></h2>
+<p class="card-summary">Shuffle similar structures so that you learn to choose between them.</p>
+<div class="card-meta"><span class="tile" style="--hue:295"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="card-cat">Memory, Language Acquisition</span><span class="card-facts">15 minutes, twice a week</span></div>
+</div>
+</article><article class="card" data-method="deliberate-practice" data-skills="speaking pronunciation memory">
+<p class="card-line">Pick one weak point and work only on that.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/deliberate-practice.html">Deliberate Practice</a></h2>
+<p class="card-summary">Stop repeating what you already do well and train what holds you back.</p>
+<div class="card-meta"><span class="tile" style="--hue:20"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="card-cat">Speaking, Pronunciation, Memory</span><span class="card-facts">15 focused minutes</span></div>
+</div>
+</article><article class="card" data-method="timed-retelling" data-skills="speaking">
+<p class="card-line">Tell the same story in 4, 3, then 2 minutes.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/timed-retelling.html">Timed Retelling</a></h2>
+<p class="card-summary">Repeat one short talk with less time each round, and feel yourself speed up.</p>
+<div class="card-meta"><span class="tile" style="--hue:20"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="card-cat">Speaking</span><span class="card-facts">10 minutes, twice a week</span></div>
+</div>
+</article><article class="card" data-method="many-voices" data-skills="pronunciation listening">
+<p class="card-line">Hear similar sounds from many different speakers.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/many-voices.html">Many-Voices Ear Training</a></h2>
+<p class="card-summary">Teach your ear to tell close sounds apart, whoever is talking.</p>
+<div class="card-meta"><span class="tile" style="--hue:350"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span><span class="card-cat">Pronunciation, Listening</span><span class="card-facts">10 minutes, three times a week</span></div>
+</div>
+</article><article class="card" data-method="sleep" data-skills="memory">
+<p class="card-line">Study in the evening, sleep, review in the morning.</p>
+<div class="card-body">
+<h2 class="card-title"><a href="methods/sleep.html">Sleep and Memory Consolidation</a></h2>
+<p class="card-summary">Let your brain do part of the work between two short sessions.</p>
+<div class="card-meta"><span class="tile" style="--hue:295"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="card-cat">Memory</span><span class="card-facts">One review before bed, one after waking</span></div>
+</div>
+</article></div>
+<div class="empty" id="met-empty" hidden><h2>No methods match that</h2><p>Try a shorter word, such as “listen” or “words”, or remove the filter.</p><button type="button" class="btn btn-primary" data-clear-methods>Show all methods</button></div>
+</div>
+</form></div>
+<section class="section section-tint"><div class="wrap">
+<div class="section-head"><h2>Not sure which one to choose?</h2><p>Start from the problem that sounds most like you.</p></div>
+<ul class="cat-index"><li><a href="methods/spaced-repetition.html"><span class="tile" style="--hue:295"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span><span class="cat-text"><span class="cat-name">I forget words a week later</span><span class="cat-blurb">Try Spaced Repetition</span></span></a></li><li><a href="methods/self-talk.html"><span class="tile" style="--hue:20"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="cat-text"><span class="cat-name">I understand, but I can’t speak</span><span class="cat-blurb">Try Self-Talk</span></span></a></li><li><a href="methods/captioned-video.html"><span class="tile" style="--hue:235"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></svg></span><span class="cat-text"><span class="cat-name">Movies are too fast for me</span><span class="cat-blurb">Try Captioned Video</span></span></a></li><li><a href="methods/thinking-in-english.html"><span class="tile" style="--hue:130"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></svg></span><span class="cat-text"><span class="cat-name">I translate everything in my head</span><span class="cat-blurb">Try Thinking in English</span></span></a></li><li><a href="methods/pronunciation-training.html"><span class="tile" style="--hue:350"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span><span class="cat-text"><span class="cat-name">People ask me to repeat myself</span><span class="cat-blurb">Try Pronunciation Training</span></span></a></li><li><a href="methods/deliberate-practice.html"><span class="tile" style="--hue:20"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span><span class="cat-text"><span class="cat-name">I’ve stopped improving</span><span class="cat-blurb">Try Deliberate Practice</span></span></a></li></ul>
+</div></section></main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><p>English Mastery is a free library for people who want to use English, not just study it.</p></div>
+<nav aria-label="Footer"><a href="library.html">Library</a><a href="methods.html">Methods</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="settings.html">Settings</a></nav>
+<p class="footer-credit">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p>
+</div></footer>
+
+<dialog class="dialog dialog-search" id="search-dialog" aria-label="Search the site">
+<div class="search-head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input type="search" id="quick-search" placeholder="Try “get”, “listening” or “saudade”" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="quick-results" aria-autocomplete="list"><button type="button" class="icon-btn" data-close aria-label="Close search"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<div class="search-status" id="quick-status" role="status"></div>
+<div class="quick-results" id="quick-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<dialog class="dialog dialog-menu" id="menu-dialog" aria-label="Menu">
+<div class="dialog-head"><a class="logo" href="index.html" aria-label="English Mastery, home"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a><button type="button" class="icon-btn" data-close aria-label="Close menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<nav class="menu-nav" aria-label="Menu"><a href="index.html">Home</a><a href="library.html">Library</a><a href="methods.html" aria-current="page">Methods</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="settings.html">Settings</a></nav>
+<div class="menu-foot"><span>Theme</span><button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button></div>
+</dialog>
+<dialog class="dialog dialog-settings" id="settings-dialog" aria-labelledby="settings-dialog-title">
+<div class="dialog-head"><h2 id="settings-dialog-title">Settings</h2><button type="button" class="icon-btn" data-close aria-label="Close settings"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<div class="dialog-scroll"><div class="settings"><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg>Appearance</h3><fieldset class="setting"><legend class="setting-label">Theme</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-theme" value="light" data-setting="theme"><span>Light</span></label><label class="opt"><input type="radio" name="quick-theme" value="dark" data-setting="theme"><span>Dark</span></label><label class="opt"><input type="radio" name="quick-theme" value="system" data-setting="theme"><span>System default</span></label></div></fieldset></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></svg>Typography</h3><div class="setting"><span class="setting-label" id="quick-scale">Text size</span>
+<div class="stepper" role="group" aria-labelledby="quick-scale">
+<button type="button" data-scale="-1" aria-label="Decrease text size"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></button>
+<output data-scale-value aria-live="polite">100%</output>
+<button type="button" data-scale="1" aria-label="Increase text size"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
+<button type="button" class="stepper-reset" data-scale="0">Default size</button>
+</div></div></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg>Animations</h3><fieldset class="setting"><legend class="setting-label">Motion</legend>
+<div class="choices"><label class="opt"><input type="radio" name="quick-motion" value="full" data-setting="motion"><span>Enable animations<small>Entrances, transitions and hover movement.</small></span></label><label class="opt"><input type="radio" name="quick-motion" value="reduced" data-setting="motion"><span>Reduce animations<small>Short fades only. Nothing slides or grows.</small></span></label><label class="opt"><input type="radio" name="quick-motion" value="none" data-setting="motion"><span>Disable non-essential animations<small>Changes happen instantly.</small></span></label></div><p class="setting-help" data-motion-note hidden>Your device asks for reduced motion, so this starts on Reduce animations. You can change it here.</p></fieldset></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Reading experience</h3><fieldset class="setting"><legend class="setting-label">Reading typeface</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-font" value="serif" data-setting="font"><span>Serif</span></label><label class="opt"><input type="radio" name="quick-font" value="sans" data-setting="font"><span>Sans serif</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Text contrast</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-contrast" value="soft" data-setting="contrast"><span>Soft</span></label><label class="opt"><input type="radio" name="quick-contrast" value="standard" data-setting="contrast"><span>Standard</span></label><label class="opt"><input type="radio" name="quick-contrast" value="high" data-setting="contrast"><span>High</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Line spacing</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-leading" value="compact" data-setting="leading"><span>Compact</span></label><label class="opt"><input type="radio" name="quick-leading" value="comfortable" data-setting="leading"><span>Comfortable</span></label><label class="opt"><input type="radio" name="quick-leading" value="relaxed" data-setting="leading"><span>Relaxed</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Reading width</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-measure" value="narrow" data-setting="measure"><span>Narrow</span></label><label class="opt"><input type="radio" name="quick-measure" value="comfortable" data-setting="measure"><span>Comfortable</span></label><label class="opt"><input type="radio" name="quick-measure" value="wide" data-setting="measure"><span>Wide</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Portuguese translations</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-translations" value="show" data-setting="translations"><span>Always show</span></label><label class="opt"><input type="radio" name="quick-translations" value="tap" data-setting="translations"><span>Tap to reveal</span></label></div></fieldset></section>
+<section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>Preferences</h3>
+<p class="setting-help">Every change is saved in this browser as soon as you make it.</p>
+<div class="button-row"><button type="button" class="btn btn-quiet" data-reset-settings>Restore default settings</button><button type="button" class="btn btn-quiet" data-clear-progress>Clear learned lessons</button></div></section></div></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

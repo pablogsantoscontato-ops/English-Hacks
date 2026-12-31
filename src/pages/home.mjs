@@ -1,7 +1,8 @@
-import { categories, claimTypes, popular, rhythmSentences, site, startPath } from '../config.mjs';
+import { categories, claimTypes, homeMethods, popular, rhythmSentences, site, startPath } from '../config.mjs';
 import { esc, inline, smart } from '../lib/markdown.mjs';
 import { categoryTile, icon, stressHeading } from '../components/primitives.mjs';
-import { categoryOf, lessonCard } from '../components/lesson-card.mjs';
+import { lessonCard } from '../components/lesson-card.mjs';
+import { methodCard } from '../components/method-card.mjs';
 
 const token = ([paper, loud, strong], i, joins) =>
   `<span class="tok${strong ? ' tok-strong' : ''}${joins.includes(i) ? ' tok-join' : ''}"><span class="tok-paper">${esc(paper)} </span><span class="tok-loud">${esc(loud)} </span></span>`;
@@ -24,7 +25,7 @@ function rhythmDemo() {
 </section>`;
 }
 
-export function homePage({ lessons, bySlug }) {
+export function homePage({ lessons, bySlug, methods, methodBySlug }) {
   const path = startPath.map((slug) => bySlug.get(slug));
   const count = (id) => lessons.filter((l) => l.category === id).length;
   const body = `
@@ -54,6 +55,12 @@ ${rhythmDemo()}
 <div class="section-head"><h2>What do you want to work on?</h2><p>Ten categories. Pick the one that bothers you most right now.</p></div>
 <ul class="cat-index">${categories.map((c) => `<li><a href="library.html?category=${c.id}">${categoryTile(c)}<span class="cat-text"><span class="cat-name">${esc(c.name)}</span><span class="cat-blurb">${esc(c.blurb)}</span></span><span class="cat-count">${count(c.id)} lessons</span></a></li>`).join('')}</ul>
 </section>
+
+<section class="section section-tint" data-reveal><div class="wrap">
+<div class="section-head"><h2>Study in a way that works</h2><p>Knowing what to learn is half of it. These methods help you understand faster, speak sooner and forget less.</p></div>
+<div class="card-grid">${homeMethods.map((s) => methodCard(methodBySlug.get(s), '')).join('')}</div>
+<div class="button-row section-more"><a class="btn btn-quiet" href="methods.html">See all ${methods.length} methods</a></div>
+</div></section>
 
 <section class="section wrap" data-reveal>
 <div class="honesty">

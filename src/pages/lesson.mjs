@@ -29,9 +29,11 @@ function content(l) {
   };
 }
 
-export function lessonPage(l, { lessons, bySlug }) {
+export function lessonPage(l, { lessons, bySlug, methods }) {
   const cat = categoryOf(l);
   const c = content(l);
+  const helpful = methods.filter((m) => m.lessons.includes(l.slug)).slice(0, 3);
+  if (helpful.length) c.stick += `<p class="lesson-methods">${helpful.length > 1 ? 'Methods that help' : 'A method that helps'} with this: ${helpful.map((m) => `<a href="../methods/${m.slug}.html">${esc(smart(m.title))}</a>`).join(', ')}.</p>`;
   const root = '../';
   const siblings = lessons.filter((x) => x.category === l.category);
   const at = siblings.indexOf(l);

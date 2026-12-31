@@ -4,11 +4,13 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categories, popular, startPath } from '../src/config.mjs';
+import { categories, homeMethods, methodProblems, popular, skills, startPath } from '../src/config.mjs';
 import { loadLessons } from '../src/lib/lessons.mjs';
+import { loadMethods } from '../src/lib/methods.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 const { lessons, bySlug } = loadLessons(fileURLToPath(new URL('../content/lessons/', import.meta.url)));
+const { methods, methodBySlug } = loadMethods(fileURLToPath(new URL('../content/methods/', import.meta.url)), bySlug);
 const files = readdirSync(DOCS, { recursive: true }).filter((f) => f.endsWith('.html'));
 const html = new Map(files.map((f) => [f, readFileSync(join(DOCS, f), 'utf8')]));
 
@@ -53,6 +55,21 @@ test('every category has lessons and every lesson has complete sections', () => 
     assert.ok(html.get(join('lessons', `${l.slug}.html`)).includes('Remember This'), l.slug);
   }
   for (const s of [...startPath, ...popular]) assert.ok(bySlug.has(s), s);
+});
+
+test('every method has its five parts, a filter and an honest reference', () => {
+  for (const s of skills) assert.ok(methods.filter((m) => m.skills.includes(s)).length >= 3, s.id);
+  for (const m of methods) {
+    const page = html.get(join('methods', `${m.slug}.html`));
+    for (const id of ['what', 'how', 'why', 'practice', 'example']) assert.ok(page.includes(`<section id="${id}">`), `${m.slug} ${id}`);
+    assert.equal(page.includes('id="research"'), Boolean(m.study), m.slug);
+    if (m.study) assert.ok(page.includes(`href="${m.study.url}" target="_blank" rel="noopener"`), m.slug);
+  }
+  const urls = methods.filter((m) => m.study).map((m) => m.study.url);
+  assert.equal(new Set(urls).size, urls.length, 'each method cites its own study');
+  for (const s of [...homeMethods, ...methodProblems.map((p) => p.method)]) assert.ok(methodBySlug.has(s), s);
+  for (const [file, text] of html)
+    for (const [, id] of text.matchAll(/methods\.html\?skill=([a-z]+)/g)) assert.ok(skills.some((s) => s.id === id), `${file}: ${id}`);
 });
 
 test('credits appear on the About page', () => {

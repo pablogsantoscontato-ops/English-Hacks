@@ -2,7 +2,7 @@
 
 A free library of practical English lessons: the patterns, sounds and habits that make the language click. Written for learners in general, with extra attention to Portuguese speakers.
 
-42 lessons in 10 categories, with search in English and Portuguese, light and dark themes, reading settings, listening buttons and progress saved in the browser.
+42 lessons in 10 categories and 21 learning methods with links to real studies, with search in English and Portuguese, light and dark themes, reading settings, listening buttons and progress saved in the browser.
 
 ## See it
 
@@ -29,6 +29,7 @@ Edit `content/` and `src/`, never `docs/`: each build overwrites those files.
 | Path | What it holds |
 | --- | --- |
 | `content/lessons/` | One Markdown file per lesson |
+| `content/methods/` | One Markdown file per learning method |
 | `src/config.mjs` | Name, navigation, categories, recommended and popular picks |
 | `src/components/` | Reusable pieces: card, icon, layout, settings panel |
 | `src/pages/` | Page templates |
@@ -44,6 +45,10 @@ Copy a file in `content/lessons/`, rename it (the file name becomes the address)
 - Comparisons: `- wrong | right | reason`, or `~` at the start when both are possible and one is better
 - Dialogue: `@ Situation`, then `Name: line`, then `> closing note`
 - How firm is this: `- type: text`, where type is `rule`, `tendency`, `preference`, `informal`, `context`, `research` or `advice`
+
+### Add a method
+
+Copy a file in `content/methods/`. The `study_` lines are optional: leave all of them out if you don't have a study that is really about the method. Open every link and read at least the abstract before you add it.
 
 "Recommended" and "Popular" are picked by hand in `src/config.mjs`. The site collects no visitor data.
 

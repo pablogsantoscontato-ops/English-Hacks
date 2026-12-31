@@ -216,9 +216,9 @@ async function renderQuick() {
   const shown = found.slice(0, 7);
   quickStatus.textContent = !query.trim() ? 'Search in English or Portuguese.'
     : !found.length ? `Nothing for “${query.trim()}”. Try a shorter word.`
-    : found.length > shown.length ? `Top ${shown.length} of ${found.length} lessons. Press Enter to open one.` : `${found.length} ${found.length === 1 ? 'lesson' : 'lessons'}`;
+    : found.length > shown.length ? `Top ${shown.length} of ${found.length} results. Press Enter to open one.` : `${found.length} ${found.length === 1 ? 'result' : 'results'}`;
   quickList.replaceChildren(...shown.map((l, i) => {
-    const option = el('a', { id: `qr-${i}`, role: 'option', tabIndex: -1, href: `${root}lessons/${l.s}.html` }, el('span', { className: 'qr-title', textContent: l.t }), el('span', { className: 'qr-cat', textContent: l.c }));
+    const option = el('a', { id: `qr-${i}`, role: 'option', tabIndex: -1, href: `${root}${l.s.includes('/') ? l.s : `lessons/${l.s}`}.html` }, el('span', { className: 'qr-title', textContent: l.t }), el('span', { className: 'qr-cat', textContent: l.c }));
     option.style.setProperty('--hue', l.h);
     option.addEventListener('mousemove', () => { if (active !== i) setActive(i); });
     return option;
@@ -317,6 +317,49 @@ if (library) {
   apply();
   $('.filter-category input:checked').closest('label').scrollIntoView({ block: 'nearest', inline: 'center' });
   scrollTo(0, 0);
+}
+
+/* Methods: search, one filter and a shareable address */
+const methodForm = $('#methods');
+if (methodForm) {
+  const cards = $$('.card', methodForm);
+  const { q, skill } = methodForm.elements;
+  const clear = $('#met-clear');
+  let run = 0;
+  const apply = async () => {
+    const turn = ++run;
+    const query = q.value.trim();
+    let ranked = null;
+    if (query) {
+      const index = (await loadIndex()).filter((l) => l.s.startsWith('methods/'));
+      if (turn !== run) return; // a newer search has started
+      ranked = search(index, query).map((l) => l.s.slice(8));
+    }
+    const shown = cards.filter((c) => (!ranked || ranked.includes(c.dataset.method)) && (!skill.value || c.dataset.skills.split(' ').includes(skill.value)));
+    if (ranked) shown.sort((a, b) => ranked.indexOf(a.dataset.method) - ranked.indexOf(b.dataset.method));
+    cards.forEach((c) => { c.hidden = !shown.includes(c); });
+    const grid = $('#met-grid');
+    grid.append(...shown);
+    if (turn > 1 && document.documentElement.dataset.motion === 'full') { grid.classList.remove('refresh'); void grid.offsetWidth; grid.classList.add('refresh'); }
+    grid.hidden = !shown.length;
+    $('#met-empty').hidden = shown.length > 0;
+    $('#met-count').textContent = `${shown.length} ${shown.length === 1 ? 'method' : 'methods'}${query ? ` for “${query}”` : ''}`;
+    clear.disabled = !query && !skill.value;
+    const params = new URLSearchParams([['q', query], ['skill', skill.value]].filter(([, v]) => v));
+    try { history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`); } catch { /* opened from disk */ }
+  };
+  const reset = () => { q.value = ''; skill.value = ''; apply(); q.focus(); };
+  methodForm.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+  methodForm.addEventListener('input', (e) => { if (e.target === q) apply(); });
+  methodForm.addEventListener('change', (e) => { if (e.target !== q) apply(); });
+  clear.addEventListener('click', reset);
+  $('[data-clear-methods]').addEventListener('click', reset);
+  const params = new URLSearchParams(location.search);
+  q.value = params.get('q') || '';
+  if ([...skill].some((r) => r.value === params.get('skill'))) skill.value = params.get('skill');
+  apply();
+  const picked = $('input:checked', methodForm).closest('label');
+  picked.parentElement.scrollLeft = picked.offsetLeft - 40;
 }
 
 /* Listen buttons, using the voices installed on the device */

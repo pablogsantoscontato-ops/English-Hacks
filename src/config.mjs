@@ -10,6 +10,7 @@ export const site = {
 
 export const nav = [
   { id: 'library', href: 'library.html', label: 'Library' },
+  { id: 'methods', href: 'methods.html', label: 'Methods' },
   { id: 'about', href: 'about.html', label: 'About' },
   { id: 'faq', href: 'faq.html', label: 'FAQ' },
 ];
@@ -25,6 +26,33 @@ export const categories = [
   { id: 'fluency', icon: 'mic', hue: 20, name: 'Fluency & Speaking', blurb: 'Keep talking when the word won’t come.' },
   { id: 'strategies', icon: 'route', hue: 265, name: 'Learning Strategies', blurb: 'Study less often by accident and more by design.' },
   { id: 'mistakes', icon: 'spell-check', hue: 200, name: 'Common English Mistakes', blurb: 'The slips Portuguese speakers make most, fixed.' },
+];
+
+/** What a study method can help with. A method can belong to more than one. */
+export const skills = [
+  { id: 'listening', icon: 'ear', hue: 235, name: 'Listening' },
+  { id: 'speaking', icon: 'mic', hue: 20, name: 'Speaking' },
+  { id: 'vocabulary', icon: 'book-open', hue: 80, name: 'Vocabulary' },
+  { id: 'memory', icon: 'brain', hue: 295, name: 'Memory' },
+  { id: 'pronunciation', icon: 'audio-lines', hue: 350, name: 'Pronunciation' },
+  { id: 'acquisition', icon: 'languages', hue: 130, name: 'Language Acquisition' },
+];
+
+/** Order on the methods page. Files that aren't listed go to the end. */
+export const methodOrder = [
+  'comprehensible-input', 'shadowing', 'spaced-repetition', 'active-recall', 'self-talk', 'vocabulary-chunking',
+  'extensive-listening', 'extensive-reading', 'conversation-practice', 'immersion', 'thinking-in-english', 'contextual-learning',
+  'captioned-video', 'repeated-listening', 'retrieval-practice', 'pronunciation-training', 'interleaving', 'deliberate-practice',
+  'timed-retelling', 'many-voices', 'sleep',
+];
+export const homeMethods = ['shadowing', 'spaced-repetition', 'self-talk'];
+export const methodProblems = [
+  { problem: 'I forget words a week later', method: 'spaced-repetition' },
+  { problem: 'I understand, but I can’t speak', method: 'self-talk' },
+  { problem: 'Movies are too fast for me', method: 'captioned-video' },
+  { problem: 'I translate everything in my head', method: 'thinking-in-english' },
+  { problem: 'People ask me to repeat myself', method: 'pronunciation-training' },
+  { problem: 'I’ve stopped improving', method: 'deliberate-practice' },
 ];
 
 export const levels = ['Beginner', 'Intermediate', 'Advanced'];

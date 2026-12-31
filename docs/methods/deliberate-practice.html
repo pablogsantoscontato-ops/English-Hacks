@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function () {
+var KEY = 'em:settings';
+var root = document.documentElement;
+var media = function (q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; };
+var EM = (window.EM = {
+KEY: KEY,
+SCALES: [87.5, 100, 112.5, 125, 137.5, 150],
+defaults: { theme: 'system', scale: 100, motion: null, font: 'serif', contrast: 'standard', leading: 'comfortable', measure: 'comfortable', translations: 'show' },
+allowed: { theme: ['light', 'dark', 'system'], motion: ['full', 'reduced', 'none'], font: ['serif', 'sans'], contrast: ['soft', 'standard', 'high'], leading: ['compact', 'comfortable', 'relaxed'], measure: ['narrow', 'comfortable', 'wide'], translations: ['show', 'tap'] },
+darkQuery: media('(prefers-color-scheme: dark)'),
+motionQuery: media('(prefers-reduced-motion: reduce)'),
+read: function () {
+var out = Object.assign({}, EM.defaults), saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+Object.keys(EM.allowed).forEach(function (k) { if (EM.allowed[k].indexOf(saved[k]) > -1) out[k] = saved[k]; });
+if (EM.SCALES.indexOf(saved.scale) > -1) out.scale = saved.scale;
+return out;
+},
+theme: function (s) { return s.theme === 'system' ? (EM.darkQuery.matches ? 'dark' : 'light') : s.theme; },
+motion: function (s) { return s.motion || (EM.motionQuery.matches ? 'reduced' : 'full'); },
+apply: function (s) {
+root.dataset.theme = EM.theme(s);
+root.dataset.motion = EM.motion(s);
+['font', 'contrast', 'leading', 'measure', 'translations'].forEach(function (k) { root.dataset[k] = s[k]; });
+root.style.setProperty('--scale', s.scale / 100);
+var tc = document.querySelector('meta[name="theme-color"]');
+if (tc) tc.content = root.dataset.theme === 'dark' ? '#0d1a17' : '#f5f8f6';
+},
+});
+root.classList.add('js');
+EM.apply(EM.read());
+})();</script>
+
+<title>Deliberate Practice: how to practice it | English Mastery</title>
+<meta name="description" content="Stop repeating what you already do well and train what holds you back.">
+<link rel="canonical" href="https://pablogsantoscontato-ops.github.io/English-Hacks/methods/deliberate-practice.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="English Mastery">
+<meta property="og:title" content="Deliberate Practice: how to practice it | English Mastery">
+<meta property="og:description" content="Stop repeating what you already do well and train what holds you back.">
+<meta property="og:url" content="https://pablogsantoscontato-ops.github.io/English-Hacks/methods/deliberate-practice.html">
+<meta property="og:image" content="https://pablogsantoscontato-ops.github.io/English-Hacks/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f8f6">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Deliberate Practice","description":"Stop repeating what you already do well and train what holds you back.","inLanguage":"en","isAccessibleForFree":true,"about":["Speaking","Pronunciation","Memory"],"author":{"@type":"Person","name":"Pablo Gonçalves Santos"},"url":"https://pablogsantoscontato-ops.github.io/English-Hacks/methods/deliberate-practice.html","citation":{"@type":"ScholarlyArticle","name":"The Role of Deliberate Practice in the Acquisition of Expert Performance","url":"https://doi.org/10.1037/0033-295X.100.3.363"}}</script>
+</head>
+<body class="page-lesson page-method" data-root="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-row">
+<a class="logo" href="../index.html" aria-label="English Mastery, home"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a>
+<nav class="main-nav" aria-label="Main"><a href="../library.html">Library</a><a href="../methods.html" aria-current="page">Methods</a><a href="../about.html">About</a><a href="../faq.html">FAQ</a></nav>
+<div class="header-tools">
+<button type="button" class="search-trigger" data-open="search-dialog" aria-label="Search the site" aria-keyshortcuts="/"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><span>Search the site</span><kbd aria-hidden="true">/</kbd></button>
+<button type="button" class="icon-btn only-wide theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button>
+<a class="icon-btn only-wide" href="../settings.html" data-open="settings-dialog" aria-label="Settings"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /></svg></a>
+<button type="button" class="icon-btn only-narrow" data-open="menu-dialog" aria-label="Open menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1"><article class="lesson method">
+<header class="wrap lesson-head">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../methods.html">Methods</a></li><li><a href="../methods.html?skill=speaking">Speaking</a></li></ol></nav>
+<h1>Deliberate Practice</h1>
+<p class="lede">Stop repeating what you already do well and train what holds you back.</p>
+<div class="lesson-meta"><span class="with-icon"><span class="tile" style="--hue:20"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg></span>Speaking</span><span class="with-icon"><span class="tile" style="--hue:350"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span>Pronunciation</span><span class="with-icon"><span class="tile" style="--hue:295"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></svg></span>Memory</span><a class="text-btn with-icon" href="../settings.html" data-open="settings-dialog"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></svg>Reading settings</a></div>
+<div class="method-hero"><p class="method-line">Pick one weak point and work only on that.</p><dl><div><dt>Time</dt><dd>15 focused minutes</dd></div><div><dt>You need</dt><dd>One clear weakness and a source of feedback</dd></div></dl></div>
+</header>
+<div class="wrap lesson-grid">
+<aside class="toc"><nav aria-label="On this page" class="toc-wide"><p class="toc-title">On this page</p><ol><li><a href="#what">What is it?</a></li><li><a href="#how">How does it work?</a></li><li><a href="#why">Why use it?</a></li><li><a href="#practice">How to practice?</a></li><li><a href="#example">Example</a></li><li><a href="#research">Scientific Research</a></li></ol></nav><details class="toc-narrow"><summary>On this page<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></summary><nav aria-label="On this page, compact"><ol><li><a href="#what">What is it?</a></li><li><a href="#how">How does it work?</a></li><li><a href="#why">Why use it?</a></li><li><a href="#practice">How to practice?</a></li><li><a href="#example">Example</a></li><li><a href="#research">Scientific Research</a></li></ol></nav></details></aside>
+<div class="prose">
+<section id="what"><h2>What is it?</h2><p>Practice with a precise goal, full attention and feedback. An hour of chatting is useful, but it isn’t this.</p></section>
+<section id="how"><h2>How does it work?</h2><p>You choose something slightly beyond your ability, try it, see what went wrong and try again. Small corrections, repeated, change the habit.</p></section>
+<section id="why"><h2>Why use it?</h2><p>Many intermediate students stop improving because they only use what they already control. Working on one weak point gets things moving again.</p></section>
+<section id="practice"><h2>How to practice?</h2><ol><li>Find your most frequent problem. A recording or a tutor will show you.</li><li>Turn it into a small goal: <em>use the past correctly in a two-minute story</em>.</li><li>Practice for 15 minutes with nothing else open.</li><li>Get feedback: a recording, a transcript, a teacher.</li><li>Adjust, repeat, and change the goal when it becomes easy.</li></ol></section>
+<section id="example"><h2>Example</h2><div class="scene"><p>You record a story about yesterday and count five present-tense verbs that should be past. You tell it again, paying attention only to verbs, and count two. The next day, none. Then you pick a new goal.</p></div></section>
+<section id="research" class="research"><h2>Scientific Research</h2>
+<p class="research-ask">Want to explore the research behind this technique?</p>
+<p class="research-title"><cite>The Role of Deliberate Practice in the Acquisition of Expert Performance</cite></p>
+<p class="research-by">K. Anders Ericsson, Ralf T. Krampe and Clemens Tesch-Römer. Psychological Review, 1993.</p>
+<p>The classic paper that linked expert performance to long periods of effortful practice designed to improve specific weaknesses.</p><p class="research-note"><strong>Keep in mind:</strong> It studied experts such as musicians, not language learners. A 2019 replication found that practice explains less than the original suggested.</p>
+<a class="btn btn-quiet" href="https://doi.org/10.1037/0033-295X.100.3.363" target="_blank" rel="noopener">Read the scientific study<svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg><span class="sr-only">(opens in a new tab)</span></a></section>
+<nav class="steps" aria-label="More methods"><a class="step step-prev" href="interleaving.html" rel="prev"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg><span><small>Previous method</small>Interleaving</span></a><a class="step step-next" href="timed-retelling.html" rel="next"><span><small>Next method</small>Timed Retelling</span><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></nav>
+</div></div>
+<section class="section section-tint"><div class="wrap"><div class="section-head"><h2>Lessons that go well with this</h2></div><div class="card-grid"><article class="card" data-lesson="useful-mistakes" data-category="strategies" data-level="Intermediate" data-minutes="3" data-order="0" data-title="How to make your mistakes useful">
+<dl class="specimen specimen-idea ">
+<div class="sp-before"><dt>Instead of</dt><dd>I hope nobody noticed.</dd></div>
+<div class="sp-after"><dt>Try</dt><dd>Third time this week. Let me fix that one.</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="../lessons/useful-mistakes.html">How to make your mistakes useful</a></h3>
+<p class="card-summary">You can’t avoid errors, but you can stop repeating the same ones. All it takes is one short list.</p>
+<div class="card-meta"><span class="tile" style="--hue:265"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg></span><span class="card-cat">Learning Strategies</span><span class="card-facts">Intermediate, 3 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Learned</span></span></div>
+</div>
+</article><article class="card" data-lesson="weekly-plan" data-category="strategies" data-level="Beginner" data-minutes="4" data-order="0" data-title="How to build a study week that works">
+<dl class="specimen specimen-idea ">
+<div class="sp-before"><dt>Instead of</dt><dd>Whatever the app shows me today</dd></div>
+<div class="sp-after"><dt>Try</dt><dd>Listen daily, speak twice, review ten minutes</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="../lessons/weekly-plan.html">How to build a study week that works</a></h3>
+<p class="card-summary">You need four ingredients: input, output, review and a little focused study. Here’s how to mix them.</p>
+<div class="card-meta"><span class="tile" style="--hue:265"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg></span><span class="card-cat">Learning Strategies</span><span class="card-facts">Beginner, 4 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Learned</span></span></div>
+</div>
+</article><article class="card" data-lesson="improve-listening" data-category="listening" data-level="Intermediate" data-minutes="4" data-order="0" data-title="How to improve your listening comprehension">
+<dl class="specimen specimen-idea ">
+<div class="sp-before"><dt>Instead of</dt><dd>Play it again and hope.</dd></div>
+<div class="sp-after"><dt>Try</dt><dd>Listen, find the gap, fix it, listen again.</dd></div>
+</dl>
+<div class="card-body">
+<h3 class="card-title"><a href="../lessons/improve-listening.html">How to improve your listening comprehension</a></h3>
+<p class="card-summary">More hours help, but how you listen matters too. Use two kinds of listening and give each a job.</p>
+<div class="card-meta"><span class="tile" style="--hue:235"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></svg></span><span class="card-cat">Listening &amp; Comprehension</span><span class="card-facts">Intermediate, 4 min</span><span class="done-flag" hidden><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="sr-only">Learned</span></span></div>
+</div>
+</article></div></div></section>
+</article></main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><p>English Mastery is a free library for people who want to use English, not just study it.</p></div>
+<nav aria-label="Footer"><a href="../library.html">Library</a><a href="../methods.html">Methods</a><a href="../about.html">About</a><a href="../faq.html">FAQ</a><a href="../settings.html">Settings</a></nav>
+<p class="footer-credit">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p>
+</div></footer>
+
+<dialog class="dialog dialog-search" id="search-dialog" aria-label="Search the site">
+<div class="search-head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input type="search" id="quick-search" placeholder="Try “get”, “listening” or “saudade”" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="quick-results" aria-autocomplete="list"><button type="button" class="icon-btn" data-close aria-label="Close search"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<div class="search-status" id="quick-status" role="status"></div>
+<div class="quick-results" id="quick-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<dialog class="dialog dialog-menu" id="menu-dialog" aria-label="Menu">
+<div class="dialog-head"><a class="logo" href="../index.html" aria-label="English Mastery, home"><svg class="mark" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><circle cx="6" cy="8" r="6"/><circle cx="16" cy="8" r="2.5"/><circle class="mark-hot" cx="27" cy="8" r="6"/><circle cx="37" cy="8" r="2.5"/><circle cx="43.5" cy="8" r="2.5"/></svg><span>English Mastery</span></a><button type="button" class="icon-btn" data-close aria-label="Close menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<nav class="menu-nav" aria-label="Menu"><a href="../index.html">Home</a><a href="../library.html">Library</a><a href="../methods.html" aria-current="page">Methods</a><a href="../about.html">About</a><a href="../faq.html">FAQ</a><a href="../settings.html">Settings</a></nav>
+<div class="menu-foot"><span>Theme</span><button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch theme"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg></button></div>
+</dialog>
+<dialog class="dialog dialog-settings" id="settings-dialog" aria-labelledby="settings-dialog-title">
+<div class="dialog-head"><h2 id="settings-dialog-title">Settings</h2><button type="button" class="icon-btn" data-close aria-label="Close settings"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+<div class="dialog-scroll"><div class="settings"><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg>Appearance</h3><fieldset class="setting"><legend class="setting-label">Theme</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-theme" value="light" data-setting="theme"><span>Light</span></label><label class="opt"><input type="radio" name="quick-theme" value="dark" data-setting="theme"><span>Dark</span></label><label class="opt"><input type="radio" name="quick-theme" value="system" data-setting="theme"><span>System default</span></label></div></fieldset></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></svg>Typography</h3><div class="setting"><span class="setting-label" id="quick-scale">Text size</span>
+<div class="stepper" role="group" aria-labelledby="quick-scale">
+<button type="button" data-scale="-1" aria-label="Decrease text size"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></button>
+<output data-scale-value aria-live="polite">100%</output>
+<button type="button" data-scale="1" aria-label="Increase text size"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button>
+<button type="button" class="stepper-reset" data-scale="0">Default size</button>
+</div></div></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg>Animations</h3><fieldset class="setting"><legend class="setting-label">Motion</legend>
+<div class="choices"><label class="opt"><input type="radio" name="quick-motion" value="full" data-setting="motion"><span>Enable animations<small>Entrances, transitions and hover movement.</small></span></label><label class="opt"><input type="radio" name="quick-motion" value="reduced" data-setting="motion"><span>Reduce animations<small>Short fades only. Nothing slides or grows.</small></span></label><label class="opt"><input type="radio" name="quick-motion" value="none" data-setting="motion"><span>Disable non-essential animations<small>Changes happen instantly.</small></span></label></div><p class="setting-help" data-motion-note hidden>Your device asks for reduced motion, so this starts on Reduce animations. You can change it here.</p></fieldset></section><section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>Reading experience</h3><fieldset class="setting"><legend class="setting-label">Reading typeface</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-font" value="serif" data-setting="font"><span>Serif</span></label><label class="opt"><input type="radio" name="quick-font" value="sans" data-setting="font"><span>Sans serif</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Text contrast</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-contrast" value="soft" data-setting="contrast"><span>Soft</span></label><label class="opt"><input type="radio" name="quick-contrast" value="standard" data-setting="contrast"><span>Standard</span></label><label class="opt"><input type="radio" name="quick-contrast" value="high" data-setting="contrast"><span>High</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Line spacing</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-leading" value="compact" data-setting="leading"><span>Compact</span></label><label class="opt"><input type="radio" name="quick-leading" value="comfortable" data-setting="leading"><span>Comfortable</span></label><label class="opt"><input type="radio" name="quick-leading" value="relaxed" data-setting="leading"><span>Relaxed</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Reading width</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-measure" value="narrow" data-setting="measure"><span>Narrow</span></label><label class="opt"><input type="radio" name="quick-measure" value="comfortable" data-setting="measure"><span>Comfortable</span></label><label class="opt"><input type="radio" name="quick-measure" value="wide" data-setting="measure"><span>Wide</span></label></div></fieldset><fieldset class="setting"><legend class="setting-label">Portuguese translations</legend>
+<div class="segmented"><label class="opt"><input type="radio" name="quick-translations" value="show" data-setting="translations"><span>Always show</span></label><label class="opt"><input type="radio" name="quick-translations" value="tap" data-setting="translations"><span>Tap to reveal</span></label></div></fieldset></section>
+<section class="settings-group"><h3 class="settings-title"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg>Preferences</h3>
+<p class="setting-help">Every change is saved in this browser as soon as you make it.</p>
+<div class="button-row"><button type="button" class="btn btn-quiet" data-reset-settings>Restore default settings</button><button type="button" class="btn btn-quiet" data-clear-progress>Clear learned lessons</button></div></section></div></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

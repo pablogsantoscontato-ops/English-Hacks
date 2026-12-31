@@ -136,6 +136,33 @@ const checks = {
     await p.locator('#search-dialog').waitFor({ state: 'hidden' });
     assert.ok(await p.locator('.search-trigger').evaluate((n) => n === document.activeElement), 'focus returns');
   },
+  async 'methods: search, filters, address, empty state, detail page and quick search'() {
+    const p = await open('methods.html');
+    const cards = () => p.locator('#met-grid .card:visible');
+    const count = (re) => p.waitForFunction((r) => new RegExp(r).test(document.querySelector('#met-count').textContent), re);
+    assert.equal(await cards().count(), 21);
+    await p.locator('#met-q').fill('flashcard');
+    await count('for “flashcard”');
+    assert.equal(await cards().first().getAttribute('data-method'), 'spaced-repetition');
+    await p.locator('#met-q').fill('zzzz');
+    await p.locator('#met-empty').waitFor();
+    await p.locator('[data-clear-methods]').click();
+    await count('^21 methods$');
+    await p.locator('.filter-opt', { hasText: 'Memory' }).click();
+    const memory = await cards().count();
+    assert.ok(memory > 3 && memory < 21);
+    assert.match(p.url(), /skill=memory/);
+    await p.reload();
+    assert.equal(await cards().count(), memory);
+    await cards().first().click();
+    await p.waitForURL(/methods\//);
+    assert.match(await p.locator('.research .btn').getAttribute('href'), /^https:/);
+    await p.keyboard.press('/');
+    await p.keyboard.type('interleaving');
+    await p.locator('#quick-results [role=option]').first().waitFor();
+    await p.keyboard.press('Enter');
+    await p.waitForURL(/methods\/interleaving/);
+  },
   async 'lesson: quiz, learned state, outline and next link'() {
     const p = await open('lessons/get.html');
     await p.locator('.quiz-opt[data-correct=false]').first().click();

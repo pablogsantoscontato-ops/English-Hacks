@@ -62,9 +62,9 @@ async function renderQuick() {
   const shown = found.slice(0, 7);
   quickStatus.textContent = !query.trim() ? 'Search in English or Portuguese.'
     : !found.length ? `Nothing for “${query.trim()}”. Try a shorter word.`
-    : found.length > shown.length ? `Top ${shown.length} of ${found.length} lessons. Press Enter to open one.` : `${found.length} ${found.length === 1 ? 'lesson' : 'lessons'}`;
+    : found.length > shown.length ? `Top ${shown.length} of ${found.length} results. Press Enter to open one.` : `${found.length} ${found.length === 1 ? 'result' : 'results'}`;
   quickList.replaceChildren(...shown.map((l, i) => {
-    const option = el('a', { id: `qr-${i}`, role: 'option', tabIndex: -1, href: `${root}lessons/${l.s}.html` }, el('span', { className: 'qr-title', textContent: l.t }), el('span', { className: 'qr-cat', textContent: l.c }));
+    const option = el('a', { id: `qr-${i}`, role: 'option', tabIndex: -1, href: `${root}${l.s.includes('/') ? l.s : `lessons/${l.s}`}.html` }, el('span', { className: 'qr-title', textContent: l.t }), el('span', { className: 'qr-cat', textContent: l.c }));
     option.style.setProperty('--hue', l.h);
     option.addEventListener('mousemove', () => { if (active !== i) setActive(i); });
     return option;
