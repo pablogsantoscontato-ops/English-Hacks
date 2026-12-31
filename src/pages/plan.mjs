@@ -84,7 +84,7 @@ const stage = (s, i, lessons, methods) => `<section class="pillar stage" id="sta
 
 export function planPage({ bySlug, methodBySlug }) {
   const body = `<div class="wrap page-top">
-<header class="page-head"><h1>A one-year plan to learn English</h1><p class="lede">Six stages, about 40 minutes a day. You start with greetings, train your ear, and then speak a little more at each step.</p><p class="page-intro">This is a suggested schedule, not a promise or an official program. If a stage takes you longer, stay in it. If you already know some English, start at the first stage whose “Move on when” you can’t do yet.</p></header>
+<header class="page-head"><h1>A one-year plan to learn English</h1><p class="lede">Six stages, about 40 minutes a day. You start with greetings, train your ear, and then speak a little more at each step.</p><p class="page-intro">This is a suggested schedule, not a promise or an official program. If a stage takes you longer, stay in it. If you already know some English, start at the first stage whose “Move on when” you can’t do yet.</p><p class="page-intro"><a href="after-b1.html">Already at B1 and feeling stuck? This page is for you.</a></p></header>
 <nav aria-label="Stages"><ol class="path">${STAGES.map((s) => `<li><a href="#stage-${s.id}"><span class="path-title">${s.title}</span><span class="path-sum">${esc(s.goal)}</span></a><span class="path-meta">${s.when}</span></li>`).join('')}</ol></nav>
 </div>
 <div class="wrap pillars">${STAGES.map((s, i) => stage(s, i, bySlug, methodBySlug)).join('\n')}</div>

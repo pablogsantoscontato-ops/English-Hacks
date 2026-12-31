@@ -738,7 +738,7 @@ td:first-child { font-weight: 600; color: var(--ink); }
 .pillar-head .tile { width: 3.5rem; height: 3.5rem; font-size: 1.5rem; border-radius: var(--r-md); }
 .pillar-head p { color: var(--ink-2); max-width: 24rem; }
 .pillar-body { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6) clamp(1.5rem, 3vw, 3rem); }
-.pillar-body h3 { font-size: var(--t-md); margin-bottom: var(--s2); }
+.pillar-body :is(h3, h4) { font-size: var(--t-md); margin-bottom: var(--s2); }
 .pillar-body p, .pillar-body li { line-height: 1.6; }
 .pillar-how ul, .pillar-try ul { display: grid; gap: var(--s2); }
 .pillar-how li, .pillar-try li { position: relative; padding-left: 1.4rem; }
@@ -817,6 +817,23 @@ td:first-child { font-weight: 600; color: var(--ink); }
 .stage-ready { border-left: 4px solid var(--mark); padding: var(--s1) 0 var(--s1) var(--s4); }
 .stage .done-flag { margin-left: var(--s2); }
 .plan-note { margin-top: var(--s4); max-width: var(--measure); }
+
+/* After the course: the pillar layout one heading level down */
+.after-focus { padding-top: var(--s9); }
+.after-focus .pillar { padding-block: var(--s6); }
+.after-focus .pillar-head { position: static; }
+.focus-title { font-size: var(--t-xl); }
+.after-source { margin-top: var(--s6); }
+.after-source h3 { font-size: var(--t-lg); margin-bottom: var(--s2); }
+.after-source .research-note { margin-top: var(--s3); }
+.after-stuck a { display: inline-block; font-weight: 620; padding-block: 0.25rem; }
+.page-after .together > div { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+.after-weeks .path-title, .after-weeks .path-sum { display: block; }
+.after-weeks .path-sum { margin-top: var(--s1); }
+@media (max-width: 44rem) { .page-after .together > div { grid-template-columns: minmax(0, 1fr); } }
+.after-focus h4 { margin-top: 0; }
+.after-source .button-row .btn { margin-top: 0; }
+.after-source .button-row { margin-top: var(--s5); }
 
 /*
  * Lift: titles, text and rows rise a little under the mouse. Only with a real mouse and full motion,

@@ -257,6 +257,16 @@ const checks = {
     await p.reload();
     assert.equal(await p.locator('.stage .done-flag:visible').count(), 1);
   },
+  async 'after B1: reachable from the plan, jumps and method links work'() {
+    const p = await open('pt/plan.html');
+    await p.locator('.page-intro a').click();
+    await p.waitForURL('**/pt/after-b1.html');
+    await p.locator('.page-head a', { hasText: 'quatro semanas' }).click();
+    await p.waitForFunction(() => { const r = document.querySelector('#first-month').getBoundingClientRect(); return r.top >= -20 && r.top < 300; });
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await p.locator('.after-stuck a').first().click();
+    await p.waitForURL('**/pt/methods/captioned-video.html');
+  },
   async 'summary: menu, outline, print button and learned marks'() {
     const p = await open('pt/index.html');
     await p.locator('.main-nav a', { hasText: 'Resumo' }).click();

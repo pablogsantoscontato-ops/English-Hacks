@@ -4,7 +4,7 @@
 .pillar-head .tile { width: 3.5rem; height: 3.5rem; font-size: 1.5rem; border-radius: var(--r-md); }
 .pillar-head p { color: var(--ink-2); max-width: 24rem; }
 .pillar-body { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6) clamp(1.5rem, 3vw, 3rem); }
-.pillar-body h3 { font-size: var(--t-md); margin-bottom: var(--s2); }
+.pillar-body :is(h3, h4) { font-size: var(--t-md); margin-bottom: var(--s2); }
 .pillar-body p, .pillar-body li { line-height: 1.6; }
 .pillar-how ul, .pillar-try ul { display: grid; gap: var(--s2); }
 .pillar-how li, .pillar-try li { position: relative; padding-left: 1.4rem; }

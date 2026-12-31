@@ -1,0 +1,16 @@
+/* After the course: the pillar layout one heading level down */
+.after-focus { padding-top: var(--s9); }
+.after-focus .pillar { padding-block: var(--s6); }
+.after-focus .pillar-head { position: static; }
+.focus-title { font-size: var(--t-xl); }
+.after-source { margin-top: var(--s6); }
+.after-source h3 { font-size: var(--t-lg); margin-bottom: var(--s2); }
+.after-source .research-note { margin-top: var(--s3); }
+.after-stuck a { display: inline-block; font-weight: 620; padding-block: 0.25rem; }
+.page-after .together > div { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+.after-weeks .path-title, .after-weeks .path-sum { display: block; }
+.after-weeks .path-sum { margin-top: var(--s1); }
+@media (max-width: 44rem) { .page-after .together > div { grid-template-columns: minmax(0, 1fr); } }
+.after-focus h4 { margin-top: 0; }
+.after-source .button-row .btn { margin-top: 0; }
+.after-source .button-row { margin-top: var(--s5); }
