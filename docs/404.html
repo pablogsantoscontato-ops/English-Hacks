@@ -29,7 +29,7 @@ root.dataset.motion = EM.motion(s);
 ['font', 'contrast', 'leading', 'measure', 'translations'].forEach(function (k) { root.dataset[k] = s[k]; });
 root.style.setProperty('--scale', s.scale / 100);
 var tc = document.querySelector('meta[name="theme-color"]');
-if (tc) tc.content = root.dataset.theme === 'dark' ? '#0d1a17' : '#f5f8f6';
+if (tc) tc.content = root.dataset.theme === 'dark' ? '#0b1322' : '#f7f9fc';
 },
 });
 root.classList.add('js');
@@ -39,9 +39,9 @@ EM.apply(EM.read());
 <title>Page not found | English Mastery</title>
 <meta name="description" content="This page doesn’t exist. Search the library or go back to the home page.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f5f8f6">
+<meta name="theme-color" content="#f7f9fc">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 
 </head>

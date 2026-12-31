@@ -8,7 +8,7 @@
 .pillar-body p, .pillar-body li { line-height: 1.6; }
 .pillar-how ul, .pillar-try ul { display: grid; gap: var(--s2); }
 .pillar-how li, .pillar-try li { position: relative; padding-left: 1.4rem; }
-.pillar-how li::before, .pillar-try li::before { content: ''; position: absolute; left: 0.1rem; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--pine); }
+.pillar-how li::before, .pillar-try li::before { content: ''; position: absolute; left: 0.1rem; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--brand); }
 .pillar-try li::before { background: var(--mark); }
 .pillar-links { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) clamp(1.5rem, 3vw, 3rem); background: var(--sunken); border-radius: var(--r-lg); padding: var(--s5); }
 .link-list a { display: inline-flex; align-items: center; min-height: 2.5rem; font-weight: 600; line-height: 1.3; }

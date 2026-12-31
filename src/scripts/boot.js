@@ -26,7 +26,7 @@
       ['font', 'contrast', 'leading', 'measure', 'translations'].forEach(function (k) { root.dataset[k] = s[k]; });
       root.style.setProperty('--scale', s.scale / 100);
       var tc = document.querySelector('meta[name="theme-color"]');
-      if (tc) tc.content = root.dataset.theme === 'dark' ? '#0d1a17' : '#f5f8f6';
+      if (tc) tc.content = root.dataset.theme === 'dark' ? '#0b1322' : '#f7f9fc';
     },
   });
   root.classList.add('js');

@@ -24,7 +24,7 @@ export const stress = (text) =>
 export const stressHeading = (tag, text, cls = '') =>
   `<${tag} class="stress ${cls}" aria-label="${esc(smart(text.replace(/[[\]]/g, '')))}"><span aria-hidden="true">${stress(text)}</span></${tag}>`;
 
-export const categoryTile = (cat) => `<span class="tile" style="--hue:${cat.hue}">${icon(cat.icon)}</span>`;
+export const categoryTile = (cat) => `<span class="tile">${icon(cat.icon)}</span>`;
 
 export const speakButton = (text) =>
   `<button class="speak" type="button" data-speak="${esc(plain(text))}" aria-label="Listen: ${esc(plain(text))}" hidden>${icon('volume-2')}</button>`;

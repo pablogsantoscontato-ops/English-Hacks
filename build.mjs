@@ -40,11 +40,11 @@ write('assets/site.css', bundle('styles', '.css'));
 write('assets/site.js', `(function () {\n'use strict';\n${bundle('scripts', '.js')}\n})();\n`);
 write('assets/search-index.js', `window.EM_INDEX=${JSON.stringify([...data.lessons.map((l) => ({
   s: l.slug, t: smart(l.title), d: smart(l.summary), k: l.keywords, c: categories.find((c) => c.id === l.category).name,
-  h: categories.find((c) => c.id === l.category).hue, l: l.level, m: l.minutes, x: l.searchText,
+  l: l.level, m: l.minutes, x: l.searchText,
 })), ...data.methods.map((m) => ({
-  s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: m.skills.map((s) => s.name).join(' '), c: 'Learning method', h: m.skills[0].hue, x: m.searchText,
+  s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: m.skills.map((s) => s.name).join(' '), c: 'Learning method', x: m.searchText,
 })), ...data.pillars.map((p) => ({
-  s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: 'pillar pillars', c: 'Pillar of learning', h: p.hue, x: p.searchText,
+  s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: 'pillar pillars', c: 'Pillar of learning', x: p.searchText,
 }))])};\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${site.url}${p.path === 'index.html' ? '' : p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);

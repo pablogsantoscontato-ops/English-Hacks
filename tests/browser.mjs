@@ -78,7 +78,7 @@ const checks = {
     assert.equal(await attr(p, 'motion'), 'reduced');
     assert.ok(await p.locator('.settings-page [data-motion-note]').isVisible());
     await p.goto(`${url}index.html`);
-    assert.equal(await p.locator('.hero-title .st-s').first().evaluate((n) => getComputedStyle(n).animationName), 'none');
+    assert.equal(await p.locator('.card').first().evaluate((n) => getComputedStyle(n).transform), 'none');
   },
   async 'library: search, filters, sorting, address and empty state'() {
     const p = await open('library.html');
@@ -172,6 +172,8 @@ const checks = {
     await p.waitForURL(/methods\/extensive-reading/);
     await p.locator('#why a', { hasText: 'Reading' }).click();
     await p.waitForURL(/pillars\.html#reading/);
+    await p.goto('about:blank'); // a fresh load: keys pressed during a page transition can get lost
+    await p.goto(`${url}pillars.html`);
     await p.keyboard.press('/');
     await p.keyboard.type('grammar in context');
     await p.locator('#quick-results [role=option]', { hasText: 'Grammar in Context' }).waitFor();
@@ -217,7 +219,7 @@ const checks = {
   },
   async '404: styled at any depth, with working links'() {
     const p = await open('some/missing/page');
-    assert.equal(await p.locator('h1').evaluate((n) => getComputedStyle(n).fontFamily.includes('Mona')), true);
+    assert.equal(await p.locator('h1').evaluate((n) => getComputedStyle(n).fontFamily.includes('Public Sans')), true);
     await p.locator('.not-found a', { hasText: 'Browse all lessons' }).click();
     await p.waitForURL(`${url}library.html`);
   },
@@ -229,7 +231,7 @@ const checks = {
     await p.goto(new URL('../docs/library.html', import.meta.url).href);
     await p.locator('#lib-q').fill('schwa');
     await p.waitForFunction(() => /for “schwa”/.test(document.querySelector('#lib-count').textContent));
-    assert.ok(await p.evaluate(async () => (await document.fonts.load('700 20px "Mona Sans"')).length), 'fonts load from disk');
+    assert.ok(await p.evaluate(async () => (await document.fonts.load('700 20px "Public Sans"')).length), 'fonts load from disk');
   },
 };
 
@@ -257,7 +259,7 @@ for (const [w, s] of [[320, 100], [390, 150], [768, 100], [1024, 125], [1440, 10
 // Pass part of a name to run only the matching checks: npm run test:browser -- pillars
 const only = process.argv[2] || '';
 await Promise.all(Object.entries(checks).filter(([name]) => name.includes(only)).map(async ([name, run]) => {
-  try { await run(); console.log(`ok   ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message.split('\n').slice(0, 12).join('\n     ')}`); }
+  try { await run(); console.log(`ok   ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${(e.stack || e.message).split('\n').slice(0, 14).join('\n     ')}`); }
 }));
 if (errors.length) { failed++; console.log('FAIL console errors\n     ' + errors.join('\n     ')); }
 await browser.close();

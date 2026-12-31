@@ -70,9 +70,9 @@ ${meta('property', 'og:description', smart(p.description))}
 ${meta('property', 'og:url', canonical)}
 ${meta('property', 'og:image', `${site.url}assets/og.png`)}
 ${meta('name', 'twitter:card', 'summary_large_image')}`}
-<meta name="theme-color" content="#f5f8f6">
+<meta name="theme-color" content="#f7f9fc">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${root}assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/site.css">
 ${p.jsonLd ? `<script type="application/ld+json">${JSON.stringify(p.jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>

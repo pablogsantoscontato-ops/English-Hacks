@@ -17,26 +17,26 @@ export const nav = [
 ];
 
 export const categories = [
-  { id: 'grammar', icon: 'puzzle', hue: 165, name: 'Grammar That Actually Matters', blurb: 'The few structures that carry most of your sentences.' },
-  { id: 'natural', icon: 'message-circle', hue: 45, name: 'Speak More Naturally', blurb: 'Trade textbook lines for what people say.' },
-  { id: 'thinking', icon: 'brain', hue: 295, name: 'Think in English', blurb: 'Skip the translation step between idea and word.' },
-  { id: 'listening', icon: 'ear', hue: 235, name: 'Listening & Comprehension', blurb: 'Hear the words you already know, at full speed.' },
-  { id: 'pronunciation', icon: 'audio-lines', hue: 350, name: 'Pronunciation & Accent', blurb: 'Rhythm first, single sounds second.' },
-  { id: 'vocabulary', icon: 'book-open', hue: 80, name: 'Vocabulary & Expressions', blurb: 'Words that stay, learned with their neighbors.' },
-  { id: 'phrasal', icon: 'blocks', hue: 130, name: 'Phrasal Verbs & Collocations', blurb: 'The partnerships that make English sound like English.' },
-  { id: 'fluency', icon: 'mic', hue: 20, name: 'Fluency & Speaking', blurb: 'Keep talking when the word won’t come.' },
-  { id: 'strategies', icon: 'route', hue: 265, name: 'Learning Strategies', blurb: 'Study less often by accident and more by design.' },
-  { id: 'mistakes', icon: 'spell-check', hue: 200, name: 'Common English Mistakes', blurb: 'The slips Portuguese speakers make most, fixed.' },
+  { id: 'grammar', icon: 'puzzle', name: 'Grammar That Actually Matters', blurb: 'The few structures that carry most of your sentences.' },
+  { id: 'natural', icon: 'message-circle', name: 'Speak More Naturally', blurb: 'Trade textbook lines for what people say.' },
+  { id: 'thinking', icon: 'brain', name: 'Think in English', blurb: 'Skip the translation step between idea and word.' },
+  { id: 'listening', icon: 'ear', name: 'Listening & Comprehension', blurb: 'Hear the words you already know, at full speed.' },
+  { id: 'pronunciation', icon: 'audio-lines', name: 'Pronunciation & Accent', blurb: 'Rhythm first, single sounds second.' },
+  { id: 'vocabulary', icon: 'book-open', name: 'Vocabulary & Expressions', blurb: 'Words that stay, learned with their neighbors.' },
+  { id: 'phrasal', icon: 'blocks', name: 'Phrasal Verbs & Collocations', blurb: 'The partnerships that make English sound like English.' },
+  { id: 'fluency', icon: 'mic', name: 'Fluency & Speaking', blurb: 'Keep talking when the word won’t come.' },
+  { id: 'strategies', icon: 'route', name: 'Learning Strategies', blurb: 'Study less often by accident and more by design.' },
+  { id: 'mistakes', icon: 'spell-check', name: 'Common English Mistakes', blurb: 'The slips Portuguese speakers make most, fixed.' },
 ];
 
 /** What a study method can help with. A method can belong to more than one. */
 export const skills = [
-  { id: 'listening', icon: 'ear', hue: 235, name: 'Listening' },
-  { id: 'speaking', icon: 'mic', hue: 20, name: 'Speaking' },
-  { id: 'vocabulary', icon: 'book-open', hue: 80, name: 'Vocabulary' },
-  { id: 'memory', icon: 'brain', hue: 295, name: 'Memory' },
-  { id: 'pronunciation', icon: 'audio-lines', hue: 350, name: 'Pronunciation' },
-  { id: 'acquisition', icon: 'languages', hue: 130, name: 'Language Acquisition' },
+  { id: 'listening', icon: 'ear', name: 'Listening' },
+  { id: 'speaking', icon: 'mic', name: 'Speaking' },
+  { id: 'vocabulary', icon: 'book-open', name: 'Vocabulary' },
+  { id: 'memory', icon: 'brain', name: 'Memory' },
+  { id: 'pronunciation', icon: 'audio-lines', name: 'Pronunciation' },
+  { id: 'acquisition', icon: 'languages', name: 'Language Acquisition' },
 ];
 
 /** Order on the methods page. Files that aren't listed go to the end. */
@@ -58,13 +58,13 @@ export const methodProblems = [
 
 /** The seven pillars, in page order. `category` links to a library filter when one fits. */
 export const pillars = [
-  { id: 'listening', icon: 'ear', hue: 235, category: 'listening' },
-  { id: 'reading', icon: 'glasses', hue: 130 },
-  { id: 'speaking', icon: 'mic', hue: 20, category: 'fluency' },
-  { id: 'vocabulary', icon: 'book-open', hue: 80, category: 'vocabulary' },
-  { id: 'pronunciation', icon: 'audio-lines', hue: 350, category: 'pronunciation' },
-  { id: 'grammar', icon: 'puzzle', hue: 165, category: 'grammar' },
-  { id: 'consistency', icon: 'calendar-days', hue: 265, category: 'strategies' },
+  { id: 'listening', icon: 'ear', category: 'listening' },
+  { id: 'reading', icon: 'glasses' },
+  { id: 'speaking', icon: 'mic', category: 'fluency' },
+  { id: 'vocabulary', icon: 'book-open', category: 'vocabulary' },
+  { id: 'pronunciation', icon: 'audio-lines', category: 'pronunciation' },
+  { id: 'grammar', icon: 'puzzle', category: 'grammar' },
+  { id: 'consistency', icon: 'calendar-days', category: 'strategies' },
 ];
 
 export const levels = ['Beginner', 'Intermediate', 'Advanced'];

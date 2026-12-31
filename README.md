@@ -55,7 +55,7 @@ Copy a file in `content/methods/`. The `study_` lines are optional: leave all of
 
 ## Design
 
-The identity comes from English rhythm. Stressed syllables are set wide and heavy, and reduced ones narrow and light, using the width axis of Mona Sans. The logo is the stress pattern of the name: **Eng**-lish **Mas**-te-ry. Marigold marks stress and the one thing to remember.
+The identity comes from English rhythm. The home page demo sets stressed words heavy and reduced ones light, and the logo is the stress pattern of the name: **Eng**-lish **Mas**-te-ry. Navy carries the structure, and red marks stress and the one thing to remember. Public Sans comes from the U.S. Web Design System, and Source Serif 4 is used for long reading.
 
 ## Credits
 
@@ -63,4 +63,4 @@ Created by Pablo Gonçalves Santos
 
 Developed with the assistance of Claude.
 
-Fonts: Mona Sans and Literata (SIL Open Font License). Icons: Lucide (ISC). License texts are next to the files in `src/`.
+Fonts: Public Sans and Source Serif 4 (SIL Open Font License). Icons: Lucide (ISC). License texts are next to the files in `src/`.

@@ -1,46 +1,44 @@
 /* English Mastery design tokens */
-@font-face { font-family: 'Mona Sans'; src: url(fonts/mona-latin.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+20-7E, U+A0-AC, U+AE-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
-@font-face { font-family: 'Mona Sans'; src: url(fonts/mona-latin-ext.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+100-130, U+18F, U+259, U+2C7-2CC; }
-@font-face { font-family: 'Literata'; src: url(fonts/literata-latin.woff2) format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
-@font-face { font-family: 'Literata'; src: url(fonts/literata-latin-italic.woff2) format('woff2'); font-weight: 200 900; font-style: italic; font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026; }
-@font-face { font-family: 'Literata'; src: url(fonts/literata-latin-ext.woff2) format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+100-130, U+18F, U+250-2BA, U+2C7-2CC; }
+@font-face { font-family: 'Public Sans'; src: url(fonts/public-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Public Sans'; src: url(fonts/public-sans-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+100-130, U+18F, U+250-2BA, U+2C7-2CC; }
+@font-face { font-family: 'Source Serif 4'; src: url(fonts/source-serif-4-latin-wght-normal.woff2) format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Source Serif 4'; src: url(fonts/source-serif-4-latin-wght-italic.woff2) format('woff2'); font-weight: 200 900; font-style: italic; font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Source Serif 4'; src: url(fonts/source-serif-4-latin-ext-wght-normal.woff2) format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+100-130, U+18F, U+250-2BA, U+2C7-2CC; }
 
 :root {
   --scale: 1;
 
-  /* Color: mineral paper, pine ink, marigold for stress */
+  /* Color: white paper, navy for structure, red for the one thing that matters */
   color-scheme: light;
-  --paper: #f5f8f6;
+  --paper: #f7f9fc;
   --surface: #ffffff;
-  --sunken: #e9f0ed;
-  --ink: #10211d;
-  --ink-2: #465952;
-  --line: #d7e1dc;
-  --line-strong: #7c918a;
-  --pine: #0b5d4b;
-  --pine-hover: #084838;
-  --on-pine: #ffffff;
-  --pine-soft: #dcede6;
-  --mark: #ffd44a;
-  --mark-soft: #fff1bf;
-  --on-mark: #2a2205;
-  --no: #a82540;
-  --no-soft: #fbe9ec;
-  --deep: #0a3d33;
-  --deep-2: #0f4c40;
+  --sunken: #ebeff6;
+  --ink: #0f1c33;
+  --ink-2: #48566e;
+  --line: #d8dfea;
+  --line-strong: #7a89a3;
+  --brand: #1c3f7c;
+  --brand-hover: #122c5b;
+  --on-brand: #ffffff;
+  --brand-soft: #e0e8f6;
+  --mark: #c4122f;
+  --mark-soft: #fbe6e9;
+  --on-mark: #ffffff;
+  --no: #b0142b;
+  --no-soft: #fcebed;
+  --deep: #12264a;
+  --deep-2: #1b3565;
   --on-deep: #ffffff;
-  --on-deep-2: #a9cdc1;
-  --deep-line: #2b6457;
-  --tile-bg: oklch(0.93 0.045 var(--hue, 165));
-  --tile-ink: oklch(0.4 0.095 var(--hue, 165));
-  --body-ink: #1c2f2a;
-  --shadow-1: 0 1px 2px rgb(16 60 48 / 0.06);
-  --shadow-2: 0 2px 4px rgb(16 60 48 / 0.05), 0 12px 28px -12px rgb(16 60 48 / 0.18);
-  --shadow-3: 0 24px 64px -16px rgb(8 40 32 / 0.35);
+  --on-deep-2: #b4c4e2;
+  --deep-line: #3a5488;
+  --body-ink: #1b2942;
+  --shadow-1: 0 1px 2px rgb(18 38 74 / 0.06);
+  --shadow-2: 0 2px 4px rgb(18 38 74 / 0.05), 0 12px 28px -12px rgb(18 38 74 / 0.18);
+  --shadow-3: 0 24px 64px -16px rgb(10 22 46 / 0.35);
 
   /* Type */
-  --sans: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'Literata', Georgia, 'Times New Roman', serif;
+  --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --read: var(--serif);
   --t-xs: 0.8125rem;
   --t-sm: 0.9375rem;
@@ -69,29 +67,27 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --paper: #0d1a17;
-  --surface: #14251f;
-  --sunken: #0a1512;
-  --ink: #e9f1ee;
-  --ink-2: #a4b8b1;
-  --line: #263d36;
-  --line-strong: #6d877e;
-  --pine: #74d6b9;
-  --pine-hover: #97e5ce;
-  --on-pine: #06231c;
-  --pine-soft: #1a3a31;
-  --mark: #f5ca45;
-  --mark-soft: #3a3215;
-  --on-mark: #2a2205;
-  --no: #ff95a3;
-  --no-soft: #3a1c23;
-  --deep: #12332b;
-  --deep-2: #1a4338;
-  --on-deep-2: #a9cdc1;
-  --deep-line: #2f5b4f;
-  --tile-bg: oklch(0.31 0.05 var(--hue, 165));
-  --tile-ink: oklch(0.86 0.085 var(--hue, 165));
-  --body-ink: #d6e2dd;
+  --paper: #0b1322;
+  --surface: #131e33;
+  --sunken: #080e1a;
+  --ink: #eaeff8;
+  --ink-2: #a9b6cd;
+  --line: #26344f;
+  --line-strong: #7086ab;
+  --brand: #9bbcff;
+  --brand-hover: #bdd3ff;
+  --on-brand: #0b1a35;
+  --brand-soft: #1c2e52;
+  --mark: #d62a45;
+  --mark-soft: #41202c;
+  --on-mark: #ffffff;
+  --no: #ff9aa6;
+  --no-soft: #3a1c26;
+  --deep: #172a4f;
+  --deep-2: #203863;
+  --on-deep-2: #b4c4e2;
+  --deep-line: #3d5688;
+  --body-ink: #d8e0ee;
   --shadow-1: none;
   --shadow-2: 0 12px 28px -12px rgb(0 0 0 / 0.6);
   --shadow-3: 0 24px 64px -16px rgb(0 0 0 / 0.8);
@@ -103,10 +99,10 @@
 [data-leading='relaxed'] { --leading: 1.95; }
 [data-measure='narrow'] { --measure: 34rem; }
 [data-measure='wide'] { --measure: 52rem; }
-[data-contrast='soft'] { --body-ink: #465952; }
-[data-contrast='high'] { --body-ink: #000000; --ink-2: #2b3b36; --line: #8da39b; }
-[data-theme='dark'][data-contrast='soft'] { --body-ink: #a4b8b1; }
-[data-theme='dark'][data-contrast='high'] { --body-ink: #ffffff; --ink-2: #d3e0db; --line: #6d877e; }
+[data-contrast='soft'] { --body-ink: #48566e; }
+[data-contrast='high'] { --body-ink: #000000; --ink-2: #2a364b; --line: #8494b0; }
+[data-theme='dark'][data-contrast='soft'] { --body-ink: #a9b6cd; }
+[data-theme='dark'][data-contrast='high'] { --body-ink: #ffffff; --ink-2: #d5deee; --line: #7086ab; }
 
 [data-motion='reduced'] { --base: 120ms; --slow: 120ms; }
 [data-motion='none'] { --fast: 0ms; --base: 0ms; --slow: 0ms; }
