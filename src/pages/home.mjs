@@ -47,6 +47,7 @@ ${rhythmDemo()}
 <section class="section wrap" id="start" data-reveal>
 <div class="section-head"><h2>Start with these seven</h2><p>Recommended for new visitors, in this order. The first ones change how you study. The rest change how you sound.</p></div>
 <ol class="path">${path.map((l) => `<li data-lesson="${l.slug}"><a href="lessons/${l.slug}.html"><span class="path-title">${esc(smart(l.title))}</span><span class="path-sum">${esc(smart(l.summary))}</span></a><span class="path-meta">${l.minutes} min<span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></span></li>`).join('')}</ol>
+<div class="button-row section-more"><a class="btn btn-quiet" href="plan.html">See a one-year study plan</a></div>
 </section>
 
 <section class="section section-tint" data-reveal><div class="wrap">

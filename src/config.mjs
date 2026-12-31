@@ -12,6 +12,7 @@ export const nav = [
   { id: 'library', href: 'library.html', label: 'Library' },
   { id: 'pillars', href: 'pillars.html', label: 'Pillars' },
   { id: 'methods', href: 'methods.html', label: 'Methods' },
+  { id: 'plan', href: 'plan.html', label: 'Plan' },
   { id: 'summary', href: 'summary.html', label: 'Summary' },
   { id: 'about', href: 'about.html', label: 'About' },
   { id: 'faq', href: 'faq.html', label: 'FAQ' },

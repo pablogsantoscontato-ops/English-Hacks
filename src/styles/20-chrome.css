@@ -88,11 +88,11 @@
   .dialog-settings { width: 100vw; max-width: none; border-radius: 0; }
 }
 /* The header folds by the room it has, so larger text folds it sooner */
-@container (max-width: 75rem) {
+@container (max-width: 84rem) {
   .search-trigger span, .search-trigger kbd { display: none; }
   .search-trigger { border: 0; background: none; margin: 0; width: 2.75rem; padding: 0; justify-content: center; }
 }
-@container (max-width: 65rem) {
+@container (max-width: 72rem) {
   .main-nav, .only-wide { display: none; }
   .only-narrow { display: inline-grid; }
 }

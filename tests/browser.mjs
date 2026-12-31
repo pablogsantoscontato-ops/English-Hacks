@@ -243,6 +243,20 @@ const checks = {
     await p.locator('.not-found a', { hasText: 'Browse all lessons' }).click();
     await p.waitForURL(`${url}library.html`);
   },
+  async 'plan: header fits, stages open and learned lessons are marked'() {
+    const p = await open('pt/index.html');
+    for (const width of [1160, 1280, 1350]) {
+      await p.setViewportSize({ width, height: 800 });
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}`);
+    }
+    await p.locator('.main-nav a', { hasText: 'Cronograma' }).click();
+    await p.waitForURL('**/pt/plan.html');
+    await p.locator('.path a', { hasText: 'Converse com pessoas' }).click();
+    await p.waitForFunction(() => { const r = document.querySelector('#stage-people').getBoundingClientRect(); return r.top >= -20 && r.top < 300; });
+    await p.evaluate(() => localStorage.setItem('em:learned', '["contractions"]'));
+    await p.reload();
+    assert.equal(await p.locator('.stage .done-flag:visible').count(), 1);
+  },
   async 'summary: menu, outline, print button and learned marks'() {
     const p = await open('pt/index.html');
     await p.locator('.main-nav a', { hasText: 'Resumo' }).click();

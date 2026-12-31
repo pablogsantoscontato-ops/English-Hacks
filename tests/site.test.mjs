@@ -118,6 +118,14 @@ test('English examples on the Portuguese pages are marked for screen readers', (
   }
 });
 
+test('the study plan has six stages of 40 minutes in both languages', () => {
+  for (const file of ['plan.html', join('pt', 'plan.html')]) {
+    const stages = html.get(file).split('class="pillar stage"').slice(1);
+    assert.equal(stages.length, 6);
+    for (const s of stages) assert.equal([...s.matchAll(/flex-grow:(\d+)/g)].reduce((n, m) => n + +m[1], 0), 40);
+  }
+});
+
 test('the summary covers every lesson, method and pillar', () => {
   for (const file of ['summary.html', join('pt', 'summary.html')]) {
     const page = html.get(file).split('<main')[1].split('</main>')[0];

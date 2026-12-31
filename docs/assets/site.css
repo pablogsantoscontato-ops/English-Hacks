@@ -237,11 +237,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .dialog-settings { width: 100vw; max-width: none; border-radius: 0; }
 }
 /* The header folds by the room it has, so larger text folds it sooner */
-@container (max-width: 75rem) {
+@container (max-width: 84rem) {
   .search-trigger span, .search-trigger kbd { display: none; }
   .search-trigger { border: 0; background: none; margin: 0; width: 2.75rem; padding: 0; justify-content: center; }
 }
-@container (max-width: 65rem) {
+@container (max-width: 72rem) {
   .main-nav, .only-wide { display: none; }
   .only-narrow { display: inline-grid; }
 }
@@ -796,6 +796,27 @@ td:first-child { font-weight: 600; color: var(--ink); }
 .page-summary .digest-grid { padding-top: 0; }
 /* A long outline scrolls on its own when the window is short */
 .page-summary .toc-wide { max-height: calc(100dvh - 7rem); overflow-y: auto; overscroll-behavior: contain; }
+
+/* Study plan: the pillar layout, plus how each day is divided */
+.page-plan .path { margin-top: var(--s6); }
+.stage .pillar-head .tile { font-weight: 760; }
+.stage-mix, .stage-ready { grid-column: 1 / -1; }
+.mix-bar { display: flex; gap: 3px; height: 0.875rem; margin-block: var(--s3); }
+.mix-bar span { border-radius: 3px; background: var(--brand); }
+.mix-bar span:nth-child(2) { background: var(--line-strong); }
+.mix-bar span:nth-child(3) { background: var(--mark); }
+.stage-mix ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-size: var(--t-sm); }
+.stage-mix li { padding-left: 1.25rem; position: relative; }
+.stage-mix li::before { content: ''; position: absolute; left: 0; top: 0.4em; width: 0.75rem; height: 0.75rem; border-radius: 3px; background: var(--brand); }
+.stage-mix li:nth-child(2)::before { background: var(--line-strong); }
+.stage-mix li:nth-child(3)::before { background: var(--mark); }
+.stage-say ul { display: grid; gap: var(--s3); }
+.stage-say li { display: flex; gap: var(--s3); align-items: center; }
+.stage-say p:first-child { font-weight: 620; }
+.stage-say p + p { color: var(--ink-2); font-size: var(--t-sm); }
+.stage-ready { border-left: 4px solid var(--mark); padding: var(--s1) 0 var(--s1) var(--s4); }
+.stage .done-flag { margin-left: var(--s2); }
+.plan-note { margin-top: var(--s4); max-width: var(--measure); }
 
 /*
  * Lift: titles, text and rows rise a little under the mouse. Only with a real mouse and full motion,

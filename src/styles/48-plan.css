@@ -1,0 +1,20 @@
+/* Study plan: the pillar layout, plus how each day is divided */
+.page-plan .path { margin-top: var(--s6); }
+.stage .pillar-head .tile { font-weight: 760; }
+.stage-mix, .stage-ready { grid-column: 1 / -1; }
+.mix-bar { display: flex; gap: 3px; height: 0.875rem; margin-block: var(--s3); }
+.mix-bar span { border-radius: 3px; background: var(--brand); }
+.mix-bar span:nth-child(2) { background: var(--line-strong); }
+.mix-bar span:nth-child(3) { background: var(--mark); }
+.stage-mix ul { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-size: var(--t-sm); }
+.stage-mix li { padding-left: 1.25rem; position: relative; }
+.stage-mix li::before { content: ''; position: absolute; left: 0; top: 0.4em; width: 0.75rem; height: 0.75rem; border-radius: 3px; background: var(--brand); }
+.stage-mix li:nth-child(2)::before { background: var(--line-strong); }
+.stage-mix li:nth-child(3)::before { background: var(--mark); }
+.stage-say ul { display: grid; gap: var(--s3); }
+.stage-say li { display: flex; gap: var(--s3); align-items: center; }
+.stage-say p:first-child { font-weight: 620; }
+.stage-say p + p { color: var(--ink-2); font-size: var(--t-sm); }
+.stage-ready { border-left: 4px solid var(--mark); padding: var(--s1) 0 var(--s1) var(--s4); }
+.stage .done-flag { margin-left: var(--s2); }
+.plan-note { margin-top: var(--s4); max-width: var(--measure); }
