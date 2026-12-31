@@ -24,6 +24,21 @@ A modal verb goes before another verb and changes the attitude of the sentence: 
 | would | imagined situations, polite offers | I would love to go. |
 
 The pattern never changes: **person + modal + basic verb**. No -s, no `to` and no `do`: *She can swim. She can't swim. Can she swim?*
+
+### The negative form
+Put `not` right after the modal: **person + modal + not + basic verb**. In conversation, most of them get shorter.
+
+| Negative | What it means | Example |
+| can't | not able, not allowed | I can't swim. |
+| couldn't | wasn't able | I couldn't sleep. |
+| shouldn't | not a good idea | You shouldn't drive tired. |
+| must not (mustn't) | forbidden | You must not smoke here. |
+| may not | formal: not allowed, or possibly not | You may not enter. |
+| might not | possibly not | I might not go. |
+| won't | refusal, or not in the future | I won't tell anyone. |
+| wouldn't | not in an imagined situation | I wouldn't do that. |
+
+Watch out for one pair: *You must not go* forbids it, but *You don't have to go* means it's optional. *May not* has no everyday short form, and people usually say *might not* in full too.
 ## Why it matters
 With the same verb you can say what you're able to do, what's a good idea and what's only a possibility. *I go*, *I should go* and *I might go* are three different messages.
 ## Examples
@@ -50,7 +65,7 @@ Ana: Good idea. I'll text you tonight.
 - Learn *can't* with a clear, strong vowel, so nobody hears *can*.
 ## Common mistakes
 - Using *must* for every obligation. In American conversation, *have to* is more common: *I have to work tomorrow*.
-- Mixing up *mustn't* and *don't have to*. *You mustn't go* forbids it. *You don't have to go* means it's optional.
+- Making the negative with *don't*, as in *I don't can go*. Say *I can't go*.
 - Putting two modals together, as in *I will can go*. Say *I'll be able to go*.
 ## How firm is this
 - rule: A modal is followed by the basic verb, without *to* and without -s.

@@ -4,7 +4,7 @@ export const searchTerms = {
   'verb-to-be': 'verbo to be, verbo ser, verbo estar, ser ou estar, básico, base, começar do zero, eu sou, profissão, apresentação, introduce yourself, presente',
   'statements-and-questions': 'perguntas, afirmações, frases, negação, frase negativa, ordem das palavras, estrutura, como perguntar, interrogativa, wh questions, básico, começar do zero, montar frases, sentence structure',
   'do-and-does': 'do, does, did, dont, doesnt, didnt, auxiliar, verbo auxiliar, perguntas, negação, passado, presente simples, simple present, present simple, passado simples, terceira pessoa',
-  'modal-verbs': 'modais, verbos modais, modal, auxiliares, poder, dever, conseguir, conselho, permissão, obrigação, possibilidade, talvez, ter que, futuro, future, cant, shouldnt, wont, condicional',
+  'modal-verbs': 'modais, verbos modais, modal, auxiliares, poder, dever, conseguir, conselho, permissão, obrigação, possibilidade, talvez, ter que, futuro, future, cant, couldnt, shouldnt, mustnt, wont, wouldnt, negativa, modais na negativa, negative, condicional',
   'some-any-no': 'some, any, no, algum, alguma, nenhum, nada, ninguém, alguém, algo, dupla negativa, quantidade',
   'present-perfect-vs-past-simple': 'present perfect, past simple, simple past, passado, passado simples, tempos verbais, verb tenses, past tense, have been, particípio, há quanto tempo, já, ainda',
   'gerunds-and-infinitives': 'gerúndio, infinitivo, gerund, infinitive, verbo com ing, to ou ing, looking forward',
