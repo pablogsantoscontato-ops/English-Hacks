@@ -35,6 +35,7 @@ Edit `content/` and `src/`, never `docs/`: each build overwrites those files.
 | `src/i18n/` | Portuguese text for menus, buttons, the FAQ and other pages |
 | `src/pages/plan.mjs` | The suggested one-year study plan: stages, daily minutes, methods and lessons |
 | `src/pages/after-b1.mjs` | For people who finished a course, are around B1 and feel stuck |
+| `src/pages/why.mjs` | Why learn English: what it can open, with sources. Check the numbers from time to time |
 | `src/pages/terms.mjs` | Terms, copyright and privacy. Keep it true: update it before adding cookies, analytics, forms or outside media |
 | `src/pages/summary.mjs` | The one-page summary. It takes each lesson's “Remember this”, so it updates itself |
 | `src/config.mjs` | Name, navigation, categories, recommended and popular picks |

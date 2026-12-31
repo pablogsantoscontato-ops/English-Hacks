@@ -233,7 +233,7 @@ function loadIndex() {
       return { ...l, f };
     }));
     if (window.EM_INDEX) return prepare();
-    const script = el('script', { src: `${assets}assets/search-index${pt ? '.pt' : ''}.js?v=97893a335c`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
+    const script = el('script', { src: `${assets}assets/search-index${pt ? '.pt' : ''}.js?v=cae55c24eb`, onload: prepare, onerror: () => { indexReady = undefined; reject(new Error('index')); } });
     document.head.append(script);
   });
   return indexReady;
