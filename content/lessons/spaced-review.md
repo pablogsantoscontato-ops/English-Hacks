@@ -20,12 +20,18 @@ Two ideas from memory research are worth more than a drawer full of notebooks.
 A good choice is [Anki](https://apps.ankiweb.net/), which combines both. It's free on computers and Android, and the iPhone app is paid. Any other flashcard app works too. You see a prompt, you try to answer, and the app decides when to show it again. Paper cards in three boxes labeled *daily*, *weekly* and *monthly* work too.
 
 ### What a good card looks like
-| Weak card | Strong card |
-| get over = superar | It took me a year to ___ the breakup. (superar) |
-| A list of ten meanings | One meaning, one sentence |
-| A sentence with four new words | A sentence with one new word |
+A simple model: a natural English sentence on the front, what it means in Portuguese on the back.
 
-Keep one new thing per card. Use sentences from things you've watched or read, because the memory of the scene comes free.
+| Front | Back |
+| I ran into an old friend yesterday. | Encontrei um velho amigo por acaso ontem. |
+| Have you eaten yet? | Você já comeu? |
+| I'll figure it out. | Eu vou dar um jeito. |
+| I'm looking forward to seeing you. | Não vejo a hora de te ver. |
+
+Read the front, say what it means, then flip the card to check. Keep each card to one or two lines, with one new thing in it. Use sentences from things you've watched or read, because the memory of the scene comes free.
+
+### Choose your own way
+This is one model, not a rule. You can put the Portuguese on the front to practice speaking, leave a gap in the sentence, or add audio or a picture. The best card is the one you'll keep reviewing.
 ## Why it matters
 Most of what you study will fade unless you meet it again. Ten minutes of smart review protects the hours you spent finding those words. It also shows you, honestly, what you know and what you only recognize.
 ## Examples
@@ -40,9 +46,9 @@ Most of what you study will fade unless you meet it again. Ten minutes of smart 
 ~ Reread the page three times. | Read once, cover it, say what you remember. | The effort is the exercise.
 ## In real life
 @ A two-minute review
-You (looking at a card): "I'm looking forward ___ you." To see? No. To seeing you.
-You: I'm looking forward to seeing you on Friday.
-> You hesitated, chose, checked and then used it in a new sentence. That short struggle is where the learning is.
+You (looking at a card): "I'm looking forward to seeing you." That one means I can't wait to see you.
+You: I'm looking forward to seeing my family on Friday.
+> You read it, remembered the meaning, checked the back and then used it in a new sentence. That short effort is where the learning is.
 ## Make it stick
 - Answer out loud before you flip the card. Silent guessing makes it easy to cheat.
 - Add no more than five to ten new cards a day. Today's new cards are tomorrow's reviews.

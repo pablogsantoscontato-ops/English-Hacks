@@ -16,7 +16,7 @@ export function grammarPage({ lang = 0, bySlug }) {
 <h4>How it works</h4><ul class="examples">${t.forms.map((f, i) => row(f, LABELS[i])).join('')}</ul>${t.table ? table(t.table) : ''}<p class="topic-note">${say(t.note)}</p>${t.lesson ? `<p class="faq-links"><a href="lessons/${t.lesson}.html">${esc(smart(bySlug.get(t.lesson).title))}</a></p>` : ''}</div></details>`;
 
   const body = `<div class="wrap page-top">
-<header class="page-head"><h1>Essential grammar for conversation</h1><p class="lede">A quick reference, not a course. Real phrases first, and just enough explanation to see how they work.</p></header>
+<header class="page-head"><h1>Essential grammar for conversation</h1><p class="lede">A quick reference, not a course. Real phrases first, and just enough explanation to see how they work.</p><p class="page-new"><a href="index.html#where">New here? See where to start.</a></p></header>
 <section class="swap" id="invert"><div class="swap-text"><h2>To ask, swap the helper</h2>
 <p>In English, the voice alone isn’t enough. The helper verb trades places with the person.</p>
 <ol><li>Find the helper: a form of <b class="term">be</b>, <b class="term">have</b> or a modal such as <b class="term">can</b>.</li><li>Put it before the person.</li><li>If there’s no helper, bring <b class="term">do</b>, <b class="term">does</b> or <b class="term">did</b>.</li></ol>

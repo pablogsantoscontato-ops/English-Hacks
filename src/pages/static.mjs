@@ -2,7 +2,7 @@
 import { blocks, esc, inline, plain, smart } from '../lib/markdown.mjs';
 import { icon, mark, stressHeading } from '../components/primitives.mjs';
 import { settingsPanel } from '../components/settings-panel.mjs';
-import { site } from '../config.mjs';
+import { claimTypes, site } from '../config.mjs';
 
 export function aboutPage({ lessons }) {
   const body = `<div class="wrap page-top about">
@@ -17,6 +17,7 @@ export function aboutPage({ lessons }) {
 <div class="belief"><h3>Grammar is a tool</h3><p>It’s useful when it clears something up, and it gets in the way when it comes before you’ve heard the language. We use as much as the point needs.</p></div>
 <div class="belief"><h3>An accent is not an error</h3><p>The goal is to be understood easily and to feel like yourself. Rhythm and clear endings get you further than trying to erase where you’re from.</p></div>
 <div class="belief"><h3>Small and often wins</h3><p>Twenty minutes today and twenty tomorrow will outlast one long weekend. The lessons are short for that reason.</p></div></section>
+<section data-reveal><h2>Is it a rule, or just a habit?</h2><p>Teachers often present preferences as laws. Every lesson here ends by telling you how firm each point is, so you know what you can bend.</p><dl class="claims claims-legend">${['rule', 'tendency', 'preference', 'informal', 'context'].map((k) => `<div class="claim"><dt><span class="chip chip-${k}">${claimTypes[k].label}</span></dt><dd>${claimTypes[k].blurb}<span class="claim-ex">${inline(claimTypes[k].example)}</span></dd></div>`).join('')}</dl></section>
 <section data-reveal><h2>What it doesn’t replace</h2><p>Reading about English isn’t the same as using it. These ${lessons.length} lessons work best next to things you enjoy listening to, people you can talk to and a bit of review.</p><div class="button-row"><a class="btn btn-primary" href="index.html#where">See where to start</a><a class="btn btn-quiet" href="library.html">Explore the library</a></div></section>
 <section class="credits" aria-labelledby="credits-title">${mark()}<h2 id="credits-title">Credits</h2><p class="credit-line">Created by Pablo Gonçalves Santos</p><p class="credit-line">Developed with the assistance of Claude.</p><p class="credit-small">Set in Public Sans and Source Serif 4, both under the SIL Open Font License. Icons from Lucide.</p><p class="credit-small"><a href="terms.html">Terms, copyright and privacy</a></p></section>
 </div></div>`;
@@ -52,7 +53,7 @@ const FAQ = [
 export function faqPage({ faq = FAQ } = {}) {
   const all = faq.flatMap(([, qs]) => qs);
   const item = ([q, a, links]) => `<details class="faq-item"><summary><h3>${esc(smart(q))}</h3>${icon('plus')}</summary><div class="faq-answer">${blocks(a)}${links ? `<p class="faq-links">${links.map(([h, t]) => `<a href="${h}">${esc(smart(t))}</a>`).join('')}</p>` : ''}</div></details>`;
-  const body = `<div class="wrap page-top"><header class="page-head"><h1>Questions, answered honestly</h1><p class="lede">About the site, and about learning English in general.</p></header>
+  const body = `<div class="wrap page-top"><header class="page-head"><h1>Questions, answered honestly</h1><p class="lede">About the site, and about learning English in general.</p><p class="page-new"><a href="index.html#where">New here? See where to start.</a></p></header>
 <div class="faq"><div class="faq-tools"><button type="button" class="text-btn" data-faq-toggle aria-pressed="false">Open all answers</button></div>
 ${faq.map(([group, qs]) => `<section class="faq-group"><h2>${group}</h2><div>${qs.map(item).join('')}</div></section>`).join('')}</div></div>`;
   return {

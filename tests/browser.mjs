@@ -296,6 +296,18 @@ const checks = {
     await p.locator('.filter-opt', { hasText: 'Beginner' }).tap();
     await p.waitForFunction(() => document.querySelectorAll('#lib-grid .card:not([hidden])').length < 45);
   },
+  async 'start: the menu closes on the three paths, and the home resumes where you stopped'() {
+    const p = await open('pt/index.html', phone);
+    await p.locator('[data-open=menu-dialog]').tap();
+    await p.locator('.menu-nav a', { hasText: 'Comece aqui' }).tap();
+    await p.waitForFunction(() => { const r = document.querySelector('#where').getBoundingClientRect(); return !document.querySelector('#menu-dialog').open && r.top >= -20 && r.top < 300; });
+    assert.equal(await p.locator('[data-resume]').isVisible(), false);
+    const slugs = await p.locator('.path a').evaluateAll((all) => all.map((x) => x.getAttribute('href').split('/').pop().replace('.html', '')));
+    await p.evaluate((slug) => localStorage.setItem('em:learned', JSON.stringify([slug])), slugs[0]);
+    await p.reload();
+    assert.equal(await p.locator('[data-resume] a').isVisible(), true);
+    assert.ok((await p.locator('.site-footer nav').innerText()).includes('Você se sente estagnado?'));
+  },
   async '404: styled at any depth, with working links'() {
     const p = await open('some/missing/page');
     assert.equal(await p.locator('h1').evaluate((n) => getComputedStyle(n).fontFamily.includes('Public Sans')), true);

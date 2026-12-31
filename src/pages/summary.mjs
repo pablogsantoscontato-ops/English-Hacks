@@ -1,7 +1,7 @@
 /** The whole site on one page. Everything but the short list and the week comes from the lessons, methods and pillars. */
-import { categories } from '../config.mjs';
+import { categories, site } from '../config.mjs';
 import { esc, inline, smart } from '../lib/markdown.mjs';
-import { categoryTile, icon, specimen } from '../components/primitives.mjs';
+import { categoryTile, icon, mark, specimen } from '../components/primitives.mjs';
 
 const ESSENTIALS = [
   ['Understand messages first.', 'Listen to and read things you can mostly follow.', 'lessons/comprehensible-input.html'],
@@ -51,7 +51,7 @@ const STRONGEST = [
 const lessonRow = (l) => `<li data-lesson="${l.slug}"><h3><a href="lessons/${l.slug}.html">${esc(smart(l.title))}</a><span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></h3><p>${inline(l.remember)}</p>${specimen(l)}</li>`;
 const head = (tile, name, intro, extra = '') => `<header class="digest-head">${tile}<div><h2>${name}</h2>${intro ? `<p>${intro}</p>` : ''}</div>${extra}</header>`;
 
-export function summaryPage({ lessons, methods, methodBySlug, pillars }) {
+export function summaryPage({ lang = 0, lessons, methods, methodBySlug, pillars }) {
   const of = (c) => lessons.filter((l) => l.category === c.id);
   const parts = [
     ['must', 'What can’t be missing', `${head('', 'What can’t be missing', 'If your week has these five, you’re on the right track.')}<ul class="digest-must">${MUST.map(([a, b, href]) => `<li>${icon('check')}<div><a href="${href}">${a}</a><p>${b}</p></div></li>`).join('')}</ul>`],
@@ -64,12 +64,14 @@ export function summaryPage({ lessons, methods, methodBySlug, pillars }) {
   ];
   const toc = `<ol>${parts.map(([id, name]) => `<li><a href="#${id}">${name}</a></li>`).join('')}</ol>`;
   const body = `<div class="wrap page-top">
-<div class="digest-hero"><header class="page-head"><h1>The whole site on one page</h1><p class="lede">The main point of all ${lessons.length} lessons, the ${methods.length} methods and the seven pillars, in order. Read it through, or come back when you need a reminder. Each title opens the full explanation.</p><div class="button-row"><button type="button" class="btn btn-primary" data-print hidden>${icon('printer')}Print or save as PDF</button></div></header>
-<section id="essentials"><h2>What to always put first</h2><ol class="digest-top">${ESSENTIALS.map(([a, b, href]) => `<li><a href="${href}">${esc(smart(a))}</a><span>${esc(smart(b))}</span></li>`).join('')}</ol></section></div>
+<div class="digest-hero"><p class="cover-brand print-only">${mark()}English Mastery</p><div class="cover-art print-only">${mark()}</div><header class="page-head"><h1><span class="screen-only">The whole site on one page</span><span class="print-only">Your quick guide to English</span></h1><p class="lede print-only">The main point of ${lessons.length} lessons, ${methods.length} methods and seven pillars, to read, look up and review whenever you like.</p><p class="lede screen-only">The main point of all ${lessons.length} lessons, the ${methods.length} methods and the seven pillars, in order. Read it through, or come back when you need a reminder. Each title opens the full explanation.</p><div class="button-row"><a class="btn btn-primary" href="${lang ? '../' : ''}assets/${lang ? 'english-mastery-resumo.pdf' : 'english-mastery-summary.pdf'}" download data-pdf>${icon('download')}Download the PDF</a><button type="button" class="btn btn-quiet" data-print hidden>${icon('printer')}Print</button></div></header>
+<section id="essentials"><h2>What to always put first</h2><ol class="digest-top">${ESSENTIALS.map(([a, b, href]) => `<li><a href="${href}">${esc(smart(a))}</a><span>${esc(smart(b))}</span></li>`).join('')}</ol></section>
+<p class="cover-credit print-only">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p></div>
 </div>
 <div class="wrap lesson-grid digest-grid">
 <aside class="toc"><nav aria-label="On this page" class="toc-wide"><p class="toc-title">On this page</p>${toc}</nav><details class="toc-narrow"><summary>On this page${icon('chevron-down')}</summary><nav aria-label="On this page, compact">${toc}</nav></details></aside>
-<div class="digest">${parts.map(([id, , html]) => `<section id="${id}">${html}</section>`).join('\n')}</div>
+<div class="digest">${parts.map(([id, , html]) => `<section id="${id}">${html}</section>`).join('\n')}
+<div class="print-end print-only"><h2>Keep going on the site</h2><p>Every lesson has examples with audio, a quick test and more practice. It’s free and there’s nothing to sign up for.</p><p><a lang="en" href="${site.url}${lang ? 'pt/' : ''}">${site.url.replace('https://', '')}</a></p></div></div>
 </div>`;
   return {
     path: 'summary.html', active: 'summary', title: 'Summary', bodyClass: 'page-summary', body,

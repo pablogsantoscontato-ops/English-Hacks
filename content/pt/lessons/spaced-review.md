@@ -15,12 +15,18 @@ Duas ideias da pesquisa sobre memória valem mais que uma gaveta cheia de cadern
 Uma boa recomendação é o [Anki](https://apps.ankiweb.net/), que combina os dois. Ele é grátis no computador e no Android, e no iPhone é pago. Qualquer outro aplicativo de flashcards também serve. Você vê uma pergunta, tenta responder e o app decide quando mostrar de novo. Cartões de papel em três caixas, "todo dia", "toda semana" e "todo mês", também funcionam.
 
 ### Como é um bom cartão
-| Cartão fraco | Cartão forte |
-| get over = superar | It took me a year to ___ the breakup. (superar) |
-| Uma lista de dez sentidos | Um sentido, uma frase |
-| Uma frase com quatro palavras novas | Uma frase com uma palavra nova |
+Um modelo simples: na frente, uma frase natural em inglês. No verso, o que ela quer dizer em português.
 
-Uma novidade por cartão. Use frases de coisas que você viu ou leu, porque a lembrança da cena vem de graça.
+| Frente | Verso |
+| *I ran into an old friend yesterday.* | Encontrei um velho amigo por acaso ontem. |
+| *Have you eaten yet?* | Você já comeu? |
+| *I'll figure it out.* | Eu vou dar um jeito. |
+| *I'm looking forward to seeing you.* | Não vejo a hora de te ver. |
+
+Leia a frente, diga o que significa e só então vire o cartão para conferir. Deixe cada cartão com uma ou duas linhas e uma novidade só. Use frases de coisas que você viu ou leu, porque a lembrança da cena vem de graça.
+
+### Escolha o seu jeito
+Este é um modelo, não uma regra. Você pode pôr o português na frente para treinar a fala, deixar uma lacuna na frase ou acrescentar áudio ou imagem. O melhor cartão é o que você continua revisando.
 
 ## Why it matters
 Quase tudo que você estuda vai sumir se não reaparecer. Dez minutos de revisão inteligente protegem as horas gastas para achar aquelas palavras. A revisão também mostra, com honestidade, o que você sabe e o que só reconhece.
@@ -32,7 +38,7 @@ Quase tudo que você estuda vai sumir se não reaparecer. Dez minutos de revisã
 
 ## Scenes
 @ Uma revisão de dois minutos
-> Você hesitou, escolheu, conferiu e usou em uma frase nova. O aprendizado está nesse pequeno esforço.
+> Você leu, lembrou o sentido, conferiu o verso e usou em uma frase nova. O aprendizado está nesse pequeno esforço.
 
 ## Make it stick
 - Responda em voz alta antes de virar o cartão. Adivinhar em silêncio facilita trapacear.

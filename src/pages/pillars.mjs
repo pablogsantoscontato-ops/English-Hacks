@@ -22,7 +22,7 @@ ${p.sections.map((s) => `<div class="pillar-${s.id}"><h3>${s.name}</h3>${blocks(
 
 export function pillarsPage({ pillars }) {
   const body = `<div class="wrap page-top">
-<header class="page-head"><h1>The Pillars of English Learning</h1><p class="lede">Fluency isn’t one skill. It’s several that support each other: what you hear helps you speak, and what you read gives you words to say.</p><p class="page-intro">These seven are a practical way to look at your English, not a formula or an official list. They overlap, and you don’t need to give them equal time. Use them to see what’s already strong and what could use some attention.</p></header>
+<header class="page-head"><h1>The Pillars of English Learning</h1><p class="lede">Fluency isn’t one skill. It’s several that support each other: what you hear helps you speak, and what you read gives you words to say.</p><p class="page-intro">These seven are a practical way to look at your English, not a formula or an official list. They overlap, and you don’t need to give them equal time. Use them to see what’s already strong and what could use some attention.</p><p class="page-new"><a href="index.html#where">New here? See where to start.</a></p></header>
 <nav aria-label="Pillars"><ul class="cat-index">${pillars.map((p) => `<li><a href="#${p.id}">${categoryTile(p)}<span class="cat-text"><span class="cat-name">${esc(p.title)}</span><span class="cat-blurb">${esc(smart(p.line))}</span></span></a></li>`).join('')}</ul></nav>
 </div>
 <div class="wrap pillars">${pillars.map(section).join('\n')}</div>

@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { categories, homeMethods, lessonOrder, methodProblems, popular, skills, startPath } from '../src/config.mjs';
+import { fingerprint, pdfs } from '../tools/pdf-files.mjs';
+import { categories, homeMethods, lessonOrder, methodProblems, skills, startPath } from '../src/config.mjs';
 import { loadLessons } from '../src/lib/lessons.mjs';
 import { loadPillars, PILLAR_SECTIONS } from '../src/lib/pillars.mjs';
 import { loadMethods } from '../src/lib/methods.mjs';
@@ -55,7 +56,7 @@ test('every category has lessons and every lesson has complete sections', () => 
     assert.ok(l.examples.length >= 5 && l.pairs.length >= 3 && l.claims.length >= 2 && l.scenes.length, l.slug);
     assert.ok(html.get(join('lessons', `${l.slug}.html`)).includes('Remember This'), l.slug);
   }
-  for (const s of [...startPath, ...popular]) assert.ok(bySlug.has(s), s);
+  for (const s of startPath) assert.ok(bySlug.has(s), s);
 });
 
 test('every method has its five parts, a filter and an honest reference', () => {
@@ -143,6 +144,11 @@ test('the summary covers every lesson, method and pillar', () => {
     for (const m of methods) assert.ok(page.includes(`href="methods/${m.slug}.html"`), `${file} ${m.slug}`);
     assert.equal((page.match(/href="pillars\.html#/g) || []).length, 7);
   }
+});
+
+test('the summary PDFs match the page', () => {
+  const made = JSON.parse(readFileSync(new URL('../tools/pdf.json', import.meta.url), 'utf8'));
+  for (const { page, file } of pdfs) assert.equal(made[file], fingerprint(page), `${file} is out of date: run npm run pdf`);
 });
 
 test('every lesson has a place in the reading order, and lists follow it', () => {

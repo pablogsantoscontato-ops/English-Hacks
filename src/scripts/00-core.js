@@ -52,8 +52,8 @@ function openDialog(dialog) {
   dialog.dispatchEvent(new Event('opened'));
 }
 $$('dialog').forEach((d) => {
-  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close], a[href]')) d.close(); });
   d.addEventListener('close', () => document.body.append($('#toast')));
 });
-const wide = matchMedia('(min-width: 72rem)');
+const wide = matchMedia('(min-width: 75rem)');
 wide.addEventListener?.('change', () => { if (wide.matches) $('#menu-dialog').close(); });

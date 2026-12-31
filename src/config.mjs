@@ -8,19 +8,21 @@ export const site = {
   url: 'https://pablogsantoscontato-ops.github.io/English-Hacks/',
 };
 
-/** In the order a visitor needs them: a route, the content, how to study, and then the overview. */
+/** In the order a visitor needs them: where to begin, a route, the content, how to study, and then the overview.
+ *  `use` finishes the sentence "I want to..." on the home page and explains each item in the phone menu. */
 export const nav = [
-  { id: 'plan', href: 'plan.html', label: 'Plan' },
-  { id: 'library', href: 'library.html', label: 'Library' },
-  { id: 'methods', href: 'methods.html', label: 'Methods' },
-  { id: 'pillars', href: 'pillars.html', label: 'Pillars' },
-  { id: 'grammar', href: 'grammar.html', label: 'Grammar' },
-  { id: 'summary', href: 'summary.html', label: 'Summary' },
-  { id: 'faq', href: 'faq.html', label: 'FAQ' },
+  { id: 'start', href: 'index.html#where', label: 'Start here' },
+  { id: 'plan', href: 'plan.html', label: 'Plan', icon: 'route', use: 'Follow a ready-made route', about: 'One year in six stages, with what to do each day.' },
+  { id: 'library', href: 'library.html', label: 'Library', icon: 'book-open', use: 'Learn something specific', about: 'Short lessons you can search and filter by topic.' },
+  { id: 'grammar', href: 'grammar.html', label: 'Grammar', icon: 'puzzle', use: 'Look up a rule quickly', about: 'Twenty topics on one page, with ready phrases.' },
+  { id: 'methods', href: 'methods.html', label: 'Methods', icon: 'brain', use: 'Find a better way to study', about: 'What to do with your study time, step by step.' },
+  { id: 'pillars', href: 'pillars.html', label: 'Pillars', icon: 'blocks', use: 'See what I need to work on', about: 'The seven skills that hold your English up.' },
+  { id: 'summary', href: 'summary.html', label: 'Summary', icon: 'list', use: 'Review everything at once', about: 'The whole site on one page, also as a PDF.' },
 ];
-/** Pages that are only in the footer. */
+/** Pages that are in the footer and in the phone menu. */
 export const footerNav = [
-  { id: 'after-b1', href: 'after-b1.html', label: 'After B1' },
+  { id: 'faq', href: 'faq.html', label: 'FAQ' },
+  { id: 'after-b1', href: 'after-b1.html', label: 'Do you feel stuck?' },
   { id: 'about', href: 'about.html', label: 'About' },
   { id: 'settings', href: 'settings.html', label: 'Settings' },
   { id: 'terms', href: 'terms.html', label: 'Terms and privacy' },
@@ -99,10 +101,6 @@ export const levels = ['Beginner', 'Intermediate', 'Advanced'];
 export const startPath = [
   'stop-translating', 'understanding-beats-translating', 'comprehensible-input',
   'learn-phrases', 'contractions', 'stop-freezing', 'consistency',
-];
-export const popular = [
-  'get', 'say-tell-speak-talk', 'textbook-english', 'present-perfect-vs-past-simple',
-  'phrasal-verbs', 'age-and-have',
 ];
 
 /** How a lesson labels the strength of each claim it makes. */

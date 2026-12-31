@@ -54,10 +54,10 @@ function openDialog(dialog) {
   dialog.dispatchEvent(new Event('opened'));
 }
 $$('dialog').forEach((d) => {
-  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close], a[href]')) d.close(); });
   d.addEventListener('close', () => document.body.append($('#toast')));
 });
-const wide = matchMedia('(min-width: 72rem)');
+const wide = matchMedia('(min-width: 75rem)');
 wide.addEventListener?.('change', () => { if (wide.matches) $('#menu-dialog').close(); });
 
 /* Language: messages written by scripts, and the PT/EN link */
@@ -166,6 +166,13 @@ function paintProgress() {
     const is = done.has($('[data-lesson-page]').dataset.lessonPage);
     button.setAttribute('aria-pressed', is);
     $('span', button).textContent = tr(is ? 'Learned' : 'Mark as learned');
+  }
+  // Home: once a lesson is marked, point to the next one in the suggested order.
+  const resume = $('[data-resume]');
+  if (resume) {
+    const next = $$('#start [data-lesson]').find((item) => !done.has(item.dataset.lesson));
+    resume.hidden = !done.size || !next;
+    if (!resume.hidden) { $('a', resume).href = $('a', next).href; $('a', resume).textContent = $('.path-title', next).textContent; }
   }
   document.dispatchEvent(new Event('progress'));
 }

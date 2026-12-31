@@ -1,0 +1,77 @@
+/* The summary on paper: a full-page cover, colored panels and page numbers. `npm run pdf` turns it into the PDFs on the site. */
+.print-only { display: none; }
+@page cover { size: A4; margin: 0; }
+@page digest {
+  /* No side margins: a narrower page than the cover would make browsers shrink everything */
+  size: A4; margin: 17mm 0 19mm;
+  @bottom-left { content: 'English Mastery'; padding-left: 15mm; font: 600 8.5pt 'Public Sans', sans-serif; color: #1c3f7c; }
+  @bottom-right { content: counter(page); padding-right: 15mm; font: 700 9.5pt 'Public Sans', sans-serif; color: #c4122f; }
+}
+@media print {
+  .page-summary { background: #fff; }
+  .page-summary, .page-summary * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Same colors, whatever the theme on screen */
+  html[data-theme]:has(.page-summary) {
+    color-scheme: light; font-size: 10pt;
+    --paper: #fff; --surface: #fff; --sunken: #ebeff6; --ink: #0f1c33; --ink-2: #48566e; --body-ink: #1b2942; --line: #d3dbe8; --line-strong: #a9b5c9;
+    --brand: #1c3f7c; --brand-soft: #e6edf8; --mark: #c4122f; --no: #b0142b; --deep: #12264a; --on-deep: #fff; --on-deep-2: #b4c4e2; --deep-line: #3a5488;
+  }
+  .page-summary :is(.skip-link, .toast, .button-row, a.digest-count, dialog) { display: none; }
+  .page-summary .print-only { display: block; }
+  .page-summary .screen-only { display: none; }
+  .page-summary .wrap { max-width: none; padding-inline: 0; }
+  .page-summary .page-top { padding: 0; }
+  .page-summary a { text-decoration: none; }
+
+  /* Cover */
+  .digest-hero { page: cover; break-after: page; box-sizing: border-box; width: auto; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; gap: 0; align-items: start; height: 296.5mm; padding: 20mm 20mm 16mm; border-radius: 0; background: var(--deep); position: relative; overflow: hidden; }
+  .cover-brand { font-size: 15pt; font-weight: 720; }
+  .cover-brand .mark { width: 17mm; height: auto; margin-right: 3mm; vertical-align: -0.1em; }
+  .digest-hero .mark circle { fill: #fff; }
+  .digest-hero .mark .mark-hot { fill: #e2324c; }
+  .digest-hero .cover-art { position: absolute; right: -40mm; top: 20mm; width: 140mm; opacity: 0.16; }
+  .digest-hero .cover-art .mark { width: 100%; height: auto; }
+  .digest-hero .page-head { align-self: center; gap: 5mm; position: relative; }
+  .digest-hero h1 { font-size: 45pt; line-height: 1.02; max-width: 11em; }
+  .digest-hero h1::after { content: ''; display: block; width: 24mm; height: 1.6mm; margin-top: 7mm; border-radius: 1mm; background: #e2324c; }
+  .digest-hero .lede { font-size: 12pt; max-width: 125mm; }
+  .digest-hero #essentials { position: relative; }
+  .digest-hero h2 { font-size: 16pt; }
+  .digest-top { grid-template-columns: 1fr 1fr; column-gap: 10mm; }
+  .digest-top li { padding: 2.4mm 0 2.4mm 7mm; }
+  .digest-top li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cover-credit { margin-top: 9mm; padding-top: 4mm; border-top: 1px solid var(--deep-line); color: var(--on-deep-2); font-size: 8.5pt; line-height: 1.6; }
+
+  /* Pages */
+  .page-summary .digest-grid { page: digest; display: block; width: auto; margin: 0; padding: 0 15mm; }
+  .digest { padding: 0; }
+  .digest > section + section { margin-top: 10mm; }
+  /* Each subject stays on one page */
+  .digest > section { break-inside: avoid; }
+  .digest > section#study { break-before: page; margin-top: 0; }
+  .digest-head { padding-bottom: 3mm; border-bottom: 0.7mm solid var(--brand); margin-bottom: 4mm; break-after: avoid; break-inside: avoid; }
+  .digest h2 { font-size: 17pt; break-after: avoid; }
+  .digest-head .tile { background: var(--brand); color: #fff; }
+  .digest-pillars .tile { width: 9mm; height: 9mm; }
+  .digest li, .digest-moves > div, .digest-week > div, .digest-week, .digest-moves, .digest-pillars { break-inside: avoid; }
+  .digest-list, .digest-strong, .digest-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .digest-methods, .digest-must { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .digest-methods > li:last-child:nth-child(odd) { grid-column: auto; }
+  .digest-week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Separate cards can move to the next page without leaving an open frame behind */
+  .digest-list, .digest-methods, .digest-strong { gap: 3mm; background: none; border: 0; border-radius: 0; overflow: visible; }
+  .digest-list > li, .digest-methods > li, .digest-strong > li { padding: 3.6mm 4mm; border: 1px solid var(--line); border-radius: 2.5mm; }
+  .digest-list > li { gap: 1.2mm; background: linear-gradient(#fff, #fff); }
+  .digest-list .specimen > div { grid-template-columns: 5.4rem minmax(0, 1fr); }
+  .digest-list .specimen { margin: 1mm -4mm -3.6mm; padding: 2mm 4mm 2.4mm; background: var(--sunken); border-radius: 0 0 2.4mm 2.4mm; }
+  .digest-list .specimen > div { padding-block: 0.3mm; }
+  .digest-strong > li { background: var(--brand-soft); border-color: transparent; }
+  .digest-moves .icon { display: block; }
+  .digest-list .done-flag { display: none; }
+  .print-end { margin-top: 10mm; padding: 7mm 8mm; background: var(--deep); color: #fff; border-radius: 3mm; break-inside: avoid; }
+  .digest .print-end h2 { color: #fff; font-size: 15pt; }
+  .digest .print-end p { margin-top: 1.5mm; color: var(--on-deep-2); }
+  .digest .print-end a { color: #fff; font-weight: 650; }
+  .digest-methods { gap: 2mm !important; }
+  .digest-methods > li { padding: 2.2mm 3mm !important; }
+}

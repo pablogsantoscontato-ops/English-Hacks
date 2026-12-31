@@ -27,7 +27,7 @@ You remember more in less time, and you stop relearning the same words every mon
 
 ## How to practice?
 
-1. Make cards from sentences you've met, with one new word each.
+1. Make cards from sentences you've met: English on the front, the meaning in Portuguese on the back. If you prefer another style, use yours.
 2. Add five to ten new cards a day, no more.
 3. Try to answer before turning the card.
 4. Be honest about whether you knew it.
@@ -35,4 +35,4 @@ You remember more in less time, and you stop relearning the same words every mon
 
 ## Example
 
-On Monday you add *I'm looking forward to ___ (see) you*. It returns on Tuesday, on Friday and nine days later. A month after that, you write *looking forward to seeing you* in an email without thinking.
+On Monday you add a card. Front: *I'm looking forward to seeing you.* Back: "Não vejo a hora de te ver." It returns on Tuesday, on Friday and nine days later. A month after that, you write *looking forward to seeing you* in an email without thinking.

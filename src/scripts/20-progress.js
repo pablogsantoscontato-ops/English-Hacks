@@ -15,6 +15,13 @@ function paintProgress() {
     button.setAttribute('aria-pressed', is);
     $('span', button).textContent = tr(is ? 'Learned' : 'Mark as learned');
   }
+  // Home: once a lesson is marked, point to the next one in the suggested order.
+  const resume = $('[data-resume]');
+  if (resume) {
+    const next = $$('#start [data-lesson]').find((item) => !done.has(item.dataset.lesson));
+    resume.hidden = !done.size || !next;
+    if (!resume.hidden) { $('a', resume).href = $('a', next).href; $('a', resume).textContent = $('.path-title', next).textContent; }
+  }
   document.dispatchEvent(new Event('progress'));
 }
 function saveProgress(set) {

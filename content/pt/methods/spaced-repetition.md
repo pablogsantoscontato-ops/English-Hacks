@@ -17,11 +17,11 @@ A memória se fortalece quando você lembra de algo que já começou a se apagar
 Você lembra mais em menos tempo e para de reaprender as mesmas palavras todo mês.
 
 ## practice
-1. Faça cartões com frases que você encontrou, uma palavra nova em cada um.
+1. Faça cartões com frases que você encontrou: o inglês na frente e o sentido em português no verso. Se preferir outro formato, use o seu.
 2. Acrescente de cinco a dez cartões novos por dia, não mais.
 3. Tente responder antes de virar o cartão.
 4. Seja honesto sobre se sabia ou não.
 5. Faça as revisões todo dia, mesmo sem cartões novos.
 
 ## example
-Na segunda você acrescenta *I'm looking forward to ___ (see) you*. O cartão volta na terça, na sexta e nove dias depois. Um mês mais tarde, você escreve *looking forward to seeing you* em um e-mail sem pensar.
+Na segunda você cria um cartão. Frente: *I'm looking forward to seeing you.* Verso: "Não vejo a hora de te ver." O cartão volta na terça, na sexta e nove dias depois. Um mês mais tarde, você escreve *looking forward to seeing you* em um e-mail sem pensar.

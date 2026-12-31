@@ -6,6 +6,8 @@
 
 .digest-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s7) clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(1.5rem, 0.8rem + 3.2vw, 4rem); background: var(--deep); color: var(--on-deep); border-radius: var(--r-lg); --brand: var(--mark); --brand-hover: color-mix(in srgb, var(--mark) 82%, #000); --on-brand: var(--on-mark); }
 .digest-hero .page-head { margin: 0; }
+.digest-hero .btn-quiet { background: transparent; color: var(--on-deep); border-color: var(--on-deep-2); }
+.digest-hero .btn-quiet:hover { background: var(--deep-2); }
 .digest-hero h1, .digest-hero h2 { color: inherit; }
 .digest-hero h1 { font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem); }
 .digest-hero .lede { color: var(--on-deep-2); font-size: var(--t-md); line-height: 1.6; }
@@ -89,13 +91,4 @@
   .digest-head .digest-count { flex-basis: 100%; margin-top: calc(var(--s3) * -1); }
   .digest-moves > div > span { padding: var(--s3); }
   .digest-moves .icon { display: none; }
-}
-@media print {
-  /* Ink on white, whatever the theme on screen */
-  html[data-theme] { --paper: #fff; --surface: #fff; --sunken: #fff; --deep: #fff; --deep-2: #fff; --brand-soft: #fff; --ink: #000; --ink-2: #333; --body-ink: #000; --on-deep: #000; --on-deep-2: #333; --deep-line: #999; --line: #bbb; --line-strong: #999; --brand: #000; font-size: 72%; }
-  .skip-link, .toast, .page-summary .button-row, .digest-count { display: none; }
-  .digest-hero { padding: 0; }
-  .digest > section + section { margin-top: var(--s6); }
-  .digest li, .digest-moves > div, .digest-week > div { break-inside: avoid; }
-  .digest-head { break-after: avoid; }
 }
