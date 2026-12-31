@@ -1,0 +1,80 @@
+/* Why learn English: every subject is a door */
+.page-why .digest-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); padding-bottom: 0; overflow: clip; }
+.page-why .digest-hero .page-head { padding-bottom: clamp(1.5rem, 0.8rem + 3.2vw, 4rem); }
+.page-why .digest-hero h1 { font-size: var(--t-3xl); line-height: 1.05; }
+.page-why .digest-hero .button-row { margin-top: var(--s5); }
+.door-art { align-self: end; width: 100%; max-width: 34rem; height: auto; justify-self: center; display: block; }
+.door-art text { font-family: var(--sans); font-weight: 680; font-size: 17px; fill: #12264a; }
+.door-art .d-light { fill: #ffffff; opacity: 0.13; }
+.door-art .d-frame { fill: #ffffff; }
+.door-art .d-sky { fill: #cfdff8; }
+.door-art .d-sun { fill: #e8354f; }
+.door-art .d-far { fill: #7f9fd8; }
+.door-art .d-near { fill: #1c3f7c; }
+.door-art .d-path { fill: #ffffff; }
+.door-art .d-leaf { fill: #d92c46; }
+.door-art .d-panel { fill: #b51c35; }
+.door-art .d-knob { fill: #ffffff; }
+.door-art .d-bubble { fill: #ffffff; stroke: var(--deep); stroke-width: 4; }
+[data-motion='full'] .door-art .d-door { transform-origin: 372px 0; animation: door-open 1100ms var(--ease) 250ms backwards; }
+[data-motion='full'] .door-art .d-light { animation: door-light 900ms var(--ease) 600ms backwards; }
+[data-motion='full'] .door-art .d-say { animation: door-say 500ms var(--ease) backwards; }
+[data-motion='full'] .door-art .d-say:nth-of-type(1) { animation-delay: 1000ms; }
+[data-motion='full'] .door-art .d-say:nth-of-type(2) { animation-delay: 1200ms; }
+[data-motion='full'] .door-art .d-say:nth-of-type(3) { animation-delay: 1400ms; }
+@keyframes door-open { from { transform: scaleX(-1.75); } }
+@keyframes door-light { from { opacity: 0; } }
+@keyframes door-say { from { opacity: 0; transform: translateX(24px); } }
+
+.why-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) clamp(1.5rem, 4vw, 4rem); }
+.why-facts li { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--s3); }
+.why-facts strong { font-size: var(--t-3xl); font-weight: 750; line-height: 1; letter-spacing: -0.02em; color: var(--brand); }
+.why-facts p { line-height: 1.55; }
+.why-facts a { justify-self: start; padding-block: 0.5rem; font-size: var(--t-sm); }
+.fact-dots { display: flex; gap: var(--s2); }
+.fact-dots span { width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--brand); }
+.fact-dots .is-native { background: none; border: 2px solid var(--line-strong); }
+.fact-bar { height: 1.125rem; border-radius: 4px; background: var(--line); overflow: hidden; }
+.fact-bar span { display: block; height: 100%; background: var(--brand); }
+
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s5); }
+.doors > li { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+.door-top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4); height: 6.5rem; padding-inline: var(--s5); background: var(--brand-soft); border-bottom: 3px solid var(--brand); }
+/* The icon sits in a doorway */
+.door-arch { display: grid; place-items: center; width: 4rem; height: 5rem; border-radius: 2rem 2rem 0 0; background: var(--brand); color: var(--on-brand); font-size: 1.6rem; transition: background var(--base), height var(--base) var(--ease); }
+.door-top .speak { margin-bottom: var(--s4); }
+.doors > li:hover .door-arch { background: var(--mark); color: var(--on-mark); height: 5.6rem; }
+.doors h3 { font-size: var(--t-xl); padding: var(--s5) var(--s5) 0; }
+.door-text { padding: var(--s2) var(--s5) var(--s4); color: var(--ink-2); line-height: 1.6; }
+.door-say { margin: 0 var(--s5); padding-block: var(--s4); border-top: 1px solid var(--line); }
+.doors .door-go { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 3rem; padding: var(--s3) var(--s5); border-top: 1px solid var(--line); font-weight: 620; }
+.door-go .icon { flex: none; }
+
+.day { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s5); }
+.day li { display: grid; align-content: start; gap: var(--s2); position: relative; padding-top: 2.5rem; }
+.day li::before { content: ''; position: absolute; top: 0.5rem; left: 0; right: calc(var(--s5) * -1); height: 2px; background: var(--line-strong); }
+.day li:last-child::before { right: 0; }
+.day li::after { content: ''; position: absolute; top: 0; left: 0; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--mark); border: 3px solid var(--paper); box-sizing: border-box; outline: 2px solid var(--mark); }
+.day h3 { font-size: var(--t-lg); }
+.day p { color: var(--ink-2); line-height: 1.55; }
+
+.why-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); }
+.why-limits li { display: grid; gap: var(--s1); align-content: start; padding-block: var(--s5); border-top: 1px solid var(--line-strong); }
+.why-limits h3 { font-size: var(--t-lg); }
+.why-limits p { color: var(--ink-2); line-height: 1.6; }
+.page-why .together dd a { display: inline-block; padding-block: 0.25rem; }
+.why-end { margin-block: var(--s8) var(--s9); }
+.why-end p { max-width: 36rem; color: var(--on-deep-2); line-height: 1.6; }
+.why-end .btn-quiet { background: transparent; color: var(--on-deep); border-color: var(--on-deep-2); }
+
+@media (max-width: 64rem) {
+  .page-why .digest-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .page-why .digest-hero .page-head { padding-bottom: var(--s5); }
+  .day { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .day li { padding: 0 0 var(--s6) 2.5rem; }
+  .day li:last-child { padding-bottom: 0; }
+  .day li::before { top: 0.5rem; bottom: -0.5rem; left: 0.5rem; right: auto; width: 2px; height: auto; }
+  .day li:last-child::before { display: none; }
+  .day li::after { top: 0.35rem; }
+}
+@media (max-width: 48rem) { .why-facts, .why-limits { grid-template-columns: minmax(0, 1fr); } .why-facts li + li { padding-top: var(--s5); border-top: 1px solid var(--line); } }

@@ -60,24 +60,4 @@
 .natural-list a { display: inline-block; padding-block: 0.5rem; font-weight: 620; }
 @media (max-width: 60rem) { .natural { grid-template-columns: minmax(0, 1fr); } }
 
-/* Why learn English */
-.why-facts { margin-top: var(--s7); padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); background: var(--deep); color: var(--on-deep); border-radius: var(--r-lg); }
-.why-facts h2 { font-size: var(--t-xl); }
-.why-facts ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) clamp(1.5rem, 4vw, 3.5rem); margin-top: var(--s5); }
-.why-facts li { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--on-deep-2); }
-.why-facts strong { font-size: var(--t-3xl); font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; }
-.why-facts p { line-height: 1.55; }
-.why-facts a { justify-self: start; padding-block: 0.5rem; color: var(--on-deep-2); font-size: var(--t-sm); }
-.why-facts a:hover { color: var(--on-deep); }
-.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); }
-.doors > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2) var(--s4); align-content: start; padding-block: var(--s6); border-top: 1px solid var(--line-strong); }
-.doors > li > :not(.tile) { grid-column: 2; }
-.doors .tile { grid-row: 1 / span 4; width: 3rem; height: 3rem; font-size: 1.3rem; border-radius: var(--r-md); }
-.doors h3 { font-size: var(--t-xl); }
-.doors p { color: var(--ink-2); line-height: 1.6; }
-.doors .door-now { color: var(--ink); }
-.door-now span { font-weight: 660; }
-.doors a { display: inline-flex; align-items: center; gap: var(--s2); justify-self: start; min-height: 2.75rem; font-weight: 620; }
-.page-why .together dd a { display: inline-block; padding-block: 0.25rem; }
 .hero-fine a { display: inline-block; padding-block: 0.4rem; font-weight: 620; }
-@media (max-width: 60rem) { .doors, .why-facts ul { grid-template-columns: minmax(0, 1fr); } }
