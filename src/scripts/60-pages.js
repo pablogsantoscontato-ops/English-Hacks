@@ -38,18 +38,22 @@ $$('[data-quiz]').forEach((quiz) => {
   });
 });
 
-/* Grammar: three questions per topic. Nothing is stored, and closing the topic starts it over. */
+/* Lesson: hide the exercises */
+const hideCheck = $('[data-hide-check]');
+if (hideCheck) {
+  const body = $('#check-body');
+  hideCheck.hidden = false;
+  hideCheck.addEventListener('click', () => {
+    body.hidden = !body.hidden;
+    hideCheck.setAttribute('aria-expanded', !body.hidden);
+    hideCheck.textContent = tr(body.hidden ? 'Show exercise' : 'Hide exercise');
+  });
+}
+
+/* Lesson: complete the sentences. Nothing is stored, so a reload starts it over. */
 $$('[data-drill]').forEach((drill) => {
   const questions = $$('.drill-q', drill);
   const again = $('[data-drill-again]', drill);
-  const hide = $('[data-drill-hide]', drill);
-  hide.hidden = false;
-  hide.addEventListener('click', () => {
-    const open = $('.drill-body', drill).hidden;
-    $('.drill-body', drill).hidden = !open;
-    hide.setAttribute('aria-expanded', open);
-    hide.textContent = tr(open ? 'Hide exercise' : 'Show exercise');
-  });
   const score = $('.drill-score', drill);
   const reset = () => {
     questions.forEach((q) => {
@@ -87,7 +91,6 @@ $$('[data-drill]').forEach((drill) => {
     }
   });
   again.addEventListener('click', () => { reset(); $('.quiz-opt', drill).focus(); });
-  drill.closest('details').addEventListener('toggle', (e) => { if (!e.target.open) reset(); });
 });
 
 /* Coming back with the browser's Back button also starts every quiz over */

@@ -366,8 +366,8 @@ export const pt = {
 
   // Quick tests and useful words
   'and': 'e', ', use': ', use', ', use -ing.': ', use -ing.', 'Anki': 'Anki',
-  "Practice now": "Pratique agora", "Hide exercise": "Ocultar exercício",
-  "Three questions, just for practice. Nothing is saved.": "Três perguntas, só para praticar. Nada fica salvo.",
+  "Complete the sentences": "Complete as frases", "Hide exercise": "Ocultar exercício",
+  "Just for practice. Nothing is saved.": "Só para praticar. Nada fica salvo.",
   "Start over": "Começar de novo",
   "Liked a phrase? Keep it": "Gostou de uma frase? Guarde",
   "Put the whole phrase on a flashcard and review it a little every day. Anki is a good choice, and any flashcard app works.": "Coloque a frase inteira em um flashcard e revise um pouco todo dia. O Anki é uma boa recomendação, e qualquer aplicativo de flashcards serve.",

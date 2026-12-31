@@ -745,6 +745,27 @@ td:first-child { font-weight: 600; color: var(--ink); }
 .library-filters { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 44rem) { .table-small :is(th, td) { padding: var(--s2) var(--s3); } }
 
+/* Exercises at the end of a lesson */
+.check-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); font-family: var(--sans); }
+.drill { margin-top: var(--s6); font-family: var(--sans); font-size: 1rem; }
+.prose .drill ol { display: grid; margin: 0; padding: 0; list-style: none; }
+.prose .drill-q { margin: 0; padding-block: var(--s4); border-bottom: 1px solid var(--line); }
+.prose .drill-line { margin: 0; font-weight: 620; font-size: 1.125rem; line-height: 1.5; }
+.gap { display: inline-block; min-width: 3.5rem; border-bottom: 2px solid var(--ink-2); text-align: center; line-height: 1.2; }
+.gap.is-filled { min-width: 0; color: var(--brand); border-color: var(--brand); }
+.drill .quiz-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s3); }
+.drill .quiz-opt { outline-offset: -2px; }
+.drill-why { margin-top: var(--s3); line-height: 1.55; }
+.prose .drill-why p { margin: 0; }
+.prose .drill-why p + p { margin-top: var(--s1); }
+.drill-pt { color: var(--ink-2); font-size: var(--t-sm); }
+.drill-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.drill-end:has(.drill-score:not(:empty)) { padding-top: var(--s4); }
+.prose .drill-score { margin: 0; font-weight: 650; }
+.prose .check-note { margin-top: var(--s4); font-family: var(--sans); font-size: var(--t-sm); color: var(--ink-2); }
+@media (max-width: 44rem) { .drill .quiz-opts { grid-template-columns: minmax(0, 1fr); } }
+@media print { .drill, .check-note, .check-head button { display: none; } }
+
 /* Methods: built from the library, card and lesson styles */
 .page-intro { max-width: 42rem; color: var(--ink-2); }
 .card-line { padding: var(--s5) var(--s5) var(--s4); min-height: 6.5rem; display: grid; align-content: center; background: var(--sunken); font-size: var(--t-lg); line-height: 1.25; font-weight: 720; letter-spacing: -0.01em; text-wrap: balance; transition: background var(--base); }
@@ -805,26 +826,8 @@ td:first-child { font-weight: 600; color: var(--ink); }
   .topic-body > .examples > li { grid-template-columns: minmax(0, 1fr); align-content: start; border-bottom: 1px solid var(--line); }
   .topic-body > .examples > li > :first-child { order: 1; }
 }
-/* The quick test inside each topic */
-.drill-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
-.drill-body { display: grid; gap: var(--s3); }
-.drill-body[hidden] { display: none; }
-.drill { display: grid; gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--line); }
-.drill-about, .drill-pt { color: var(--ink-2); font-size: var(--t-sm); line-height: 1.5; }
-.drill-body > ol { display: grid; }
-.drill-q { padding-block: var(--s4); border-bottom: 1px solid var(--line); }
-.drill-line { font-weight: 620; font-size: 1.125rem; line-height: 1.5; }
-.gap { display: inline-block; min-width: 3.5rem; border-bottom: 2px solid var(--ink-2); text-align: center; line-height: 1.2; }
-.gap.is-filled { min-width: 0; color: var(--brand); border-color: var(--brand); }
-.drill .quiz-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s3); }
-.drill .quiz-opt { outline-offset: -2px; }
-.drill-why { margin-top: var(--s3); line-height: 1.55; }
-.drill-why p + p { margin-top: var(--s1); }
-.drill-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 3rem; }
-.drill-score { font-weight: 650; }
 .keep { display: grid; gap: var(--s3); margin-top: var(--s8); max-width: 44rem; }
 .keep p { color: var(--ink-2); line-height: 1.6; }
-@media (max-width: 44rem) { .drill .quiz-opts { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 64rem) { .swap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 44rem) {
   .topic-body { padding-left: 0; }

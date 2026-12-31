@@ -162,10 +162,6 @@ test('essential grammar has twenty topics with a statement, a negative and a que
     assert.equal(topics.length, 20, page);
     for (const t of topics) assert.equal(t.split('class="ex-en"').length - 1, 6, page);
     for (const t of topics) assert.equal(t.split('class="form-label"').length - 1, 3, page);
-    for (const t of topics) {
-      const drills = t.split('class="drill-q"').slice(1);
-      assert.equal(drills.length, 3, page);
-      for (const d of drills) assert.equal(d.split('data-correct="true"').length - 1, 1, page);
-    }
+    assert.ok(!html.get(page).includes('quiz-opt'), page);
   }
 });

@@ -1,6 +1,5 @@
 /** Essential grammar: twenty topics in three stages, each with a statement, a negative and a question. */
 import { inversion, stages } from '../../content/grammar.mjs';
-import { quizzes } from '../../content/grammar-quiz.mjs';
 import { icon, speakButton } from '../components/primitives.mjs';
 import { blocks, esc, inline, smart } from '../lib/markdown.mjs';
 
@@ -12,20 +11,9 @@ export function grammarPage({ lang = 0, bySlug }) {
   const say = (pair) => inline(pair[lang]);
   const row = ([en, pt], label) => `<li>${speakButton(words(en))}<div>${label ? `<p class="form-label">${label}</p>` : ''}<p class="ex-en" lang="en">${inline(en)}</p><div class="ex-pt"><button type="button" class="reveal" aria-expanded="false">Show translation</button><p lang="pt-BR">${esc(pt)}</p></div></div></li>`;
   const table = (rows) => blocks(rows.map((r) => `| ${r.join(' | ')} |`).join('\n'));
-  const start = (t, i) => ([...`${t.id}${i}`].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7)) % 3;
-  const question = (t) => ([sentence, options, pt, why], i) => {
-    const turn = start(t, i);
-    const mixed = options.map((text, k) => ({ text, right: k === 0 }));
-    const [before, after] = sentence.split('___');
-    return `<li class="drill-q"><p class="drill-line" lang="en" id="q-${t.id}-${i}">${esc(before)}<span class="gap" data-answer="${esc(options[0])}"><span class="sr-only">blank</span></span>${esc(after)}</p>
-<div class="quiz-opts" role="group" aria-labelledby="q-${t.id}-${i}">${[...mixed.slice(turn), ...mixed.slice(0, turn)].map((o) => `<button type="button" class="quiz-opt" autocomplete="off" data-correct="${o.right}"><span lang="en">${esc(o.text)}</span>${icon(o.right ? 'check' : 'x')}</button>`).join('')}</div>
-<div class="drill-why" hidden><p class="quiz-verdict"></p><p>${say(why)}</p><p class="drill-pt" lang="pt-BR">${esc(pt)}</p></div></li>`;
-  };
-  const drill = (t) => `<section class="drill" data-drill><div class="drill-head"><h4>Practice now</h4><button type="button" class="text-btn" data-drill-hide aria-expanded="true" aria-controls="drill-${t.id}" hidden>Hide exercise</button></div><div class="drill-body" id="drill-${t.id}"><p class="drill-about">Three questions, just for practice. Nothing is saved.</p><ol>${quizzes[t.id].map(question(t)).join('')}</ol>
-<div class="drill-end"><p class="drill-score" role="status"></p><button type="button" class="btn btn-quiet" data-drill-again hidden>Start over</button></div></div></section>`;
   const topic = (t) => `<details class="faq-item topic" id="${t.id}"><summary><span class="topic-n">${topics.indexOf(t) + 1}</span><div><h3>${say(t.title)}</h3><p>${say(t.use)}</p></div>${icon('plus')}</summary>
 <div class="topic-body"><div class="phrases"><h4>Use it today</h4><ul class="examples">${t.phrases.map((p) => row(p)).join('')}</ul></div>
-<h4>How it works</h4><ul class="examples">${t.forms.map((f, i) => row(f, LABELS[i])).join('')}</ul>${t.table ? table(t.table) : ''}<p class="topic-note">${say(t.note)}</p>${drill(t)}${t.lesson ? `<p class="faq-links"><a href="lessons/${t.lesson}.html">${esc(smart(bySlug.get(t.lesson).title))}</a></p>` : ''}</div></details>`;
+<h4>How it works</h4><ul class="examples">${t.forms.map((f, i) => row(f, LABELS[i])).join('')}</ul>${t.table ? table(t.table) : ''}<p class="topic-note">${say(t.note)}</p>${t.lesson ? `<p class="faq-links"><a href="lessons/${t.lesson}.html">${esc(smart(bySlug.get(t.lesson).title))}</a></p>` : ''}</div></details>`;
 
   const body = `<div class="wrap page-top">
 <header class="page-head"><h1>Essential grammar for conversation</h1><p class="lede">A quick reference, not a course. Real phrases first, and just enough explanation to see how they work.</p></header>

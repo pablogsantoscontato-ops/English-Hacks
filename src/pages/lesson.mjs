@@ -1,3 +1,4 @@
+import { drills } from '../../content/drills.mjs';
 import { claimTypes, site } from '../config.mjs';
 import { blocks, esc, inline, smart } from '../lib/markdown.mjs';
 import { categoryTile, english, icon, speakButton, specimen } from '../components/primitives.mjs';
@@ -11,7 +12,22 @@ const SECTIONS = [
 
 const strategic = (l) => l.kind === 'idea';
 
-function content(l) {
+/** Extra questions in the basic grammar lessons */
+function drill(slug, lang) {
+  if (!drills[slug]) return '';
+  const question = ([sentence, options, pt, why], i) => {
+    const turn = [...`${slug}${i}`].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % 3;
+    const mixed = options.map((text, k) => ({ text, right: k === 0 }));
+    const [before, after] = sentence.split('___');
+    return `<li class="drill-q"><p class="drill-line" lang="en" id="drill-${i}">${esc(before)}<span class="gap" data-answer="${esc(options[0])}"><span class="sr-only">blank</span></span>${esc(after)}</p>
+<div class="quiz-opts" role="group" aria-labelledby="drill-${i}">${[...mixed.slice(turn), ...mixed.slice(0, turn)].map((o) => `<button type="button" class="quiz-opt" autocomplete="off" data-correct="${o.right}"><span lang="en">${esc(o.text)}</span>${icon(o.right ? 'check' : 'x')}</button>`).join('')}</div>
+<div class="drill-why" hidden><p class="quiz-verdict"></p><p>${inline(why[lang])}</p><p class="drill-pt" lang="pt-BR">${esc(pt)}</p></div></li>`;
+  };
+  return `<div class="drill" data-drill><h3>Complete the sentences</h3><ol>${drills[slug].map(question).join('')}</ol>
+<div class="drill-end"><p class="drill-score" role="status"></p><button type="button" class="btn btn-quiet" data-drill-again hidden>Start over</button></div></div>`;
+}
+
+function content(l, lang) {
   const soft = strategic(l) ? ['Less useful', 'More useful'] : ['Possible', 'More natural'];
   const mine = (x, side) => english(Boolean(l.translated) && !(side ? x.translated?.[side] : x.translated));
   return {
@@ -26,13 +42,13 @@ function content(l) {
     stick: `<div class="tips">${blocks(l.tips)}</div>`,
     mistakes: blocks(l.mistakes),
     firm: `<p>Not everything here carries the same weight. This is what you can bend and what you can’t.</p><dl class="claims">${l.claims.map((c) => `<div class="claim"><dt><span class="chip chip-${c.type}" title="${esc(claimTypes[c.type].blurb)}">${claimTypes[c.type].label}</span></dt><dd>${inline(c.text)}</dd></div>`).join('')}</dl>`,
-    check: `<div class="quiz" data-quiz><p class="quiz-q" id="quiz-q">${inline(l.quiz.question)}</p><div class="quiz-opts" role="group" aria-labelledby="quiz-q">${l.quiz.options.map((o) => `<button type="button" class="quiz-opt" autocomplete="off" data-correct="${o.correct}"><span${mine(o)}>${inline(o.text)}</span>${icon(o.correct ? 'check' : 'x')}</button>`).join('')}</div><div class="quiz-result" role="status"></div><template><p class="quiz-why">${inline(l.quiz.why)}</p></template><noscript><p>Answer: ${l.quiz.options.filter((o) => o.correct).map((o) => `<span${mine(o)}>${inline(o.text)}</span>`).join('')}</p></noscript></div>`,
+    check: `<div class="quiz" data-quiz><p class="quiz-q" id="quiz-q">${inline(l.quiz.question)}</p><div class="quiz-opts" role="group" aria-labelledby="quiz-q">${l.quiz.options.map((o) => `<button type="button" class="quiz-opt" autocomplete="off" data-correct="${o.correct}"><span${mine(o)}>${inline(o.text)}</span>${icon(o.correct ? 'check' : 'x')}</button>`).join('')}</div><div class="quiz-result" role="status"></div><template><p class="quiz-why">${inline(l.quiz.why)}</p></template><noscript><p>Answer: ${l.quiz.options.filter((o) => o.correct).map((o) => `<span${mine(o)}>${inline(o.text)}</span>`).join('')}</p></noscript></div>${drill(l.slug, lang)}<p class="check-note">Just for practice. Nothing is saved.</p>`,
   };
 }
 
-export function lessonPage(l, { lessons, bySlug, methods }) {
+export function lessonPage(l, { lang = 0, lessons, bySlug, methods }) {
   const cat = categoryOf(l);
-  const c = content(l);
+  const c = content(l, lang);
   const helpful = methods.filter((m) => m.lessons.includes(l.slug)).slice(0, 3);
   if (helpful.length) c.stick += `<p class="lesson-methods">${helpful.length > 1 ? 'Methods that help' : 'A method that helps'} with this: ${helpful.map((m) => `<a href="../methods/${m.slug}.html">${esc(smart(m.title))}</a>`).join(', ')}.</p>`;
   const root = '../';
@@ -56,7 +72,9 @@ ${specimen(l, 'specimen-hero')}
 <div class="wrap lesson-grid">
 <aside class="toc"><nav aria-label="On this page" class="toc-wide"><p class="toc-title">On this page</p>${toc}</nav><details class="toc-narrow"><summary>On this page${icon('chevron-down')}</summary><nav aria-label="On this page, compact">${toc}</nav></details></aside>
 <div class="prose">
-${SECTIONS.slice(0, -1).map(([id, name]) => `<section id="${id}"><h2>${name}</h2>${c[id]}</section>`).join('\n')}
+${SECTIONS.slice(0, -1).map(([id, name]) => (id === 'check'
+  ? `<section id="check"><div class="check-head"><h2>${name}</h2><button type="button" class="text-btn" data-hide-check aria-expanded="true" aria-controls="check-body" hidden>Hide exercise</button></div><div id="check-body">${c[id]}</div></section>`
+  : `<section id="${id}"><h2>${name}</h2>${c[id]}</section>`)).join('\n')}
 <section id="remember" class="remember"><h2>Remember This</h2><p>${inline(l.remember)}</p></section>
 <div class="finish"><button type="button" class="btn btn-primary" data-mark-learned aria-pressed="false">${icon('check')}<span>Mark as learned</span></button><p>Saved in this browser, so you can filter it in the library.</p></div>
 <nav class="steps" aria-label="More in this category">${step(prev, 'prev')}${step(next, 'next')}</nav>
