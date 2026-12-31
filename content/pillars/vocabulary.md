@@ -1,6 +1,6 @@
 ---
 title: Vocabulary
-line: Collect words with their company, not one by one.
+line: Learn words together with the ones that go with them, not one by one.
 methods: vocabulary-chunking, spaced-repetition, active-recall, contextual-learning
 lessons: learn-phrases, collocations, phrasal-verbs
 ---
@@ -11,13 +11,13 @@ The words and expressions you can understand and use: single words, phrasal verb
 
 ## Why it matters
 
-With simple grammar and the right words, people understand you. Without the words, good grammar has nothing to carry. Common words come first, because they appear everywhere.
+With simple grammar and the right words, people understand you. Without the words, good grammar isn't enough to say what you mean. Common words come first, because they appear everywhere.
 
 ## How to develop it
 
 - Learn words from sentences you've read or heard.
 - Save the whole phrase, not just the new word.
-- Review with growing gaps, and try to remember before you look.
+- Review after longer and longer intervals, and try to remember before you look.
 - Use each new phrase about your own life.
 
 ## Activities to try

@@ -3,7 +3,7 @@ title: The three sounds of -ED
 category: pronunciation
 level: Beginner
 summary: Worked has one syllable, not two. The sound before the ending tells you how to say it.
-kind: sound
+kind: fix
 before: work-ed, stopp-ed
 after: workt, stopt
 keywords: past tense, ed, regular verbs, t d id, pronunciation
@@ -20,9 +20,9 @@ The past ending is written one way and pronounced three. In most verbs the E is 
 
 You don't need to analyze voicing while you talk. Your mouth will usually choose between /t/ and /d/ on its own. The decision that matters is this one: **does the verb end in a T or D sound?** If so, add a syllable. If not, don't.
 
-Remember to go by sound, not spelling. `Laugh` ends in an F sound, and `like` ends in a K sound.
+Think of the sound, not the spelling. `Laugh` ends in an F sound, and `like` ends in a K sound.
 ## Why it matters
-This ending is often the only thing that marks the past. *I work there* and *I worked there* tell very different stories. And saying *work-ed* or *stopp-ed* with an extra syllable is one of the habits that most often blurs the speech of Portuguese speakers.
+This ending is often the only thing that marks the past. *I work there* and *I worked there* mean different things. And saying *work-ed* or *stopp-ed* with an extra syllable is a very common mistake for Portuguese speakers, and it makes them harder to understand.
 ## Examples
 - I worked from home yesterday. = Trabalhei de casa ontem.
 - We watched it twice. = Assistimos duas vezes.
@@ -40,17 +40,17 @@ You: I cleaned the apartment, cooked a huge lunch and watched a movie. Then I cr
 Friend: Sounds like you needed it.
 > *Cleaned, cooked, watched, crashed*: one syllable each. *Needed*: two.
 ## Make it stick
-- Let the ending jump to the next word. *Worked in* becomes *work-tin*, and *called us* becomes *call-dus*. It's easier than stopping on the consonant.
+- Join the ending to the next word. *Worked in* becomes *work-tin*, and *called us* becomes *call-dus*. It's easier than stopping on the consonant.
 - Sort ten verbs you use daily into two groups: extra syllable or not.
 - Read a short story in the past aloud, tapping one finger per syllable.
 ## Common mistakes
 - Adding an extra vowel after the ending: *work-tee*, *call-dee*.
-- Dropping the ending completely. The listener then hears the present.
+- Dropping the ending completely. The listener then thinks you're talking about the present.
 - Applying the rule to adjectives such as *naked*, *wicked* and *beloved*, which often keep the extra syllable.
 ## How firm is this
 - rule: Regular verbs ending in a T or D sound add a syllable. The others don't.
 - rule: A handful of adjectives keep a pronounced -ed: *naked, wicked, rugged, sacred*.
-- tendency: Before another consonant, the T or D may nearly disappear: *watched TV* can sound like *watch TV*. Context does the rest.
+- tendency: Before another consonant, the T or D may nearly disappear: *watched TV* can sound like *watch TV*. The context shows it's the past.
 ## Check yourself
 Q: Which verb gets an extra syllable in the past?
 - [ ] laughed
@@ -58,4 +58,4 @@ Q: Which verb gets an extra syllable in the past?
 - [x] invited
 > `Invite` ends in a T sound, so it becomes in-VI-tid.
 ## Remember this
-Only T and D earn an extra syllable. Everything else gets a quick consonant.
+Add a syllable only when the verb ends in a T or D sound. In the other verbs, add just a quick T or D sound.

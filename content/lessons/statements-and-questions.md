@@ -11,7 +11,7 @@ related: verb-to-be, do-and-does, missing-subject
 ---
 
 ## The idea
-A statement goes in this order: **who + verb + the rest**. A question and a negative need a small word, and the verb decides which one:
+A statement goes in this order: **who + verb + the rest**. A question and a negative also need a helper verb, such as *are, do, does, did* or *can*. The table shows which one to use:
 
 | Statement | Question | Negative |
 | You're tired. | Are you tired? | You aren't tired. |
@@ -20,8 +20,8 @@ A statement goes in this order: **who + verb + the rest**. A question and a nega
 | You liked it. | Did you like it? | You didn't like it. |
 | You can swim. | Can you swim? | You can't swim. |
 
-### To ask, swap the helper
-The helper (*are, can, do, does, did*) trades places with the person: *You can swim* becomes *Can you swim?* If the statement has no helper, bring `do`, `does` or `did`.
+### To ask, put the helper first
+The helper (*are, can, do, does, did*) trades places with the person: *You can swim* becomes *Can you swim?* If the statement has no helper, use `do`, `does` or `did`.
 
 To ask for information, put the question word first: *Where do you live? What is your name?*
 ## Why it matters
@@ -46,16 +46,16 @@ Mia: I don't. I live downtown.
 - Practice in threes: *You work. Do you work? You don't work.* Change the verb and repeat.
 - Learn three whole questions by heart: *What's your name? Where are you from? How much is it?*
 ## Common mistakes
-- Mixing the two types, as in *Do you are happy?* or *Are you like coffee?*
+- Using *do* and *be* together, or *are* with other verbs, as in *Do you are happy?* or *Are you like coffee?*
 - Keeping the -s after *does*. It's *Does she work?*, not *Does she works?*
 ## How firm is this
 - rule: A normal statement needs a subject and keeps the order who + verb.
-- informal: Among friends you'll hear *You coming?* with no small word. Learn the full form first.
+- informal: Among friends you'll hear *You coming?* with no helper. Learn the full form first.
 ## Check yourself
 Q: Which question is correct?
 - [ ] Where she lives?
 - [x] Where does she live?
 - [ ] Where does she lives?
-> The question needs *does*. It takes the -s, so *live* stays simple.
+> The question needs *does*. It takes the -s, so *live* has no -s.
 ## Remember this
-Statement: person, then verb. Question: small word, then person. Negative: person, small word with NOT, then verb.
+Statement: person + verb. Question: helper + person + verb. Negative: person + helper with NOT + verb.

@@ -2,7 +2,7 @@
 title: Don't leave out the subject
 category: mistakes
 level: Beginner
-summary: Portuguese can start with the verb. English almost never does, even when it is only the weather.
+summary: Portuguese can start with the verb. English almost never does, not even in sentences about the weather.
 kind: fix
 before: Is raining. Is important to study.
 after: It's raining. It's important to study.
@@ -11,9 +11,9 @@ related: age-and-have, do-and-does, contractions
 ---
 
 ## The idea
-*Está chovendo. É tarde. Tem um problema.* Portuguese drops the subject comfortably, because the verb often tells you who or what it is. English verbs carry very little of that information, so the sentence needs something in the first position.
+*Está chovendo. É tarde. Tem um problema.* Portuguese often leaves out the subject, because the verb often tells you who or what it is. English verbs carry very little of that information, so the sentence needs something in the first position.
 
-When there's no real subject, English puts in a placeholder:
+When there's no real subject, English uses *it* or *there* in its place:
 
 - `It` for weather, time, distance and general comments: *It's cold. It's late. It's far. It's hard to say.*
 - `There` to say that something exists: *There's a problem. There are two options.*
@@ -24,9 +24,9 @@ When there's no real subject, English puts in a placeholder:
 | Faz tempo. | It's been a while. |
 | Parece bom. | It looks good. |
 
-Notice the second line. For existence, `ter` becomes `there is`, never *have*.
+Notice the second line. When `ter` means that something exists, it becomes `there is`, never *have*.
 ## Why it matters
-*Is good* may be the most recognizable Portuguese and Spanish pattern in English. It's tiny, it repeats in every conversation and it's fully fixable. One extra sound, *it's* rather than *is*, and hundreds of sentences are correct.
+Saying *Is good* instead of *It's good* is a very common mistake for people who speak Portuguese or Spanish. It appears in every conversation, but it's easy to fix: say *it's* instead of *is*.
 ## Examples
 - It's getting cold. = Está esfriando.
 - It takes about an hour. = Leva mais ou menos uma hora.
@@ -34,10 +34,10 @@ Notice the second line. For existence, `ter` becomes `there is`, never *have*.
 - Is it far from here? = É longe daqui?
 - There were a lot of people. = Tinha muita gente.
 ## Right and wrong
-- Have a pharmacy near here? | Is there a pharmacy near here? | Existence uses *there is*.
-- Is a good idea. | It's a good idea. | The subject can't be empty.
+- Have a pharmacy near here? | Is there a pharmacy near here? | To say that something exists, use *there is*.
+- Is a good idea. | It's a good idea. | The sentence needs a subject. Here it's *it*.
 - My brother he lives in Texas. | My brother lives in Texas. | One subject is enough.
-- I like very much. | I like it very much. | Objects can go missing too. *Like* needs one.
+- I like very much. | I like it very much. | After *like*, say what you like. Here it's *it*.
 ## In real life
 @ Calling a hotel
 You: Hi, is there a room available for tonight?
@@ -46,9 +46,9 @@ You: Great. Is it quiet?
 Clerk: It is. It faces the garden.
 > *There* introduces the room. From then on, `it` refers to it.
 ## Make it stick
-- Make `it's` one unit. Say *itsgood, itslate, itstrue* until the T and S come without effort.
-- Whenever you think *tem* or *tinha* for existence, switch to `there's` or `there was`.
-- Check your last five text messages in English. Does each verb have someone in front of it?
+- Practice `it's` joined to the next word: *itsgood, itslate, itstrue*. Repeat until it's easy.
+- Whenever you think *tem* or *tinha* to say that something exists, use `there's` or `there was`.
+- Check your last five text messages in English. Does each verb have a subject before it?
 ## Common mistakes
 - Saying *It has a problem* for *Tem um problema*. That means a specific thing has a defect.
 - Forgetting to invert in questions: *Is there...?* and *Is it...?*
@@ -63,4 +63,4 @@ Q: How do you ask "Tem um banheiro aqui?"
 - [x] Is there a bathroom here?
 > You're asking if something exists, so use `is there`.
 ## Remember this
-Put something in front of the verb. If nobody is there, use it or there.
+Always put a subject before the verb. If there isn't one, use it or there.

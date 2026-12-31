@@ -1,8 +1,8 @@
 ---
-title: IN, ON and AT without the headache
+title: IN, ON and AT made simple
 category: mistakes
 level: Beginner
-summary: Three small words, one zoom lens. Go from wide to narrow and most choices make themselves.
+summary: Use IN for something large, ON for a day or a surface and AT for an exact point. This works in most cases.
 kind: fix
 before: See you in Monday at the morning.
 after: See you on Monday morning.
@@ -11,14 +11,14 @@ related: gerunds-and-infinitives, learn-phrases, missing-subject
 ---
 
 ## The idea
-Portuguese handles most of this with `em`: *em maio, na segunda, no trabalho*. English divides the space. Picture a camera zooming in.
+Portuguese handles most of this with `em`: *em maio, na segunda, no trabalho*. English uses three words. Think of a camera getting closer: first the whole area, then a part of it, then an exact point.
 
 | | Time | Place |
 | in (wide, inside) | in 2024, in May, in the morning | in Brazil, in the kitchen, in a car |
 | on (a day, a surface) | on Monday, on May 5th | on the table, on the wall, on Main Street |
 | at (a point) | at 7:30, at noon, at night | at the door, at work, at 25 Main Street |
 
-`In` surrounds you, `on` touches a surface or a specific day, and `at` marks a point on a map or a clock.
+Use `in` when something is inside a place or a period, `on` for a surface or a specific day, and `at` for an exact place or time.
 
 ### Fixed phrases to learn whole
 - *at home, at work, at school*
@@ -27,7 +27,7 @@ Portuguese handles most of this with `em`: *em maio, na segunda, no trabalho*. E
 
 Why *in a car* but *on a bus*? A useful image: if you can stand and walk around, it's usually `on`. If you just sit inside, it's `in`.
 ## Why it matters
-The wrong preposition seldom ruins a message, but these three appear in nearly every sentence about where and when. Getting the main cases right removes a constant background noise from your English.
+The wrong preposition seldom ruins a message, but these three appear in nearly every sentence about where and when. If you learn the main cases, you avoid many small mistakes.
 ## Examples
 - The meeting is on Tuesday at three. = A reunião é na terça às três.
 - I was born in 1998. = Nasci em 1998.
@@ -45,18 +45,18 @@ Bruna: I'm on the bus. I'll be there in ten minutes.
 Kai: Okay, we're at the corner of 5th and Pine.
 Bruna: Is it in a building?
 Kai: Yeah, on the third floor.
-> *On* the bus, *in* ten minutes, *at* the corner, *in* a building, *on* a floor. The camera keeps zooming.
+> *On* the bus, *in* ten minutes, *at* the corner, *in* a building, *on* a floor. Each place or time uses its own preposition.
 ## Make it stick
-- Learn times as blocks: `on Monday`, `in the morning`, `at night`. Combine them: `on Monday morning`.
+- Learn whole phrases for time: `on Monday`, `in the morning`, `at night`. Combine them: `on Monday morning`.
 - Describe where you are, three ways: *I'm in Salvador, on Seventh Street, at a café.*
-- Note exceptions in a sentence when you meet them. Don't hunt for them.
+- Note exceptions in a sentence when you meet them. You don't need to study a list of them.
 ## Common mistakes
 - Saying *in Monday* because it's *na segunda*. Days take `on`.
 - Saying *at the morning*. It's *in the morning*, but *at night*.
 - Reading `in an hour` as during an hour. It means one hour from now.
 ## How firm is this
 - rule: Clock times take *at*, days and dates take *on*, months and years take *in*.
-- tendency: The zoom idea works for most places, but transport and fixed phrases follow habit.
+- tendency: The camera idea works for most places, but with transport and fixed phrases you have to learn each one.
 - preference: Americans say *on the weekend* and *in the hospital*. British speakers say *at the weekend* and *in hospital*.
 - context: *At the hospital* says where someone is. *In the hospital* usually means they're a patient.
 ## Check yourself
@@ -66,4 +66,4 @@ Q: My flight leaves ___ Friday ___ 6 a.m.
 - [ ] at / in
 > A day takes `on` and a clock time takes `at`.
 ## Remember this
-Zoom in: IN for the wide, ON for the day or the surface, AT for the exact point.
+Use IN for something large, ON for a day or a surface, and AT for an exact point.

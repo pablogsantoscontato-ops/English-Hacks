@@ -10,18 +10,18 @@ const option = (value, label, checked, tile) =>
 export function methodsPage({ methods, methodBySlug }) {
   const count = (id) => methods.filter((m) => m.skills.some((s) => s.id === id)).length;
   const body = `<div class="wrap page-top">
-<header class="page-head"><h1>Methods &amp; Techniques</h1><p class="lede">How you study matters as much as how long you study. Rereading a list feels productive and fades by Friday. Ten minutes with a good method can stay for months.</p><p class="page-intro">Here are ${methods.length} methods explained in plain English. Each one tells you what it is, why it works and how to try it today. Start with one, use it for two weeks, then add another. Not sure what to work on? See <a href="pillars.html">the pillars of English learning</a>.</p><p class="page-new"><a href="index.html#where">New here? See where to start.</a></p></header>
+<header class="page-head"><h1>Methods &amp; Techniques</h1><p class="lede">How you study matters as much as how long you study. If you only reread a list, you tend to forget it within days. Ten minutes with a good method can help you remember for much longer.</p><p class="page-intro">Here are ${methods.length} methods explained in plain English. Each one tells you what it is, why it works and how to try it today. Start with one, use it for two weeks, then add another. Not sure what to work on? See <a href="pillars.html">the pillars of English learning</a>.</p><p class="page-new"><a href="index.html#where">New here? See where to start.</a></p></header>
 <form class="library" id="methods" role="search" aria-label="Methods">
 <div class="library-bar"><div class="field">${icon('search')}<label class="sr-only" for="met-q">Search methods</label><input id="met-q" name="q" type="search" placeholder="Search methods" autocomplete="off" spellcheck="false"></div></div>
 <div class="library-filters"><fieldset class="filter filter-category"><legend>What do you want to improve?</legend><div class="filter-list">${option('', 'All methods', true, `<span class="tile tile-all">${icon('list')}</span>`)}${skills.map((s) => option(s.id, `${esc(s.name)} <span class="filter-count">${count(s.id)}</span>`, false, categoryTile(s))).join('')}</div></fieldset></div>
 <div class="library-results">
 <div class="results-bar"><p id="met-count" role="status">${methods.length} methods</p><button type="button" class="text-btn" id="met-clear" disabled>Clear filters</button></div>
 <div class="card-grid" id="met-grid">${methods.map((m) => methodCard(m, '', { heading: 'h2' })).join('')}</div>
-<div class="empty" id="met-empty" hidden><h2>No methods match that</h2><p>Try a shorter word, such as “listen” or “words”, or remove the filter.</p><button type="button" class="btn btn-primary" data-clear-methods>Show all methods</button></div>
+<div class="empty" id="met-empty" hidden><h2>No methods found</h2><p>Try a shorter word, such as “listen” or “words”, or remove the filter.</p><button type="button" class="btn btn-primary" data-clear-methods>Show all methods</button></div>
 </div>
 </form></div>
 <section class="section section-tint"><div class="wrap">
-<div class="section-head"><h2>Not sure which one to choose?</h2><p>Start from the problem that sounds most like you.</p></div>
+<div class="section-head"><h2>Not sure which one to choose?</h2><p>Choose the problem you have most often.</p></div>
 <ul class="cat-index">${methodProblems.map((p) => `<li><a href="methods/${p.method}.html">${categoryTile(methodBySlug.get(p.method).skills[0])}<span class="cat-text"><span class="cat-name">${esc(p.problem)}</span><span class="cat-blurb">Try ${esc(smart(methodBySlug.get(p.method).title))}</span></span></a></li>`).join('')}</ul>
 </div></section>`;
   return {
@@ -57,7 +57,7 @@ export function methodPage(m, { methods, bySlug, pillars }) {
 <div class="wrap lesson-grid">
 <aside class="toc"><nav aria-label="On this page" class="toc-wide"><p class="toc-title">On this page</p>${toc}</nav><details class="toc-narrow"><summary>On this page${icon('chevron-down')}</summary><nav aria-label="On this page, compact">${toc}</nav></details></aside>
 <div class="prose">
-${m.sections.map((s) => `<section id="${s.id}"><h2>${s.name}</h2>${s.id === 'example' ? `<div class="scene">${blocks(s.text)}</div>` : blocks(s.text)}${s.id === 'why' && supports.length ? `<p class="lesson-methods">Supports: ${supports.map((p) => `<a href="${root}pillars.html#${p.id}">${esc(p.title)}</a>`).join(', ')}.</p>` : ''}</section>`).join('\n')}
+${m.sections.map((s) => `<section id="${s.id}"><h2>${s.name}</h2>${s.id === 'example' ? `<div class="scene">${blocks(s.text)}</div>` : blocks(s.text)}${s.id === 'why' && supports.length ? `<p class="lesson-methods">Good for: ${supports.map((p) => `<a href="${root}pillars.html#${p.id}">${esc(p.title)}</a>`).join(', ')}.</p>` : ''}</section>`).join('\n')}
 ${m.study ? research(m.study) : ''}
 <nav class="steps" aria-label="More methods">${step(methods[at - 1], 'prev')}${step(methods[at + 1], 'next')}</nav>
 </div></div>

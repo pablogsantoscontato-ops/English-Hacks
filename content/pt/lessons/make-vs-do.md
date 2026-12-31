@@ -1,12 +1,12 @@
 ---
 title: MAKE ou DO?
-summary: Os dois são "fazer". Um puxa para o resultado e o outro para a atividade, e o resto é parceria.
+summary: Os dois são "fazer". Use *make* quando você cria algo e *do* para tarefas. Algumas combinações você precisa aprender.
 ---
 
 ## The idea
-O português tem um verbo, "fazer". O inglês tem dois, e uma orientação que resolve boa parte dos casos:
-- `Make` puxa para um **resultado**. No fim existe algo que não existia: um bolo, um barulho, um plano, um erro.
-- `Do` puxa para uma **atividade** ou tarefa. O foco é executar: a louça, a lição, exercício, um favor.
+O português tem um verbo, "fazer". O inglês tem dois, e esta ideia resolve boa parte dos casos:
+- Use `make` para um **resultado**. No fim existe algo que não existia: um bolo, um barulho, um plano, um erro.
+- Use `do` para uma **atividade** ou tarefa, algo que você executa: a louça, a lição, exercício, um favor.
 
 | Make | Do |
 | a decision, a choice | your homework, your job |
@@ -18,14 +18,14 @@ O português tem um verbo, "fazer". O inglês tem dois, e uma orientação que r
 
 `Do` também serve para coisas vagas: *do something, do nothing, What are you doing?*
 
-E às vezes "fazer" não é nenhum dos dois. Você diz *take a picture*, *ask a question*, *take a test*, *have a party*, *go shopping*.
+E às vezes "fazer" é outro verbo em inglês. Você diz *take a picture*, *ask a question*, *take a test*, *have a party*, *go shopping*.
 
 ## Why it matters
-Essas parcerias aparecem em quase todo assunto do dia, das tarefas de casa ao trabalho. As pessoas entendem *I did a mistake*, mas o par certo faz a frase desaparecer, e é isso que você quer. A atenção fica no que você está dizendo.
+Essas combinações aparecem em quase todo assunto do dia, das tarefas de casa ao trabalho. As pessoas entendem *I did a mistake*, mas notam o erro. Com o verbo certo, elas prestam atenção só no que você está dizendo.
 
 ## Pairs
-- Perguntas a gente *ask*.
-- Um erro é um resultado.
+- Com *question*, use *ask*.
+- Um erro é um resultado, então use *make*.
 - Cursos, aulas e provas vão com *take*.
 - *Throw a party* também funciona.
 
@@ -39,19 +39,19 @@ Essas parcerias aparecem em quase todo assunto do dia, das tarefas de casa ao tr
 - Na dúvida, pergunte: há uma coisa nova no final? Se sim, tente `make`.
 
 ## Common mistakes
-- Tratar a orientação como lei. Você `do` a drawing ou `make` one, e `make the bed` não cria cama nenhuma.
+- Achar que a ideia sempre funciona. Você pode dizer `do a drawing` ou `make a drawing`, e `make the bed` é arrumar a cama, não construir uma.
 - Traduzir "fazer aniversário" ao pé da letra. É *My birthday is today* ou *I'm turning thirty*.
 - Dizer *make sport*. No inglês americano é *play sports*, *work out* ou *exercise*.
 
 ## Claims
-- Resultado contra atividade explica muitos pares, mas não todos.
-- Pares fixos, como *make a mistake* e *do the dishes*, não trocam.
+- *Make* para resultados e *do* para tarefas explica muitas combinações, mas não todas.
+- Em frases fixas, como *make a mistake* e *do the dishes*, você não pode trocar o verbo.
 - Americanos dizem *make a decision*. *Take a decision* é principalmente britânico.
 - *Let's do lunch* e *I'll do the salmon* são usos informais para planos e pedidos.
 
 ## Quiz
 Q: Qual está correta?
-> O compromisso passa a existir depois que você marca, e o par é fixo.
+> A frase certa é sempre *make an appointment*.
 
 ## Remember
-*Make* cria, *do* executa. Quando a ideia falhar, vale a parceria, então aprenda as duas palavras juntas.
+Use *make* para criar algo e *do* para tarefas. Para as exceções, aprenda o verbo e o substantivo juntos.

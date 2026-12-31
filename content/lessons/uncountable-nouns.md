@@ -2,7 +2,7 @@
 title: Why there are no informations in English
 category: mistakes
 level: Intermediate
-summary: Advice, furniture, homework, news. English treats some things as a mass, even when you could count them.
+summary: Advice, furniture, homework, news. In English, some nouns can't be counted, even when they can in Portuguese.
 kind: fix
 before: She gave me some good advices.
 after: She gave me some good advice.
@@ -11,7 +11,7 @@ related: some-any-no, collocations, prepositions-in-on-at
 ---
 
 ## The idea
-You'd never say *três arrozes* at dinner. Rice is a mass, and if you need to count, you use a unit: three bags, two cups. English does the same with several nouns that Portuguese counts happily.
+You'd never say *três arrozes* at dinner. You don't count rice itself. You count the bags or the cups: three bags, two cups. English does the same with several nouns that you can count in Portuguese.
 
 | Not countable in English | How to count it |
 | information | a piece of information, some information |
@@ -23,11 +23,11 @@ You'd never say *três arrozes* at dinner. Rice is a mass, and if you need to co
 | news | a piece of news, some news |
 | research | a study |
 
-Three consequences follow. There's **no plural s**, **no a or an**, and the verb is **singular**: *The information is wrong. The news was good.*
+So remember three things. There's **no plural s**, **no a or an**, and the verb is **singular**: *The information is wrong. The news was good.*
 
 The opposite case is `people`. It looks singular, but it's plural: *People are waiting.*
 ## Why it matters
-These are professional words. *Informations, feedbacks* and *equipments* show up in emails, reports and interviews, where a small slip gets more attention than it would at a party.
+You use these words a lot at work. *Informations, feedbacks* and *equipments* show up in emails, reports and interviews, where people notice small mistakes more.
 ## Examples
 - Can I give you some advice? = Posso te dar um conselho?
 - I need more information. = Preciso de mais informações.
@@ -47,9 +47,9 @@ Lee: Great. Is there much work left?
 Marina: Not much. A few details.
 > *Much* goes with the uncountable `work`. *A few* goes with `details`, which you can count.
 ## Make it stick
-- Imagine these words as **water**. You have some, a lot or a little. To count, you need a glass.
+- Think of these words like **water**. You don't say *three waters* for what's in a bottle. You say *some water* or *three glasses of water*.
 - Learn the counting word along with the noun: `a piece of advice`.
-- Pair them with their quantity words: `much` and `a little` for water words, `many` and `a few` for countable ones.
+- Learn the quantity words too: `much` and `a little` for what you can't count, `many` and `a few` for what you can.
 ## Common mistakes
 - Saying *a work* for *um trabalho*. Say *a job* or *some work*. *A work* is used for art, as in *a work of art*.
 - Using `much` in positive sentences: *I have much work*. In conversation, say *a lot of work*.
@@ -62,6 +62,6 @@ Marina: Not much. A few details.
 Q: Which sentence is correct?
 - [ ] The new equipments are expensive.
 - [x] The new equipment is expensive.
-> `Equipment` is a mass: no plural s and a singular verb.
+> `Equipment` is uncountable: it has no plural s, and the verb is singular.
 ## Remember this
-Treat information, advice and news like water. Some, not many. A piece, not one.
+Information, advice and news have no plural. Say some information, not many informations. To count, say a piece of information.

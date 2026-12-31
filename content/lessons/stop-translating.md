@@ -11,17 +11,17 @@ related: understanding-beats-translating, narrate-your-day, learn-phrases
 ---
 
 ## The idea
-When you hear *dog*, do you see an animal, or do you see the word *cachorro*? If it's the word, your brain is taking a detour: English, Portuguese, meaning. Speaking doubles it, because you also build a sentence in one language and rebuild it in another.
+When you hear *dog*, do you see an animal, or do you see the word *cachorro*? If it's the word, your brain goes through an extra step: English, Portuguese, meaning. When you speak, it takes even longer, because you build the sentence in Portuguese and then translate it.
 
-Translating isn't a character flaw. It's what brains do with new languages, and your first language never fully switches off. The goal is not to forbid it. The goal is to need it less, because the direct path has become faster.
+Translating isn't a mistake. It's normal when you learn a new language, and your first language is always there. You don't need to forbid it. The goal is to translate less and less, until you understand English directly.
 
-Direct paths come from meeting a word many times **in situations**, not next to its translation. You know *okay*, *play* and *delete* without translating, because you met them on screens while doing something.
+You learn to understand a word directly when you see it many times **in situations**, not next to its translation. You know *okay*, *play* and *delete* without translating, because you met them on screens while doing something.
 
-### How to build direct paths
-- Attach new words to images, actions and feelings. Learn `spill` while remembering a glass going over.
+### How to connect words to their meaning
+- Attach new words to images, actions and feelings. Learn `spill` while picturing a glass falling over and the water coming out.
 - Use simple English to explain English. *Exhausted: very, very tired.*
 - Work with material that is easy enough to follow without stopping. Hard material forces you to translate.
-- Learn complete phrases, so there's nothing to assemble.
+- Learn complete phrases, so you don't have to build them word by word.
 ## Why it matters
 Conversation leaves you little time. In a relaxed chat, people tend to reply within a fraction of a second. There's no room to build a sentence in Portuguese, convert it, check it and say it. When the words are already linked to meaning, you have attention left for the person in front of you.
 ## Examples
@@ -31,30 +31,30 @@ Conversation leaves you little time. In a relaxed chat, people tend to reply wit
 - That makes sense. = Faz sentido.
 - Never mind. = Deixa pra lá.
 ## Right and wrong
-- I'm with hunger. | I'm hungry. | Built word by word from *estou com fome*.
-- I have 30 years. | I'm 30. | Built from *tenho 30 anos*.
-- It depends of the day. | It depends on the day. | Built from *depende de*.
+- I'm with hunger. | I'm hungry. | This is a word-by-word translation of *estou com fome*.
+- I have 30 years. | I'm 30. | This is a translation of *tenho 30 anos*.
+- It depends of the day. | It depends on the day. | This is a translation of *depende de*.
 ## In real life
 @ Someone asks you a simple question
 Coworker: Did you catch the game last night?
 You: No, I fell asleep on the couch. Who won?
 > If you translate `catch`, you'll picture hands and a ball. If you know *catch the game* as one unit, it simply means watch it, and you can answer right away.
 ## Make it stick
-- Label moments, not objects. While you pour coffee, think *I'm pouring coffee*.
+- Describe what you're doing, not only objects. While you pour coffee, think *I'm pouring coffee*.
 - For one week, look up new words in an English learner's dictionary first. Use Portuguese only if you're still lost.
-- Give yourself a two-minute no-Portuguese window each day. Short and daily works better than long and heroic.
+- Spend two minutes a day thinking only in English. A little every day works better than a lot once in a while.
 ## Common mistakes
-- Feeling guilty about translating. A quick translation to unlock an abstract word is efficient. The problem is living there.
-- Practicing only with word lists that pair English and Portuguese. That trains the detour.
+- Feeling guilty about translating. A quick translation to understand an abstract word is fine. The problem is translating every sentence.
+- Practicing only with word lists that pair English and Portuguese. That way, you practice translating.
 - Trying to have complex thoughts in English on day one. Start with what you can see.
 ## How firm is this
-- research: Studies of bilingual people suggest both languages stay active to some degree. The aim is a faster direct route, not an empty head.
-- advice: Pictures, situations and simple English definitions are good ways to build that route.
+- research: Studies of bilingual people suggest both languages stay active to some degree. The goal is to understand English directly more often, not to erase Portuguese.
+- advice: Pictures, situations and simple English definitions are good ways to connect words to their meaning.
 - context: Translation is still useful for precise checking, such as a contract, a medical form or an abstract word.
 ## Check yourself
-Q: You meet the word "whisper" in a story. Which habit builds a direct path?
+Q: You meet the word "whisper" in a story. Which habit helps you understand it without translating?
 - [ ] Write "whisper = sussurrar" ten times.
 - [x] Whisper something out loud while thinking the word.
-> The action ties the sound to the meaning, with nothing in between.
+> The action connects the word to its meaning, without going through Portuguese.
 ## Remember this
-Connect English to things, actions and feelings. Every direct connection is one less translation.
+Connect English to things, actions and feelings. That way, you need to translate less.

@@ -14,7 +14,7 @@ Ver vídeos em inglês com a legenda também em inglês, não em português.
 Você recebe três pistas ao mesmo tempo: a imagem, o som e a palavra escrita. Quando a fala é rápida demais, a legenda mostra onde uma palavra termina e a outra começa.
 
 ## why
-Você aproveita conteúdo real antes do que conseguiria sem ajuda. As palavras novas chegam com pronúncia, escrita e contexto juntos.
+Você aproveita conteúdo real antes do que conseguiria sem ajuda. Você aprende a pronúncia, a escrita e o uso de uma palavra nova ao mesmo tempo.
 
 ## practice
 1. Escolha algo que você veria de qualquer jeito, de 10 a 20 minutos.

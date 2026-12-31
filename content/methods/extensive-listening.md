@@ -15,7 +15,7 @@ study_finding: Over 13 weeks, students who read while listening to graded reader
 
 ## What is it?
 
-Listening for quantity. You choose audio that's easy for you and hear a lot of it, for pleasure, with no exercises.
+It means listening to a lot of English. You choose audio that's easy for you and hear a lot of it, for pleasure, with no exercises.
 
 ## How does it work?
 
@@ -23,7 +23,7 @@ The same common words come back again and again, in different voices. Each time 
 
 ## Why use it?
 
-Knowing a word and catching it in real speech are different skills. Hours of easy listening help close that gap, and you can do it while walking or commuting.
+Knowing a word and recognizing it in real speech are different skills. Many hours of easy listening help you recognize words in real speech, and you can do it while walking or commuting.
 
 ## How to practice?
 
@@ -35,4 +35,4 @@ Knowing a word and catching it in real speech are different skills. Hours of eas
 
 ## Example
 
-You listen to a graded audiobook on the bus every morning, following the text on your phone. In the second week you notice that *I used to live there* no longer sounds like one long noise. You catch every word.
+You listen to a graded audiobook on the bus every morning, following the text on your phone. In the second week you notice that *I used to live there* no longer sounds like one long word. You can hear each word.

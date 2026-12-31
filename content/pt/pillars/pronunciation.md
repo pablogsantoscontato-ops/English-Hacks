@@ -1,18 +1,18 @@
 ---
 title: Pronúncia
-line: Seja fácil de entender e ouça mais do que os outros dizem.
+line: Fale de um jeito fácil de entender e entenda melhor os outros.
 ---
 
 ## what
 Os sons, as sílabas fortes e o ritmo do inglês. A meta é ser claro, não perder o sotaque. Todo mundo tem um.
 
 ## why
-Sílabas fortes e terminações claras poupam você de repetir. Funciona no outro sentido também: quando sabe que `want to` vira *wanna*, você começa a ouvir.
+Sílabas fortes e terminações claras evitam que você precise repetir o que disse. Também ajuda a ouvir: quando sabe que `want to` muitas vezes soa como *wanna*, você começa a reconhecer isso na fala dos outros.
 
 ## how
-- Comece pelo ritmo: palavras fortes longas e claras, palavras pequenas curtas.
+- Comece pelo ritmo: diga as palavras fortes de forma longa e clara, e as pequenas de forma rápida.
 - Trabalhe em um som ou padrão de cada vez.
-- Treine o ouvido junto com a boca.
+- Treine ouvir os sons, além de dizê-los.
 - Grave-se e compare.
 
 ## try

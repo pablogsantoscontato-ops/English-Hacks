@@ -11,7 +11,7 @@ related: phrasal-verbs, context-over-translation, textbook-english
 ---
 
 ## The idea
-Forget the search for one translation of `get`. There isn't one. What the meanings share is a sense of **change**: you didn't have it, and now you do. You weren't there, and now you are. You weren't tired, and now you are.
+`Get` doesn't have one translation. Most of its meanings share the idea of **change**: you didn't have it, and now you do. You weren't there, and now you are. You weren't tired, and now you are.
 
 What follows `get` tells you what kind of change it is:
 
@@ -23,9 +23,9 @@ What follows `get` tells you what kind of change it is:
 | a past participle | something happens to you | He got fired. |
 | a person + to + verb | persuade | I got him to help. |
 
-Two place details: with `home`, `here` and `there` you don't use `to`. With other places you do: *get to work*, *get to the airport*.
+With places, notice two things: with `home`, `here` and `there` you don't use `to`. With other places you do: *get to work*, *get to the airport*.
 ## Why it matters
-`Get` is among the most common verbs in spoken English. People often prefer it to `receive`, `become`, `arrive` or `obtain`, which sound more formal. If you avoid it, you can still be understood, but you'll sound like an email.
+`Get` is among the most common verbs in spoken English. People often prefer it to `receive`, `become`, `arrive` or `obtain`, which sound more formal. If you avoid it, you can still be understood, but you'll sound more formal than the people around you.
 ## Examples
 - I'll get the door. = Eu abro a porta. / Deixa que eu atendo.
 - Did you get my text? = Você recebeu minha mensagem?
@@ -42,15 +42,15 @@ Noah: Did you get home okay?
 Lia: Just got here. I got caught in the rain.
 Noah: Ugh. Get some rest!
 Lia: Will do. I'm getting a cold, I think.
-> Arrive, arrive, experience, obtain, develop. One verb, five jobs, no confusion.
+> Here *get* means, in order: arrive, arrive, be caught by the rain, rest and start to have (a cold).
 ## Make it stick
 - When you hear `get`, look at the next word. Thing, place or adjective?
-- Practice the *becoming* family as a set: *get tired, get ready, get better, get married, get used to it*.
+- Practice together the phrases where *get* means *become*: *get tired, get ready, get better, get married, get used to it*.
 - For one day, replace `receive`, `arrive` and `become` with `get` whenever you can.
 ## Common mistakes
 - Saying *get married with*. It's *get married to* someone.
 - Mixing up `I got to go` (I had the chance to go) and `I gotta go` (I need to leave). The situation decides.
-- Using it everywhere in formal writing. *We obtained the results* suits a report better.
+- Using it everywhere in formal writing. In a report, *We obtained the results* is better.
 ## How firm is this
 - preference: Americans use *gotten* for the participle in most senses: *It's gotten worse*. British speakers normally say *got*.
 - tendency: In conversation, *get* replaces more formal verbs such as *receive* and *become*.

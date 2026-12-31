@@ -8,13 +8,13 @@ study_finding: Durante 13 semanas, estudantes que leram e ouviram ao mesmo tempo
 ---
 
 ## what
-Ouvir pela quantidade. Você escolhe um áudio fácil para o seu nível e ouve bastante, por prazer, sem exercícios.
+É ouvir muito inglês. Você escolhe um áudio fácil para o seu nível e ouve bastante, por prazer, sem exercícios.
 
 ## how
 As mesmas palavras comuns voltam muitas vezes, em vozes diferentes. A cada vez você as reconhece um pouco mais rápido. Como o conteúdo é fácil, sua atenção fica na história e o ouvido se acostuma à velocidade natural.
 
 ## why
-Conhecer uma palavra e pegá-la na fala real são habilidades diferentes. Horas de escuta fácil diminuem essa distância, e dá para fazer andando ou no caminho do trabalho.
+Conhecer uma palavra e reconhecê-la na fala real são habilidades diferentes. Muitas horas de escuta fácil ajudam a reconhecer as palavras, e dá para fazer andando ou no caminho do trabalho.
 
 ## practice
 1. Escolha um áudio que você entenda sem esforço, como um podcast para estudantes ou um audiolivro do seu nível.
@@ -24,4 +24,4 @@ Conhecer uma palavra e pegá-la na fala real são habilidades diferentes. Horas 
 5. Passe para algo mais difícil quando começar a ficar entediado.
 
 ## example
-Você ouve um audiolivro adaptado no ônibus toda manhã, seguindo o texto no celular. Na segunda semana percebe que *I used to live there* não soa mais como um barulho comprido. Você pega cada palavra.
+Você ouve um audiolivro adaptado no ônibus toda manhã, seguindo o texto no celular. Na segunda semana percebe que *I used to live there* não soa mais como uma palavra só, muito comprida. Você ouve cada palavra.

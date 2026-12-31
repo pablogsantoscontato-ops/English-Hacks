@@ -5,18 +5,18 @@ import { categoryTile, icon, mark, specimen } from '../components/primitives.mjs
 
 const ESSENTIALS = [
   ['Understand messages first.', 'Listen to and read things you can mostly follow.', 'lessons/comprehensible-input.html'],
-  ['Learn phrases, not single words.', 'The grammar and the preposition come along.', 'lessons/learn-phrases.html'],
-  ['Go from the idea to English.', 'Use translation as support, not as the road.', 'lessons/stop-translating.html'],
-  ['Listen for the rhythm.', 'English stretches strong words and squeezes the rest.', 'lessons/sentence-stress.html'],
+  ['Learn phrases, not single words.', 'You learn the grammar and the preposition at the same time.', 'lessons/learn-phrases.html'],
+  ['Go from the idea to English.', 'Translate only when you get stuck, not every sentence.', 'lessons/stop-translating.html'],
+  ['Listen for the rhythm.', 'Important words are said slowly and clearly. Small words are said fast and weakly.', 'lessons/sentence-stress.html'],
   ['Speak before you feel ready.', 'A little every day, even alone.', 'lessons/stop-freezing.html'],
-  ['Test yourself, wait, test again.', 'Rereading only makes things look familiar.', 'lessons/spaced-review.html'],
-  ['Come back tomorrow.', 'Short and daily beats long and rare.', 'lessons/consistency.html'],
+  ['Test yourself, wait, test again.', 'Rereading makes things look familiar, but it doesn’t help you remember much.', 'lessons/spaced-review.html'],
+  ['Come back tomorrow.', 'A little every day works better than a lot once in a while.', 'lessons/consistency.html'],
 ];
 
 const WEEK = [
   ['Monday to Friday', '15 minutes of listening or reading and 10 of review.'],
-  ['Tuesday and Thursday', 'Trade the review for speaking.'],
-  ['Saturday', 'One focused lesson, then five sentences of your own with it.'],
+  ['Tuesday and Thursday', 'Replace the review with ten minutes of speaking.'],
+  ['Saturday', 'One lesson, then five sentences of your own using what you learned.'],
   ['Sunday', 'A movie or an episode, just for fun.'],
 ];
 
@@ -24,15 +24,15 @@ const WEEK = [
 const MUST = [
   ['Listening you can follow', 'Every day, even for ten minutes.', 'methods/comprehensible-input.html'],
   ['Something easy to read', 'You see the same words again and again.', 'methods/extensive-reading.html'],
-  ['Review with days in between', 'Anki or any flashcard app does it for you.', 'lessons/spaced-review.html'],
+  ['Review with days in between', 'Anki or any flashcard app schedules the reviews for you.', 'lessons/spaced-review.html'],
   ['Your own voice', 'Out loud, even with nobody around.', 'methods/self-talk.html'],
   ['Someone to talk to', 'Once a week, if you can.', 'methods/conversation-practice.html'],
 ];
 
 /** What feels like studying, and what moves you forward */
 const MOVES = [
-  ['Rereading your notes', 'Closing them and trying to remember'],
-  ['Collecting rare words', 'Learning the most common ones inside phrases'],
+  ['Rereading your notes', 'Closing the notes and trying to remember'],
+  ['Collecting rare words', 'Learning the most common words inside phrases'],
   ['Listening to what you can’t follow', 'Listening to what you mostly understand'],
   ['Changing apps every week', 'Keeping one simple routine for months'],
   ['Waiting until you feel ready', 'Speaking now and fixing one mistake at a time'],
@@ -41,11 +41,11 @@ const MOVES = [
 /** Chosen by the size of the evidence each method page already cites */
 const STRONGEST = [
   ['spaced-repetition', '48 experiments: a medium-to-large effect on memory.'],
-  ['retrieval-practice', 'A week later, people who recalled a text remembered far more than people who reread it.'],
+  ['retrieval-practice', 'A week later, people who tried to write a text from memory remembered far more than people who reread it.'],
   ['captioned-video', '18 studies: a large effect on listening and vocabulary.'],
   ['extensive-reading', '34 studies: people who read a lot improved more in reading.'],
-  ['pronunciation-training', '86 reports: a large effect overall, stronger with feedback.'],
-  ['many-voices', '32 studies: it trains your ear, and the improvement lasts.'],
+  ['pronunciation-training', '86 reports: a large effect overall, stronger when students were corrected.'],
+  ['many-voices', '32 studies: it helps you tell similar sounds apart, and the improvement lasts.'],
 ];
 
 const lessonRow = (l) => `<li data-lesson="${l.slug}"><h3><a href="lessons/${l.slug}.html">${esc(smart(l.title))}</a><span class="done-flag" hidden>${icon('circle-check')}<span class="sr-only">Learned</span></span></h3><p>${inline(l.remember)}</p>${specimen(l)}</li>`;
@@ -54,13 +54,13 @@ const head = (tile, name, intro, extra = '') => `<header class="digest-head">${t
 export function summaryPage({ lang = 0, lessons, methods, methodBySlug, pillars }) {
   const of = (c) => lessons.filter((l) => l.category === c.id);
   const parts = [
-    ['must', 'What can’t be missing', `${head('', 'What can’t be missing', 'If your week has these five, you’re on the right track.')}<ul class="digest-must">${MUST.map(([a, b, href]) => `<li>${icon('check')}<div><a href="${href}">${a}</a><p>${b}</p></div></li>`).join('')}</ul>`],
-    ['moves', 'What moves your English forward', `${head('', 'What moves your English forward', 'Some habits feel like studying and change little. Trade them for these.')}<div class="digest-moves" role="table" aria-label="What moves your English forward"><div role="row"><span role="columnheader">Changes little</span><span role="columnheader">Moves you forward</span></div>${MOVES.map(([a, b]) => `<div role="row"><span role="cell">${a}</span><span role="cell">${icon('arrow-right')}<span>${b}</span></span></div>`).join('')}</div>`],
+    ['must', 'What every study week needs', `${head('', 'What every study week needs', 'If your week has these five, you’re on the right track.')}<ul class="digest-must">${MUST.map(([a, b, href]) => `<li>${icon('check')}<div><a href="${href}">${a}</a><p>${b}</p></div></li>`).join('')}</ul>`],
+    ['moves', 'What really helps your English', `${head('', 'What really helps your English', 'Some habits feel like studying but don’t help much. See what to replace each one with.')}<div class="digest-moves" role="table" aria-label="What really helps your English"><div role="row"><span role="columnheader">Helps little</span><span role="columnheader">Helps a lot</span></div>${MOVES.map(([a, b]) => `<div role="row"><span role="cell">${a}</span><span role="cell">${icon('arrow-right')}<span>${b}</span></span></div>`).join('')}</div>`],
     ['strongest', 'The strongest methods', `${head('', 'The strongest methods', 'The ones with the best research behind them here. They work best together, and you still need to talk with people.')}<ol class="digest-strong">${STRONGEST.map(([slug, why]) => { const m = methodBySlug.get(slug); return `<li><h3><a href="methods/${slug}.html">${esc(smart(m.title))}</a></h3><p>${esc(smart(m.line))}</p><p class="digest-proof">${why}</p></li>`; }).join('')}</ol>`],
-    ['pillars', 'The seven pillars', `<ul class="digest-pillars"><li class="digest-lead"><h2>The seven pillars</h2><p>What holds your English up. They work together, and you don’t need to give them equal time.</p></li>${pillars.map((p) => `<li>${categoryTile(p)}<div><a href="pillars.html#${p.id}">${esc(p.title)}</a><p>${esc(smart(p.line))}</p></div></li>`).join('')}</ul>`],
+    ['pillars', 'The seven pillars', `<ul class="digest-pillars"><li class="digest-lead"><h2>The seven pillars</h2><p>The areas that make up your English. They help each other, and you don’t need to give them equal time.</p></li>${pillars.map((p) => `<li>${categoryTile(p)}<div><a href="pillars.html#${p.id}">${esc(p.title)}</a><p>${esc(smart(p.line))}</p></div></li>`).join('')}</ul>`],
     ...categories.map((c) => [c.id, esc(c.name), `${head(categoryTile(c), esc(c.name), esc(c.blurb), `<a class="digest-count" href="library.html?category=${c.id}">${of(c).length} lessons</a>`)}<ul class="digest-list">${of(c).map(lessonRow).join('')}</ul>`]),
     ['study', 'Ways to study', `${head('', 'Ways to study', 'Choose one, use it for two weeks, then add another.')}<ul class="digest-methods">${methods.map((m) => `<li><a href="methods/${m.slug}.html">${esc(smart(m.title))}</a><p>${esc(smart(m.line))}</p><small>${esc(smart(m.time))}</small></li>`).join('')}</ul>`],
-    ['week', 'A simple week', `${head('', 'A simple week', 'About 25 minutes a day. Change the amounts and keep the mix.', '<a class="digest-count" href="lessons/weekly-plan.html">Build your own week</a>')}<dl class="digest-week">${WEEK.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`],
+    ['week', 'A simple week', `${head('', 'A simple week', 'About 25 minutes a day. You can change the minutes, but keep a little of each activity.', '<a class="digest-count" href="lessons/weekly-plan.html">Build your own week</a>')}<dl class="digest-week">${WEEK.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`],
   ];
   const toc = `<ol>${parts.map(([id, name]) => `<li><a href="#${id}">${name}</a></li>`).join('')}</ol>`;
   const body = `<div class="wrap page-top">

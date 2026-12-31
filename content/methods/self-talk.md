@@ -16,15 +16,15 @@ study_note: It tested memory for single words, not conversation. It supports say
 
 ## What is it?
 
-Speaking aloud when you're alone: describing, explaining, rehearsing. Thinking in English is silent. This one uses your mouth.
+Speaking aloud when you're alone: describing, explaining, rehearsing. In the method Thinking in English, you stay silent. Here you speak.
 
 ## How does it work?
 
-You find words, build sentences and move your mouth, all without the stress of an audience. Saying words aloud also makes them stand out in memory.
+You find words, build sentences and practice the sounds, without the stress of someone listening. Saying words aloud also helps you remember them.
 
 ## Why use it?
 
-Many people understand a lot and speak little because they never speak. This gives you speaking time every day, with no schedule and no cost.
+Many people understand a lot but have trouble speaking because they never practice it. This gives you speaking time every day, with no schedule and no cost.
 
 ## How to practice?
 
@@ -32,7 +32,7 @@ Many people understand a lot and speak little because they never speak. This giv
 2. Narrate what you're doing for one minute.
 3. Then answer a question you might really get: *What do you do? How was your weekend?*
 4. Repeat the answer, a bit better.
-5. Record one per week and keep it.
+5. Record one answer a week and keep it, so that you can compare later.
 
 ## Example
 

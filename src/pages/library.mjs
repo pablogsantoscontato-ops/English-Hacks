@@ -16,7 +16,7 @@ export function libraryPage({ lessons, bySlug }) {
 
   const count = (id) => lessons.filter((l) => l.category === id).length;
   const body = `<div class="wrap page-top">
-<header class="page-head"><h1>Library</h1><p class="lede">${lessons.length} lessons you can read in a coffee break. Search in English or Portuguese, or narrow things down by topic.</p><p class="page-new"><a href="index.html#where">New here? See where to start.</a></p></header>
+<header class="page-head"><h1>Library</h1><p class="lede">${lessons.length} lessons you can read in a few minutes each. Search in English or Portuguese, or filter by topic.</p><p class="page-new"><a href="index.html#where">New here? See where to start.</a></p></header>
 <form class="library" id="library" role="search" aria-label="Lessons">
 <div class="library-bar">
 <div class="field">${icon('search')}<label class="sr-only" for="lib-q">Search lessons</label><input id="lib-q" name="q" type="search" placeholder="Search lessons and examples" autocomplete="off" spellcheck="false"></div>
@@ -33,7 +33,7 @@ export function libraryPage({ lessons, bySlug }) {
 <div class="library-results">
 <div class="results-bar"><p id="lib-count" role="status">${lessons.length} lessons</p><button type="button" class="text-btn" id="lib-clear" disabled>Clear filters</button></div>
 <div class="card-grid" id="lib-grid">${ordered.map((l, i) => lessonCard(l, '', { heading: 'h2', order: i })).join('')}</div>
-<div class="empty" id="lib-empty" hidden><h2>No lessons match that yet</h2><p id="lib-empty-hint">Try a shorter word, or remove a filter.</p><button type="button" class="btn btn-primary" data-clear-filters>Show all lessons</button></div>
+<div class="empty" id="lib-empty" hidden><h2>No lessons found</h2><p id="lib-empty-hint">Try a shorter word, or remove a filter.</p><button type="button" class="btn btn-primary" data-clear-filters>Show all lessons</button></div>
 </div>
 </form></div>`;
   return {

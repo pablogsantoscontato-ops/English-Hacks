@@ -1,13 +1,13 @@
 ---
 title: Leitura
-line: Encontre palavras e estruturas na sua velocidade.
+line: Veja palavras e estruturas no seu ritmo.
 ---
 
 ## what
-Entender o inglês escrito, de mensagens e cardápios a artigos e romances. Inclui ler pela ideia geral e ler atrás de um detalhe.
+Entender o inglês escrito, de mensagens e cardápios a artigos e romances. Inclui ler pela ideia geral e ler para achar uma informação.
 
 ## why
-Na página, nada passa rápido demais. Você vê como as frases são montadas, nota a escrita e reencontra as mesmas palavras úteis muitas vezes.
+No texto escrito, você controla a velocidade. Você vê como as frases são montadas, nota como as palavras são escritas e reencontra as mesmas palavras úteis muitas vezes.
 
 ## how
 - Escolha textos em que só algumas palavras por página sejam novas.

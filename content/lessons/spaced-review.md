@@ -2,7 +2,7 @@
 title: How to remember what you learn
 category: strategies
 level: Intermediate
-summary: Rereading feels productive and does little. Pulling the answer out of your head is what builds memory.
+summary: Rereading feels useful but helps little. You remember more when you try to recall the answer before you look.
 kind: idea
 before: Reading my notes again
 after: Closing my notes and trying to say it
@@ -11,16 +11,16 @@ related: consistency, acquire-vocabulary, learn-phrases
 ---
 
 ## The idea
-Two ideas from memory research are worth more than a drawer full of notebooks.
+Two ideas from memory research help you more than taking lots of notes.
 
-**Retrieval.** Trying to remember something strengthens it. Looking at it again mostly makes it feel familiar, and familiar isn't the same as known.
+**Retrieval.** When you try to remember something, you remember it better later. When you only look at it again, it feels familiar, but that doesn't mean you know it.
 
 **Spacing.** Reviews work better when there's a gap between them, and the gap can grow: one day, three days, a week, a month.
 
 In [a review of 48 experiments](https://doi.org/10.1111/lang.12479) on learning a second language, spreading out the practice had a medium-to-large effect.
 
 ### Where Anki comes in
-[Anki](https://apps.ankiweb.net/) is a flashcard app that combines both. It isn't for memorizing translations. It brings back what you've already met, right around the time you'd forget it.
+[Anki](https://apps.ankiweb.net/) is a flashcard app that uses both ideas. It isn't for memorizing translations. It shows you phrases you've already seen, close to the time you'd forget them.
 
 1. You see the front of a card and try to remember.
 2. You flip it and say how hard it was.
@@ -44,15 +44,15 @@ Read the front, say what it means, then flip the card to check. A good card is:
 - **Short.** One or two lines, with one new thing.
 - **Natural.** Something people really say, better still from a show, a book or a conversation of yours.
 
-Phrasal verbs, common expressions, collocations and grammar patterns all fit this model. A few good cards beat thousands you don't need.
+Phrasal verbs, common expressions, collocations and grammar patterns all fit this model. A few good cards help more than thousands you don't need.
 
 ### Choose your own way
 This is one model, not a rule. You can put the Portuguese on the front to practice speaking, leave a gap in the sentence, or add audio or a picture. The best card is the one you'll keep reviewing.
 
 ### What Anki doesn't do
-Cards alone won't make you fluent. They keep phrases within reach, and you learn to use them by listening, reading and talking to people. Let review be the small part of your day.
+Cards alone won't make you fluent. They help you not to forget phrases, and you learn to use them by listening, reading and talking to people. Let review be the small part of your day.
 ## Why it matters
-Most of what you study will fade unless you meet it again. Ten minutes of smart review protects the hours you spent finding those words. It also shows you, honestly, what you know and what you only recognize.
+You forget most of what you study if you never see it again. With ten minutes of review, you don't lose the words you spent hours learning. It also shows you, honestly, what you know and what you only recognize.
 ## Examples
 - I keep forgetting this one. = Vivo esquecendo essa.
 - Let me see if I remember. = Deixa eu ver se lembro.
@@ -62,24 +62,24 @@ Most of what you study will fade unless you meet it again. Ten minutes of smart 
 ## Right and wrong
 - Remember me to buy milk. | Remind me to buy milk. | You *remember* by yourself. Someone *reminds* you.
 - I forgot my book at home. | I left my book at home. | With a place, use *leave*.
-~ Reread the page three times. | Read once, cover it, say what you remember. | The effort is the exercise.
+~ Reread the page three times. | Read once, cover it, say what you remember. | Trying to remember is what helps you learn.
 ## In real life
 @ A two-minute review
 You (looking at a card): "I'm looking forward to seeing you." That one means I can't wait to see you.
 You: I'm looking forward to seeing my family on Friday.
 > You read it, remembered the meaning, checked the back and then used it in a new sentence. That short effort is where the learning is.
 ## Make it stick
-- Answer out loud before you flip the card. Silent guessing makes it easy to cheat.
-- Add no more than five to ten new cards a day. Today's new cards are tomorrow's reviews.
+- Answer out loud before you flip the card. If you only think of the answer, it's easy to believe you knew it.
+- Add no more than five to ten new cards a day. Each new card is one more card to review in the next days.
 - Delete cards that annoy you. If the word matters, you'll meet it again.
 ## Common mistakes
 - Downloading a deck of 5,000 words. Cards you made yourself come with a context.
-- Making review the entire study plan. Cards keep words alive. Reading and conversation teach you to use them.
-- Quitting after a week away because 300 reviews are waiting. Do twenty a day until it's under control.
+- Making review the entire study plan. Cards help you remember words. Reading and conversation teach you to use them.
+- Quitting after a week away because 300 reviews are waiting. Do twenty a day until there are few left.
 ## How firm is this
 - research: Retrieval practice and spacing both have strong experimental support across many subjects.
 - advice: The intervals and daily limits are rough guides. Good apps adjust them for you.
-- context: Some people dislike cards. Heavy reading and regular conversation also create spaced encounters, just less predictably.
+- context: Some people dislike cards. If you read a lot and talk often, you also see the same words again on different days, but you can't predict when.
 ## Check yourself
 Q: You've just finished a lesson. Which activity helps you remember it most?
 - [ ] Reading it again right away

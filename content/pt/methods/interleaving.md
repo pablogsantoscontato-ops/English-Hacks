@@ -11,10 +11,10 @@ study_finding: 115 estudantes japoneses praticaram cinco estruturas do inglês. 
 Praticar A, C, B, A, B, C em vez de A, A, A e depois B, B, B. Funciona melhor com coisas fáceis de confundir.
 
 ## how
-Quando dez exercícios seguidos pedem o past simple, você para de pensar. Quando estão misturados, precisa olhar cada frase e decidir. Essa decisão é a habilidade de verdade.
+Quando dez exercícios seguidos pedem o past simple, você para de pensar. Quando estão misturados, precisa olhar cada frase e decidir. Em uma conversa, você também precisa tomar essa decisão.
 
 ## why
-Conversas reais são misturadas. Ninguém avisa que as próximas cinco frases vão pedir `make` e não `do`. Parece mais difícil e mais lento, e isso é normal.
+Em conversas reais, todas as estruturas aparecem misturadas. Ninguém avisa que as próximas cinco frases vão pedir `make` e não `do`. Misturar parece mais difícil e mais lento do que treinar um tema só, e isso é normal.
 
 ## practice
 1. Aprenda primeiro o básico de cada tema, separado.
@@ -24,4 +24,4 @@ Conversas reais são misturadas. Ninguém avisa que as próximas cinco frases v�
 5. Confira no fim, não depois de cada frase.
 
 ## example
-Você embaralha estas: *I ___ here in 2015. I ___ here since 2015. I ___ here now.* Um verbo, `live`, e três tempos diferentes. Na terceira rodada, você procura a palavra de tempo antes de qualquer outra coisa.
+Você embaralha estas: *I ___ here in 2015. I ___ here since 2015. I ___ here now.* Um verbo, `live`, e três formas diferentes. Na terceira vez, você já procura primeiro a palavra que indica quando (*in, since, now*).

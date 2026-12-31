@@ -4,7 +4,7 @@ skills: memory, vocabulary
 time: 10 minutes a day
 need: A flashcard app such as Anki, or paper cards
 line: Review just before you forget.
-summary: Spread your reviews over days and weeks so that words stay.
+summary: Spread your reviews over days and weeks so that you don't forget the words.
 lessons: spaced-review, consistency, acquire-vocabulary
 study_title: The Effects of Spaced Practice on Second Language Learning: A Meta-Analysis
 study_authors: Su Kyung Kim and Stuart Webb
@@ -15,11 +15,11 @@ study_finding: Across 48 experiments with 3,411 learners, spacing had a medium-t
 
 ## What is it?
 
-A review schedule with growing gaps: tomorrow, in three days, in a week, in a month. Easy items come back less often, hard ones more.
+A review schedule with longer and longer intervals: tomorrow, in three days, in a week, in a month. Easy items come back less often, hard ones more.
 
 ## How does it work?
 
-A memory gets stronger when you recall it after it has started to fade. Reviewing five times in one night is comfortable, but most of the effort is wasted.
+You remember something longer if you review it when you're starting to forget it. Reviewing five times in one night is easier, but it helps very little.
 
 ## Why use it?
 

@@ -14,7 +14,7 @@ Você ouve pares como `ship` e `sheep` de várias pessoas, decide qual foi e con
 Com uma voz só, você aprende a voz daquela pessoa. Com muitas, o cérebro precisa achar o que elas têm em comum, e isso é o próprio som.
 
 ## why
-É difícil dizer uma diferença que você não ouve. Este método arruma primeiro o ouvido, e a boca muitas vezes acompanha.
+É difícil falar dois sons de um jeito diferente se você não ouve a diferença. Com este método, você primeiro aprende a ouvir a diferença. Depois, muitas vezes fica mais fácil falar.
 
 ## practice
 1. Escolha um par que confunde você: *ship / sheep*, *bed / bad*, *three / tree*.

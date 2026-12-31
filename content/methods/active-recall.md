@@ -15,15 +15,15 @@ study_finding: Students learned foreign-language words. Once they knew a word, s
 
 ## What is it?
 
-Testing yourself on a word, a phrase or a rule instead of rereading it. If you see the answer before trying, it isn't recall.
+Testing yourself on a word, a phrase or a rule instead of rereading it. If you see the answer before trying, it doesn't work.
 
 ## How does it work?
 
-Pulling something out of memory strengthens the path to it. Rereading makes it look familiar, and that's easy to mistake for knowing it.
+When you try to remember something, it's easier to remember it next time. Rereading makes it look familiar, but that doesn't mean you know it.
 
 ## Why use it?
 
-In conversation nobody shows you four options. You need words to come out on their own, and this is practice for exactly that.
+In conversation nobody shows you four options. You have to remember the words by yourself, and that's what this method trains.
 
 ## How to practice?
 
@@ -34,4 +34,4 @@ In conversation nobody shows you four options. You need words to come out on the
 
 ## Example
 
-You cover the right side of your notebook. The left side says *asking someone to repeat politely*. You say *Sorry, what was the last part?* and then check. You were right, and it'll come faster next time.
+You cover the right side of your notebook. The left side says *asking someone to repeat politely*. You say *Sorry, what was the last part?* and then check. You were right, and next time you'll remember it faster.

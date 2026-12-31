@@ -7,11 +7,11 @@ lessons: present-perfect-vs-past-simple, do-and-does, prepositions-in-on-at
 
 ## What it is
 
-Knowing how English puts words together, and recognizing it in real sentences. The rule is a shortcut to understanding, not the final goal.
+Knowing how English puts words together, and recognizing it in real sentences. The rule helps you understand faster, but it isn't the final goal.
 
 ## Why it matters
 
-Grammar tells people when it happened, who did it and how sure you are. *I lived here* and *I've lived here* don't tell the same story.
+Grammar tells people when it happened, who did it and how sure you are. *I lived here* and *I've lived here* don't mean the same thing.
 
 ## How to develop it
 

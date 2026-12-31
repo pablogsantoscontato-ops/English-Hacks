@@ -7,16 +7,16 @@ lessons: improve-listening, connected-speech, use-subtitles
 
 ## What it is
 
-Following spoken English in different situations: a friend's story, a meeting, a movie, an announcement at the airport. You don't need every word. You need the message.
+Following spoken English in different situations: a friend's story, a meeting, a movie, an announcement at the airport. You don't need to understand every word. You need to understand the message.
 
 ## Why it matters
 
-You can't answer what you didn't understand. Listening also brings you new words, rhythm and pronunciation, so it helps almost everything else on this page.
+You can't answer what you didn't understand. By listening, you also learn new words, rhythm and pronunciation. So it helps almost all the other pillars.
 
 ## How to develop it
 
 - Listen to things you mostly understand, and to a lot of them.
-- Add a little close work: one short clip, several times.
+- Also listen closely to one short clip, several times.
 - Vary the voices, accents and situations.
 - Learn how words join together in fast speech.
 

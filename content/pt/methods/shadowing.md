@@ -12,7 +12,7 @@ study_note: Este estudo testou a escuta, não o sotaque. O shadowing também é 
 Você toca uma gravação e repete quase ao mesmo tempo, como a sombra que segue uma pessoa. Não espera a frase terminar.
 
 ## how
-Não há tempo para traduzir nem planejar, então você precisa seguir os sons conforme chegam. Isso treina o ouvido a separá-los e a boca a uni-los.
+Não há tempo para traduzir nem planejar, então você precisa seguir os sons conforme chegam. Isso treina você a reconhecer os sons e a dizê-los juntos, sem pausas.
 
 ## why
 É um treino de fala que dispensa parceiro. Você se acostuma à velocidade natural, às ligações e ao ritmo.
@@ -21,8 +21,8 @@ Não há tempo para traduzir nem planejar, então você precisa seguir os sons c
 1. Escolha 30 segundos de uma pessoa que fale com clareza. Entenda o trecho primeiro.
 2. Ouça duas vezes e marque as palavras mais fortes.
 3. Fale junto lendo a transcrição.
-4. Faça de novo sem o texto. Resmungue o que perder e alcance.
-5. Grave a última rodada e compare o ritmo.
+4. Faça de novo sem o texto. Se perder uma palavra, pule e continue junto com a pessoa.
+5. Grave a última vez e compare o ritmo.
 
 ## example
-O trecho diz *So I'm standing there, and I have no idea what to do*. Você começa em *standing* enquanto a pessoa diz *there*. Na quinta rodada, *have no idea* sai como uma peça só: *have-no-idea*.
+O trecho diz *So I'm standing there, and I have no idea what to do*. Você diz *standing* quando a pessoa já está dizendo *there*. Na quinta vez, *have no idea* sai sem pausas, como uma palavra só: *have-no-idea*.

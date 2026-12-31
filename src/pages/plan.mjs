@@ -8,15 +8,15 @@ const HOURS_URL = 'https://support.cambridgeenglish.org/hc/en-gb/articles/202838
 const STAGES = [
   {
     id: 'hello', when: 'Weeks 1 and 2', title: 'Say hello', mix: [20, 10, 10],
-    goal: 'Greet people, introduce yourself and get used to showing up every day.',
-    todo: ['Learn ten short greetings as whole phrases.', 'Listen to each one, then say it out loud with the speaker.', 'Choose a fixed time of day and protect it.'],
+    goal: 'Greet people, introduce yourself and get used to studying every day.',
+    todo: ['Learn ten short greetings as whole phrases.', 'Listen to each one, then say it out loud with the speaker.', 'Choose a fixed time of day to study and keep to it.'],
     say: [['Hi, I’m Ana. Nice to meet you.', 'Oi, eu sou a Ana. Prazer em conhecer você.'], ['How’s it going?', 'Tudo bem?'], ['Pretty good. How about you?', 'Tudo bem. E você?']],
     methods: ['vocabulary-chunking', 'shadowing'], lessons: ['verb-to-be', 'contractions', 'age-and-have', 'consistency'],
     ready: 'You can greet someone and say your name, your age and where you’re from without reading.',
   },
   {
     id: 'understand', when: 'Weeks 3 to 8', title: 'Understand first', mix: [25, 10, 5],
-    goal: 'Fill your ears with English you can mostly follow.',
+    goal: 'Listen a lot to English you can mostly follow.',
     todo: ['Listen to short, easy audio or video with a clear topic.', 'Play the same piece again on another day.', 'Save three phrases a day and review them the next day.'],
     say: [['Could you say that again?', 'Você pode repetir?'], ['What does that mean?', 'O que isso quer dizer?'], ['I don’t get it.', 'Não entendi.']],
     methods: ['comprehensible-input', 'repeated-listening', 'spaced-repetition'], lessons: ['statements-and-questions', 'comprehensible-input', 'use-subtitles', 'stop-translating'],
@@ -32,7 +32,7 @@ const STAGES = [
   },
   {
     id: 'aloud', when: 'Months 5 and 6', title: 'Speak out loud, on your own', mix: [15, 10, 15],
-    goal: 'Get your mouth used to English while nobody is listening.',
+    goal: 'Get used to speaking English while nobody is listening.',
     todo: ['Describe what you’re doing for two minutes.', 'Repeat a short clip with the speaker, copying the rhythm.', 'Record yourself once a week and keep the recordings.'],
     say: [['I’m making dinner.', 'Estou fazendo o jantar.'], ['I need to buy some milk.', 'Preciso comprar leite.'], ['What was I looking for?', 'O que eu estava procurando?']],
     methods: ['self-talk', 'thinking-in-english', 'pronunciation-training'], lessons: ['narrate-your-day', 'stop-freezing', 'final-consonants'],
@@ -40,19 +40,19 @@ const STAGES = [
   },
   {
     id: 'people', when: 'Months 7 to 9', title: 'Talk with people', mix: [15, 5, 20],
-    goal: 'Use what you have in real conversations, mistakes included.',
+    goal: 'Use what you already know in real conversations, even if you make mistakes.',
     todo: ['Have one or two short conversations a week, online or in person.', 'On the other days, prepare a topic out loud.', 'After each conversation, write down one thing you wanted to say and couldn’t.'],
     say: [['What do you do for fun?', 'O que você faz para se divertir?'], ['How do you say this in English?', 'Como se diz isso em inglês?'], ['That sounds great!', 'Parece ótimo!']],
     methods: ['conversation-practice', 'timed-retelling'], lessons: ['keep-a-conversation-going', 'say-it-another-way', 'polite-requests'],
     ready: 'You can keep a ten-minute conversation about familiar topics, even with mistakes.',
   },
   {
-    id: 'live', when: 'Months 10 to 12', title: 'Live more in English', mix: [20, 5, 15],
-    goal: 'Move things you already enjoy into English and get used to different voices.',
+    id: 'live', when: 'Months 10 to 12', title: 'Use English in your free time', mix: [20, 5, 15],
+    goal: 'Do things you already enjoy in English and get used to different voices.',
     todo: ['Watch a series with English captions.', 'Read something easy just because you like it.', 'Look at your repeated mistakes and work on one at a time.'],
     say: [['I’m looking forward to it.', 'Estou ansioso por isso.'], ['It depends.', 'Depende.'], ['I’ve been learning English for a year.', 'Estudo inglês há um ano.']],
     methods: ['extensive-listening', 'extensive-reading', 'many-voices'], lessons: ['connected-speech', 'phrasal-verbs', 'useful-mistakes'],
-    ready: 'Some of your free time already happens in English. From here, choose a goal and go around again with harder material.',
+    ready: 'You already do some of your free-time activities in English. Now choose a goal and repeat the plan with harder material.',
   },
 ];
 const MIX = ['Listening and reading', 'Review', 'Speaking out loud'];
@@ -89,12 +89,12 @@ export function planPage({ bySlug, methodBySlug }) {
 </div>
 <div class="wrap pillars">${STAGES.map((s, i) => stage(s, i, bySlug, methodBySlug)).join('\n')}</div>
 <section class="section section-tint"><div class="wrap">
-<div class="section-head"><h2>How long does it really take?</h2><p>It depends mostly on how many hours you put in. The hours below are Cambridge English’s estimates for guided study, and we turned them into time. On your own, it can take longer.</p></div>
+<div class="section-head"><h2>How long does it really take?</h2><p>It depends mostly on how many hours you study. The hours below are Cambridge English’s estimates for guided study, and we worked out how many months they take. On your own, it can take longer.</p></div>
 <div class="table-wrap"><table><thead><tr>${PACE_HEAD.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${PACE.map((row) => `<tr>${row.map((c, i) => `<td data-label="${PACE_HEAD[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
 <p class="plan-note">By this count, one year at 40 minutes a day is about 240 hours: past A2 and on the way to B1. That’s enough for simple conversations, not for perfect English.</p>
 <div class="button-row section-more"><a class="btn btn-quiet" href="${HOURS_URL}" target="_blank" rel="noopener">See Cambridge’s estimates${icon('external-link')}<span class="sr-only">(opens in a new tab)</span></a></div>
 </div></section>
-<section class="section wrap"><div class="section-head"><h2>When life gets in the way</h2><p>Bad week? Do ten minutes: five of listening and five of review. Missed a few days? Pick up where you stopped, without trying to catch up.</p></div><div class="button-row"><a class="btn btn-primary" href="#stage-hello">Start with stage 1</a><a class="btn btn-quiet" href="lessons/weekly-plan.html">Build a study week</a></div></section>`;
+<section class="section wrap"><div class="section-head"><h2>When life gets in the way</h2><p>Bad week? Do ten minutes a day: five of listening and five of review. Missed a few days? Continue where you stopped. You don’t need to make up for the lost days.</p></div><div class="button-row"><a class="btn btn-primary" href="#stage-hello">Start with stage 1</a><a class="btn btn-quiet" href="lessons/weekly-plan.html">Build a study week</a></div></section>`;
   return {
     path: 'plan.html', active: 'plan', title: 'Study plan', bodyClass: 'page-plan', body,
     description: 'A suggested one-year schedule to learn English in six stages, with what to do each day and the lessons and methods for each stage.',

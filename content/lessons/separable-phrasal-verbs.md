@@ -2,7 +2,7 @@
 title: Turn it off or turn off it?
 category: phrasal
 level: Intermediate
-summary: Some phrasal verbs open up to let an object inside. With pronouns, they have to.
+summary: In some phrasal verbs, you can put the object between the two words. With pronouns such as it, you have to.
 kind: fix
 before: Turn off it, please.
 after: Turn it off, please.
@@ -11,7 +11,7 @@ related: phrasal-verbs, do-and-does, learn-phrases
 ---
 
 ## The idea
-Many phrasal verbs are like a pair of doors: they can open to let the object in. *Turn off the light* and *turn the light off* are both perfect.
+Many phrasal verbs are **separable**: you can put the object between the verb and the particle. *Turn off the light* and *turn the light off* are both correct.
 
 When the object is a pronoun, it **must** go in the middle: *turn it off*, never *turn off it*.
 
@@ -19,14 +19,14 @@ When the object is a pronoun, it **must** go in the middle: *turn it off*, never
 | a noun | Pick up the kids. | Pick the kids up. |
 | a pronoun | not possible | Pick them up. |
 
-Others never open. These are **inseparable**: *look after the baby, look after her*. The most useful ones to know are `look for, look after, run into, get over, deal with, count on`.
+In others, the two words always stay together. These are **inseparable**: *look after the baby, look after her*. The most useful ones to know are `look for, look after, run into, get over, deal with, count on`.
 
 With three-part verbs, everything stays together: *I'm looking forward to it. I can't put up with it.*
 
 ### Which group is it?
-Dictionaries show you. *Turn something off* means it opens. *Look after somebody* means it doesn't.
+Dictionaries show you. *Turn something off* has *something* in the middle, so it's separable. *Look after somebody* has *somebody* at the end, so it isn't.
 ## Why it matters
-Pronouns are everywhere in real conversation. Nobody repeats *the light* three times. So the version you need most is the one with `it` or `them` inside, and that's the one lists rarely practice.
+Pronouns are everywhere in real conversation. Nobody repeats *the light* three times. So the version you need most is the one with `it` or `them` inside, but lists of phrasal verbs rarely show it.
 ## Examples
 - Can you pick me up at six? = Você pode me buscar às seis?
 - I'll look it up. = Vou pesquisar.
@@ -35,7 +35,7 @@ Pronouns are everywhere in real conversation. Nobody repeats *the light* three t
 - He'll get over it. = Ele vai superar.
 ## Right and wrong
 - I'll pick up you. | I'll pick you up. | Pronouns go in the middle.
-- I'm looking it for. | I'm looking for it. | *Look for* doesn't open.
+- I'm looking it for. | I'm looking for it. | *Look for* is inseparable.
 - Fill out it, please. | Fill it out, please. | *Fill out* is separable.
 ## In real life
 @ Leaving the apartment
@@ -45,12 +45,12 @@ Ella: And the trash?
 Hugo: I took it out. Can we go now?
 > The noun appears once. After that everything is *it*, and it always sits in the middle.
 ## Make it stick
-- Memorize the pronoun version: `pick it up, turn it off, figure it out, throw it away`. The noun version then takes care of itself.
-- Say them as one word with the beat at the end: *pickitUP, turnitOFF*.
+- Memorize the pronoun version: `pick it up, turn it off, figure it out, throw it away`. The version with a noun is easier, because both orders are correct.
+- Say them as one word with the last part strong: *pickitUP, turnitOFF*.
 - If you're not sure, use the noun after the particle. *Turn off the light* works for both groups.
 ## Common mistakes
 - Putting a very long object in the middle: *Turn the light that's in the kitchen next to the door off.* Move it to the end.
-- Opening inseparable ones: *look the baby after*.
+- Separating the inseparable ones: *look the baby after*.
 - Forgetting that `it` is needed at all. *I'll pick up* sounds unfinished if we don't know what.
 ## How firm is this
 - rule: In a separable phrasal verb, a pronoun object goes between the verb and the particle.
@@ -62,4 +62,4 @@ Q: Your phone is ringing during a movie. Your friend says:
 - [x] Turn it off!
 > `It` is a pronoun, so it goes in the middle.
 ## Remember this
-If it's a pronoun and the verb opens, put it in the middle: turn it off, pick them up.
+If the phrasal verb is separable and the object is a pronoun, put the pronoun in the middle: turn it off, pick them up.

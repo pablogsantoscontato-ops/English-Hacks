@@ -2,7 +2,7 @@
 title: DO, DOES and DID in questions and negatives
 category: grammar
 level: Beginner
-summary: DO carries the tense so the main verb doesn't have to. One pattern covers questions and negatives.
+summary: To ask or say no, use do, does or did. The main verb doesn't change.
 kind: fix
 before: She doesn't likes coffee.
 after: She doesn't like coffee.
@@ -11,7 +11,7 @@ related: some-any-no, missing-subject, have-you
 ---
 
 ## The idea
-To ask or deny, most English verbs need a helper: `do`, `does` or `did`. The helper carries the tense and the `-s`, so the main verb stays in its base form.
+To ask a question or make a negative, most English verbs need a helper verb: `do`, `does` or `did`. The helper shows the tense and takes the `-s`, so the main verb stays in its base form.
 
 | Statement | Question | Negative |
 | You work here. | Do you work here? | You don't work here. |
@@ -23,7 +23,7 @@ Join the helper and `not`: *do not* is *don't*, *does not* is *doesn't* and *did
 
 With `can`, `will`, `should` or `is`, you don't need `do`: *Can you swim? She isn't home.*
 ## Why it matters
-Nearly every question and negative in the simple present or past runs on this one pattern.
+Nearly every question and negative in the simple present or past follows this one pattern.
 ## Examples
 - Do you know where it is? = Você sabe onde fica?
 - What did she say? = O que ela disse?
@@ -31,15 +31,15 @@ Nearly every question and negative in the simple present or past runs on this on
 - I didn't see your message. = Não vi sua mensagem.
 - Who called? = Quem ligou?
 ## Right and wrong
-- Did you went to the party? | Did you go to the party? | *Did* already carries the past.
-- He doesn't works on Fridays. | He doesn't work on Fridays. | *Does* already carries the -s.
+- Did you went to the party? | Did you go to the party? | *Did* already shows the past, so the verb is *go*.
+- He doesn't works on Fridays. | He doesn't work on Fridays. | *Does* already has the -s, so the verb is *work*.
 - Where you live? | Where do you live? | Most verbs need the helper after a question word.
 ## In real life
 @ Asking for help at a store
 Customer: Do you have this in a medium?
 Clerk: I think so. Did you check the back wall?
 Customer: I did, but I didn't see any.
-> Notice *I did*, where the helper answers the question alone.
+> Notice *I did*. The helper alone is enough to answer.
 ## Make it stick
 - Practice in threes: *She works. Does she work? She doesn't work.* Change the verb and repeat.
 - Use the short answers *Yes, I do* and *No, I didn't*.
@@ -53,6 +53,6 @@ Customer: I did, but I didn't see any.
 Q: Which sentence is correct?
 - [ ] She didn't called me.
 - [x] She didn't call me.
-> `Did` carries the past tense, so `call` stays in its base form.
+> `Did` already shows the past, so `call` stays in its base form.
 ## Remember this
-The helper carries the tense, the -s and the not. The main verb travels light.
+The helper shows the tense and takes the -s and the not. The main verb stays in its base form.

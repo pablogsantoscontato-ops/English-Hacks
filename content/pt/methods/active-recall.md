@@ -8,13 +8,13 @@ study_finding: Estudantes aprenderam palavras de uma língua estrangeira. Depois
 ---
 
 ## what
-Testar-se em uma palavra, frase ou regra em vez de reler. Se você vê a resposta antes de tentar, não é recordação.
+É fazer um teste rápido com você mesmo, em vez de reler uma palavra, frase ou regra. Se você vê a resposta antes de tentar, não funciona.
 
 ## how
-Puxar algo da memória fortalece o caminho até aquilo. Reler deixa tudo com cara de conhecido, e é fácil confundir isso com saber.
+Quando você tenta lembrar de algo, fica mais fácil lembrar da próxima vez. Reler dá a impressão de que você já sabe, mas isso nem sempre é verdade.
 
 ## why
-Na conversa ninguém mostra quatro alternativas. Você precisa que as palavras saiam sozinhas, e é exatamente isso que este método treina.
+Na conversa ninguém mostra quatro alternativas. Você precisa lembrar das palavras sem ajuda, e é isso que este método treina.
 
 ## practice
 1. Transforme anotações em perguntas: não *mind + -ing*, mas "Como peço com educação para alguém esperar?"
@@ -23,4 +23,4 @@ Na conversa ninguém mostra quatro alternativas. Você precisa que as palavras s
 4. Pratique do português ou de uma situação para o inglês, não só do inglês para o português.
 
 ## example
-Você cobre o lado direito do caderno. O esquerdo diz "pedir para alguém repetir, com educação". Você diz *Sorry, what was the last part?* e confere. Acertou, e da próxima vez vai sair mais rápido.
+Você cobre o lado direito do caderno. O esquerdo diz "pedir para alguém repetir, com educação". Você diz *Sorry, what was the last part?* e confere. Você acertou e, da próxima vez, vai lembrar mais rápido.

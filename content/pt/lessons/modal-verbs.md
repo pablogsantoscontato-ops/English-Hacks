@@ -1,10 +1,10 @@
 ---
 title: CAN, SHOULD e MUST, os verbos modais em resumo
-summary: Oito verbos pequenos mostram capacidade, conselho, obrigação e possibilidade. Todos seguem o mesmo molde simples.
+summary: Oito verbos pequenos mostram capacidade, conselho, obrigação e possibilidade. Todos seguem o mesmo modelo simples.
 ---
 
 ## The idea
-O modal vem antes de outro verbo e diz se você pode, deveria ou talvez vá fazer algo. O molde nunca muda: **pessoa + modal + verbo na forma básica**.
+O modal vem antes de outro verbo e diz se você pode, deveria ou talvez vá fazer algo. O modelo nunca muda: **pessoa + modal + verbo na forma básica**.
 
 | Modal | Negativa | Uso principal |
 | can | can't | capacidade, permissão |
@@ -19,16 +19,16 @@ O modal vem antes de outro verbo e diz se você pode, deveria ou talvez vá faze
 Para perguntar, inverta o modal e a pessoa: *You can help* vira *Can you help?*
 
 ### A forma negativa
-Coloque `not` depois do modal, sem `do`: *I can't go. You shouldn't go. I might not go.* Cuidado com um: *You must not go* proíbe. Para dizer que não precisa, use *You don't have to go*.
+Coloque `not` depois do modal, sem `do`: *I can't go. You shouldn't go. I might not go.* Atenção: *You must not go* quer dizer que é proibido. Para dizer que não precisa, use *You don't have to go*.
 ## Why it matters
-*I can go*, *I should go* e *I might go* são três mensagens diferentes com o mesmo verbo.
+*I can go*, *I should go* e *I might go* têm o mesmo verbo, mas o modal muda o sentido.
 ## Pairs
 - Depois de um modal, o verbo fica na forma básica.
-- O modal vai direto para o verbo, sem *to*.
+- Depois do modal, use o verbo sem *to*.
 - Os modais fazem perguntas e negativas sem *do*.
 ## Scenes
 @ Planejando uma viagem
-> *Can* pergunta, *might* deixa em aberto e *should* aconselha.
+> *Can* pergunta se Ana pode ir, *might* quer dizer talvez e *should* aconselha.
 ## Make it stick
 - Use um verbo com quatro modais: *I can go. I should go. I might go. I won't go.*
 - Aprenda *can't* com a vogal clara e forte, para ninguém ouvir *can*.
@@ -40,6 +40,6 @@ Coloque `not` depois do modal, sem `do`: *I can't go. You shouldn't go. I might 
 - *Have to* não é um modal de verdade. Ele leva -s e usa *do*: *She has to work. Do you have to go?*
 ## Quiz
 Q: Qual frase diz que não é preciso pagar?
-> *Must not* proíbe. *Don't have to* quer dizer que não precisa.
+> *Must not* quer dizer que é proibido. *Don't have to* quer dizer que não precisa.
 ## Remember
-Pessoa + modal + verbo na forma básica. Para negar, acrescente *not*. Sem -s, sem *to*, sem *do*.
+Pessoa + modal + verbo na forma básica. Para negar, acrescente *not*. Não use -s, *to* nem *do*.

@@ -4,7 +4,7 @@ skills: speaking
 time: 10 minutes, twice a week
 need: A timer and a topic
 line: Tell the same story in 4, 3, then 2 minutes.
-summary: Repeat one short talk with less time each round, and feel yourself speed up.
+summary: Repeat one short talk with less time each round, and speak faster and with fewer pauses.
 lessons: stop-freezing, fillers, keep-a-conversation-going
 study_title: Fluency Training in the ESL Classroom: An Experimental Study of Fluency Development and Proceduralization
 study_authors: Nel de Jong and Charles A. Perfetti
@@ -19,11 +19,11 @@ You talk about one topic three times in a row, with a shorter limit each time. T
 
 ## How does it work?
 
-In the first round you search for ideas and words. In the second and third they're already there, so you can put your attention on flow. The time limit removes the long pauses.
+In the first round you search for ideas and words. In the second and third you already know them, so you can pay attention to speaking without stopping. The time limit makes you pause less.
 
 ## Why use it?
 
-You feel the improvement within ten minutes. It's good preparation for interviews, presentations and everyday stories.
+You notice the improvement within ten minutes. It's good preparation for interviews, presentations and everyday stories.
 
 ## How to practice?
 

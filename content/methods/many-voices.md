@@ -23,7 +23,7 @@ With one voice, you learn that person's voice. With many voices, your brain has 
 
 ## Why use it?
 
-It's hard to say a difference you can't hear. This fixes the ear first, and the mouth often follows.
+It's hard to say two sounds differently if you can't hear the difference. With this method, you first learn to hear the difference. After that, it's often easier to say it.
 
 ## How to practice?
 

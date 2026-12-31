@@ -20,7 +20,7 @@ You play a recording and repeat it almost at the same time, like a shadow follow
 
 ## How does it work?
 
-There's no time to translate or to plan, so you have to follow the sounds as they come. That trains your ear to separate them and your mouth to join them.
+There's no time to translate or to plan, so you have to follow the sounds as they come. That trains you to recognize the sounds and to say them together, without pauses.
 
 ## Why use it?
 
@@ -31,9 +31,9 @@ It's speaking practice that doesn't need a partner. You get used to natural spee
 1. Choose 30 seconds of one clear speaker. Understand it first.
 2. Listen twice and mark the strongest words.
 3. Speak along while reading the transcript.
-4. Do it again without the text. Mumble what you miss and catch up.
-5. Record the last round and compare the rhythm.
+4. Do it again without the text. If you miss a word, skip it and continue with the speaker.
+5. Record the last time and compare the rhythm.
 
 ## Example
 
-The clip says *So I'm standing there, and I have no idea what to do*. You start on *standing* while the speaker is saying *there*. By the fifth round, *have no idea* comes out as one smooth piece: *have-no-idea*.
+The clip says *So I'm standing there, and I have no idea what to do*. You say *standing* while the speaker is already saying *there*. By the fifth time, *have no idea* comes out without pauses, like one word: *have-no-idea*.

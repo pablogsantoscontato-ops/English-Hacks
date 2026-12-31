@@ -17,11 +17,11 @@ O texto fácil deixa você seguir em frente. Palavras e estruturas frequentes se
 Aumenta o vocabulário, a velocidade de leitura e a noção do que soa certo. E está disponível a qualquer hora, no seu ritmo.
 
 ## practice
-1. Abra um livro e leia uma página. Se muitas palavras travarem você, escolha um mais fácil.
+1. Abra um livro e leia uma página. Se houver muitas palavras que você não conhece, escolha um mais fácil.
 2. Leia 15 minutos sem dicionário.
 3. Pule palavras de que a história não precisa.
-4. Largue livros que entediam. Pode.
+4. Se o livro for chato, pare e escolha outro.
 5. Experimente ouvir o audiolivro ao mesmo tempo.
 
 ## example
-Você lê um mistério curto e adaptado em uma semana. A palavra `suspicious` aparece umas dez vezes: *a suspicious man, a suspicious noise, she looked suspicious*. Você nunca procurou no dicionário, e sabe o que é.
+Em uma semana, você lê uma história curta de mistério, adaptada para estudantes. A palavra `suspicious` aparece umas dez vezes: *a suspicious man, a suspicious noise, she looked suspicious*. Você nunca procurou no dicionário, mas agora sabe o que significa.

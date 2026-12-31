@@ -4,7 +4,7 @@ skills: acquisition, speaking
 time: 2 minutes, several times a day
 need: Nothing
 line: Have your small daily thoughts in English.
-summary: Turn quiet moments into practice by using English in your head.
+summary: Use free moments of the day to think in English.
 lessons: narrate-your-day, stop-translating, understanding-beats-translating
 study_title: Going covert: Inner and private speech in language learning
 study_authors: María C. M. de Guerrero
@@ -16,15 +16,15 @@ study_note: It describes how learners use inner speech. It doesn't prove that a 
 
 ## What is it?
 
-Using English for your inner voice, starting with simple thoughts: *I'm hungry. Where are my keys?*
+It means using English in your thoughts, starting with simple thoughts: *I'm hungry. Where are my keys?*
 
 ## How does it work?
 
-You practice finding words with no pressure and no audience. Going directly from the idea to English, many times a day, makes that path quicker.
+You practice finding words with no pressure and nobody listening. Going directly from the idea to English, many times a day, makes you quicker.
 
 ## Why use it?
 
-It's free, invisible and possible anywhere. It also shows you which words your own life needs.
+It's free, nobody notices, and you can do it anywhere. It also shows you which words you need to learn.
 
 ## How to practice?
 

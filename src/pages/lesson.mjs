@@ -6,8 +6,8 @@ import { categoryOf, lessonCard } from '../components/lesson-card.mjs';
 
 const SECTIONS = [
   ['idea', 'The idea'], ['why', 'Why it matters'], ['examples', 'Examples'], ['compare', 'Right and wrong'],
-  ['real-life', 'In real life'], ['stick', 'Make it stick'], ['mistakes', 'Common mistakes'],
-  ['firm', 'How firm is this?'], ['check', 'Check yourself'], ['remember', 'Remember This'],
+  ['real-life', 'In real life'], ['stick', 'How to practice it'], ['mistakes', 'Common mistakes'],
+  ['firm', 'Is this a rule or a preference?'], ['check', 'Check yourself'], ['remember', 'Remember This'],
 ];
 
 const strategic = (l) => l.kind === 'idea';
@@ -41,7 +41,7 @@ function content(l, lang) {
     }).join(''),
     stick: `<div class="tips">${blocks(l.tips)}</div>`,
     mistakes: blocks(l.mistakes),
-    firm: `<p>Not everything here carries the same weight. This is what you can bend and what you can’t.</p><dl class="claims">${l.claims.map((c) => `<div class="claim"><dt><span class="chip chip-${c.type}" title="${esc(claimTypes[c.type].blurb)}">${claimTypes[c.type].label}</span></dt><dd>${inline(c.text)}</dd></div>`).join('')}</dl>`,
+    firm: `<p>Each point has a label that says whether you have to follow it or can choose.</p><dl class="claims">${l.claims.map((c) => `<div class="claim"><dt><span class="chip chip-${c.type}" title="${esc(claimTypes[c.type].blurb)}">${claimTypes[c.type].label}</span></dt><dd>${inline(c.text)}</dd></div>`).join('')}</dl>`,
     check: `<div class="quiz" data-quiz><p class="quiz-q" id="quiz-q">${inline(l.quiz.question)}</p><div class="quiz-opts" role="group" aria-labelledby="quiz-q">${l.quiz.options.map((o) => `<button type="button" class="quiz-opt" autocomplete="off" data-correct="${o.correct}"><span${mine(o)}>${inline(o.text)}</span>${icon(o.correct ? 'check' : 'x')}</button>`).join('')}</div><div class="quiz-result" role="status"></div><template><p class="quiz-why">${inline(l.quiz.why)}</p></template><noscript><p>Answer: ${l.quiz.options.filter((o) => o.correct).map((o) => `<span${mine(o)}>${inline(o.text)}</span>`).join('')}</p></noscript></div>${drill(l.slug, lang)}<p class="check-note">Just for practice. Nothing is saved.</p>`,
   };
 }

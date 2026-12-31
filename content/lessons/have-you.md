@@ -2,7 +2,7 @@
 title: How to use HAVE YOU naturally
 category: natural
 level: Intermediate
-summary: Have you opens questions about experience, news and progress. It's one of the best conversation starters in English.
+summary: Have you opens questions about experience, news and progress. It's a good way to start a conversation in English.
 kind: fix
 before: Have you a minute?
 after: Do you have a minute?
@@ -13,20 +13,20 @@ related: present-perfect-vs-past-simple, do-and-does, keep-a-conversation-going
 ## The idea
 `Have you` opens a question about anything between the past and now. It works because the listener doesn't need to give a date. You're asking *did this happen at any point?*
 
-Four frames do most of the work:
+These four models are the most useful:
 
-| Frame | What it asks | Example |
+| Model | What it asks | Example |
 | Have you ever...? | Life experience | Have you ever been snowboarding? |
 | Have you... yet? | Progress on something expected | Have you eaten yet? |
 | Have you seen / heard...? | News or location | Have you seen my charger? |
-| How have you been? | A catch-up | How have you been? |
+| How have you been? | How the person has been lately | How have you been? |
 
 What follows is a **past participle**: *been, seen, eaten, done, tried*.
 
 ### When it's not HAVE YOU
-If `have` means possession, modern American English uses `do`: *Do you have a car?* *Have you a car?* belongs in old novels. British speakers also say *Have you got a car?*, which Americans understand but use less.
+If `have` means possession, modern American English uses `do`: *Do you have a car?* *Have you a car?* is very old-fashioned. British speakers also say *Have you got a car?*, which Americans understand but use less.
 ## Why it matters
-These questions invite stories. *Do you like Italian food?* gets a yes. *Have you ever tried making pasta?* gets a conversation. They also come at you quickly, because `have you` is often squeezed to something like *havya* or just *ya*.
+These questions get longer answers. To *Do you like Italian food?*, people often answer just *yes*. To *Have you ever tried making pasta?*, they usually tell you more. You also need to recognize them when you listen: in fast speech, `have you` often sounds like *havya* or just *ya*.
 ## Examples
 - Have you ever lived abroad? = Você já morou fora?
 - Have you heard from Lucas? = Você teve notícias do Lucas?
@@ -46,8 +46,8 @@ Theo: Barely. Have you ever been?
 Nina: Once, in 2018. I went skiing and spent the whole time out of breath.
 > Nina answers with *Once, in 2018*, then switches to `went`, because now there's a date.
 ## Make it stick
-- Memorize the frames as single blocks of sound: *have-you-ever-been*, *have-you-seen-my*.
-- Prepare three *Have you ever...?* questions before a language exchange. They fill any silence.
+- Say each model as if it were one long word: *have-you-ever-been*, *have-you-seen-my*.
+- Prepare three *Have you ever...?* questions before you talk to a language partner. You can use them when nobody knows what to say.
 - After asking one, follow up in the past simple: *When did you go? Did you like it?*
 ## Common mistakes
 - Answering *Yes, I have been in 2018.* Say *Yes, I went in 2018.*
@@ -56,7 +56,7 @@ Nina: Once, in 2018. I went skiing and spent the whole time out of breath.
 ## How firm is this
 - rule: *Have you* plus past participle doesn't go with a finished time.
 - preference: Americans often say *Did you eat yet?* where British speakers prefer *Have you eaten yet?*
-- informal: In casual speech *have* disappears: *You ever been to Miami? You seen my keys?*
+- informal: In casual speech people often leave out *have*: *You ever been to Miami? You seen my keys?*
 - tendency: *Have you got* is far more common in British English than in American English.
 ## Check yourself
 Q: Which question fits a chat about someone's life experience?
@@ -65,4 +65,4 @@ Q: Which question fits a chat about someone's life experience?
 - [ ] Have you ever broke a bone?
 > `Have you ever` plus the past participle `broken`. *Did you ever break a bone?* also works in American English.
 ## Remember this
-Have you asks about any time up to now. The moment a date appears, switch to did.
+Use have you to ask about any time up to now. If you say when it happened, use did.

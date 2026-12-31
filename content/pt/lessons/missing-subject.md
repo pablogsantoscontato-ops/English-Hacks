@@ -1,12 +1,12 @@
 ---
 title: Não esqueça o sujeito da frase
-summary: O português pode começar pelo verbo. O inglês quase nunca pode, nem quando é só o tempo lá fora.
+summary: O português pode começar pelo verbo. O inglês quase nunca pode, nem em frases sobre o clima.
 ---
 
 ## The idea
-"Está chovendo. É tarde. Tem um problema." O português dispensa o sujeito com tranquilidade, porque o verbo já costuma dizer quem é. Os verbos em inglês trazem pouquíssima dessa informação, então a frase precisa de algo na primeira posição.
+"Está chovendo. É tarde. Tem um problema." O português muitas vezes deixa o sujeito de fora, porque o verbo já costuma dizer quem é. Os verbos em inglês trazem pouquíssima dessa informação, então a frase precisa de algo na primeira posição.
 
-Quando não há sujeito de verdade, o inglês coloca um substituto:
+Quando não há sujeito de verdade, o inglês usa *it* ou *there* no lugar:
 - `It` para clima, horário, distância e comentários gerais: *It's cold. It's late. It's far. It's hard to say.*
 - `There` para dizer que algo existe: *There's a problem. There are two options.*
 
@@ -16,25 +16,25 @@ Quando não há sujeito de verdade, o inglês coloca um substituto:
 | Faz tempo. | It's been a while. |
 | Parece bom. | It looks good. |
 
-Repare na segunda linha. Para existência, "ter" vira `there is`, nunca *have*.
+Repare na segunda linha. Quando "ter" quer dizer que algo existe, ele vira `there is`, nunca *have*.
 
 ## Why it matters
-*Is good* talvez seja a marca mais reconhecível de quem fala português ou espanhol. É minúscula, se repete em toda conversa e tem conserto total. Um som a mais, *it's* em vez de *is*, e centenas de frases ficam certas.
+Dizer *Is good* em vez de *It's good* é um erro muito comum de quem fala português ou espanhol. Ele aparece em toda conversa, mas é fácil de corrigir: diga *it's* em vez de *is*.
 
 ## Pairs
-- Existência usa *there is*.
-- O sujeito não pode ficar vazio.
+- Para dizer que algo existe, use *there is*.
+- A frase precisa de um sujeito. Aqui é *it*.
 - Um sujeito basta.
-- Objetos também somem. *Like* precisa de um.
+- Depois de *like*, diga do que você gosta. Aqui é *it*.
 
 ## Scenes
 @ Ligando para um hotel
 > *There* apresenta o quarto. Daí em diante, `it` se refere a ele.
 
 ## Make it stick
-- Faça de `it's` uma unidade. Diga *itsgood, itslate, itstrue* até o T e o S saírem sem esforço.
-- Sempre que pensar "tem" ou "tinha" para existência, troque por `there's` ou `there was`.
-- Confira suas últimas cinco mensagens em inglês. Todo verbo tem alguém na frente?
+- Pratique `it's` junto com a palavra seguinte: *itsgood, itslate, itstrue*. Repita até ficar fácil.
+- Sempre que pensar "tem" ou "tinha" para dizer que algo existe, use `there's` ou `there was`.
+- Confira suas últimas cinco mensagens em inglês. Todo verbo tem um sujeito antes?
 
 ## Common mistakes
 - Dizer *It has a problem* para "Tem um problema". Isso quer dizer que uma coisa específica tem defeito.
@@ -51,4 +51,4 @@ Q: Como se pergunta "Tem um banheiro aqui?"
 > Você pergunta se algo existe, então use `is there`.
 
 ## Remember
-Ponha algo na frente do verbo. Se não houver ninguém, use *it* ou *there*.
+Sempre ponha um sujeito antes do verbo. Se não houver, use *it* ou *there*.

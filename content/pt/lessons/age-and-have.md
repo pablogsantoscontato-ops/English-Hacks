@@ -1,10 +1,10 @@
 ---
 title: Pare de dizer *I have 25 years*
-summary: Em português a gente tem fome, medo e anos. Em inglês a gente é ou está. Uma troca resolve uma família inteira de erros.
+summary: Para idade, fome e medo, o português usa "ter" ou "estar com". O inglês usa o verbo *be*. Aprenda isso e evite vários erros de uma vez.
 ---
 
 ## The idea
-Em português você *tem* anos, fome, sede, medo, sono e razão. Em inglês você **é ou está** com idade, faminto, sedento, com medo, sonolento e certo. Onde o português usa "ter" ou "estar com" mais um substantivo, o inglês costuma usar `be` mais um adjetivo.
+Em português você diz que *tem* 25 anos, fome, sede ou medo. Em inglês você usa o verbo **be**: *I am 25, I am hungry, I am thirsty, I am afraid*. Onde o português usa "ter" ou "estar com" mais um substantivo, o inglês costuma usar `be` mais um adjetivo.
 
 | Português | Inglês |
 | Tenho 25 anos | I'm 25 (years old) |
@@ -18,7 +18,7 @@ Em português você *tem* anos, fome, sede, medo, sono e razão. Em inglês voc�
 Alguns problemas de saúde usam `have`: *I have a headache, a cold, a fever*. Esses são substantivos, coisas que você pega ou sente, e não descrições de você.
 
 ## Why it matters
-São frases do primeiro dia. Sua idade, sua fome e se você está com frio aparecem o tempo todo, então um único erro se repete por anos. A boa notícia é que tudo segue um padrão só. Mude uma vez e uma dúzia de frases melhora.
+Você precisa dessas frases desde o começo. Sua idade, sua fome e se você está com frio aparecem o tempo todo, então um único erro se repete por anos. A boa notícia é que tudo segue um padrão só. Aprenda uma vez e você corrige muitas frases.
 
 ## Pairs
 - Ou só *I'm 30*. Nunca *I'm 30 years*.
@@ -31,14 +31,14 @@ São frases do primeiro dia. Sua idade, sua fome e se você está com frio apare
 > *I'm fine, I'm thirsty, you were right*. Em português, duas dessas usariam "ter" ou "com".
 
 ## Make it stick
-- Ligue à pergunta. *How old are you?* já traz o verbo de que você precisa.
-- Aproveite os gatilhos: toda vez que sentir fome nesta semana, pense *I'm hungry*, nunca a versão em português.
-- Pratique como um ritmo: *I'm hungry, I'm thirsty, I'm tired, I'm cold.*
+- Lembre da pergunta. *How old are you?* já traz o verbo de que você precisa.
+- Toda vez que sentir fome nesta semana, pense *I'm hungry*, não a frase em português.
+- Diga estas quatro em sequência, em voz alta: *I'm hungry, I'm thirsty, I'm tired, I'm cold.*
 
 ## Common mistakes
-- Dizer *I'm agree*, que é o problema contrário. `Agree` é um verbo, então é `I agree`.
+- Dizer *I'm agree*, que é o erro contrário: usar *be* onde não precisa. `Agree` é um verbo, então é `I agree`.
 - Escrever *a 25 years old man*. Antes de um substantivo é *a 25-year-old man*, sem s.
-- Dizer *I'm hot* na situação errada. Para temperatura está certo, mas também pode significar atraente. O contexto costuma deixar claro.
+- Dizer *I'm hot* sem pensar na situação. Para temperatura está certo, mas também pode significar atraente. O contexto costuma deixar claro.
 
 ## Claims
 - Idade usa *be*. Não existe versão padrão com *have*.

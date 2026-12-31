@@ -4,13 +4,13 @@ line: Note um padrão, entenda e depois use.
 ---
 
 ## what
-Saber como o inglês junta as palavras e reconhecer isso em frases reais. A regra é um atalho para entender, não a meta final.
+Saber como o inglês junta as palavras e reconhecer isso em frases reais. A regra ajuda a entender mais rápido, mas não é a meta final.
 
 ## why
-A gramática conta quando aconteceu, quem fez e quanta certeza você tem. *I lived here* e *I've lived here* não contam a mesma história.
+A gramática conta quando aconteceu, quem fez e quanta certeza você tem. *I lived here* e *I've lived here* não querem dizer a mesma coisa.
 
 ## how
-- Parta de frases que você já encontrou e depois busque a explicação.
+- Comece por frases que você já encontrou e depois busque a explicação.
 - Aprenda a estrutura junto com a situação em que as pessoas a usam.
 - Compare as que você confunde, lado a lado.
 - Use em frases sobre você e receba correções.

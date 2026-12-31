@@ -1,17 +1,17 @@
 ---
 title: Reading
-line: Meet words and structures at your own speed.
+line: See words and structures at your own speed.
 methods: extensive-reading, contextual-learning, retrieval-practice
 lessons: context-over-translation, acquire-vocabulary, understanding-beats-translating
 ---
 
 ## What it is
 
-Understanding written English, from messages and menus to articles and novels. It includes reading for the general idea and reading for a detail.
+Understanding written English, from messages and menus to articles and novels. It includes reading for the general idea and reading to find a piece of information.
 
 ## Why it matters
 
-On the page, nothing goes by too fast. You can see how sentences are built, notice spelling, and meet the same useful words many times.
+In a text, you control the speed. You can see how sentences are built, notice how words are spelled, and see the same useful words many times.
 
 ## How to develop it
 

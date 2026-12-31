@@ -27,12 +27,12 @@ It grows vocabulary, reading speed and your sense of what sounds right. And it's
 
 ## How to practice?
 
-1. Open a book and read one page. If more than a few words stop you, choose an easier one.
+1. Open a book and read one page. If you don't know many of the words, choose an easier one.
 2. Read for 15 minutes without a dictionary.
 3. Skip words you don't need for the story.
-4. Quit books that bore you. That's allowed.
+4. If a book is boring, stop and choose another one.
 5. Try listening to the audiobook at the same time.
 
 ## Example
 
-You read a short graded mystery in a week. The word `suspicious` appears about ten times: a suspicious man, a suspicious noise, *she looked suspicious*. You never looked it up, and you know it.
+In a week, you read a short mystery story for learners. The word `suspicious` appears about ten times: a suspicious man, a suspicious noise, *she looked suspicious*. You never looked it up, and now you know what it means.

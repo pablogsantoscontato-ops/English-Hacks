@@ -4,7 +4,7 @@ skills: vocabulary, speaking
 time: 10 minutes a day
 need: Anything you're reading or watching
 line: Learn groups of words, not single words.
-summary: Collect ready-made pieces of language that you can use right away.
+summary: Learn ready-made phrases that you can use right away.
 lessons: learn-phrases, collocations, make-vs-do
 study_title: Formulaic sequences and perceived oral proficiency: putting a Lexical Approach to the test
 study_authors: Frank Boers, June Eyckmans, Jenny Kappel, Hélène Stengers and Murielle Demecheleer
@@ -16,11 +16,11 @@ study_note: The authors call it a small-scale experiment, with 32 students.
 
 ## What is it?
 
-Learning words in the groups they normally travel in: *make a decision*, *on the other hand*, *I'm looking forward to it*.
+Learning words in the groups they're normally used in: *make a decision*, *on the other hand*, *I'm looking forward to it*.
 
 ## How does it work?
 
-A chunk is stored and used as one piece. The preposition, the article and the order are already inside, so there's less to build while you speak.
+A group of words like this is called a chunk. You learn it as one unit, with the preposition, the article and the order already right, so you build less while you speak.
 
 ## Why use it?
 
@@ -30,7 +30,7 @@ It makes you quicker and more accurate at once. It also stops you from translati
 
 1. When a new word appears, look at the words on both sides.
 2. Write down the whole group.
-3. Say it in one breath, three times.
+3. Say it three times, without pausing in the middle.
 4. Change one part to make it true for you.
 5. Use it in a message or a conversation the same day.
 

@@ -1,6 +1,6 @@
 ---
 title: Pronunciation
-line: Be easy to understand, and hear more of what others say.
+line: Be easy to understand, and understand more of what others say.
 methods: shadowing, pronunciation-training, many-voices
 lessons: sentence-stress, schwa, final-consonants
 ---
@@ -11,13 +11,13 @@ The sounds, stress and rhythm of English. The goal is to be clear, not to lose y
 
 ## Why it matters
 
-Clear stress and endings save you from repeating yourself. It works in the other direction too: once you know how `want to` becomes *wanna*, you start hearing it.
+Clear stress and endings save you from repeating yourself. It also helps you listen: once you know that `want to` often sounds like *wanna*, you start recognizing it when others speak.
 
 ## How to develop it
 
-- Begin with rhythm: strong words long and clear, small words short.
+- Begin with rhythm: say the strong words long and clear, and the small words fast.
 - Work on one sound or pattern at a time.
-- Train your ear along with your mouth.
+- Practice hearing the sounds as well as saying them.
 - Record yourself and compare.
 
 ## Activities to try

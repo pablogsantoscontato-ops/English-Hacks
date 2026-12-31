@@ -4,7 +4,7 @@ skills: vocabulary, acquisition
 time: While you read or watch
 need: A story, an article or a show
 line: Work out the word from the words around it.
-summary: Use the situation to understand a word, and save the situation with it.
+summary: Use the situation to understand a word, and write down the situation with it.
 lessons: context-over-translation, understanding-beats-translating, get
 study_title: The Effects of Context on Incidental Vocabulary Learning
 study_authors: Stuart Webb
@@ -23,7 +23,7 @@ The sentence gives you clues, and guessing makes you think about them. You also 
 
 ## Why use it?
 
-Common words change meaning all the time. `Run` a company, `run` late and `run` into a friend have little to do with running. Context tells you which one it is.
+Common words change meaning all the time. `Run` a company, `run` late and `run` into a friend have little to do with moving fast on your feet. Context tells you which one it is.
 
 ## How to practice?
 
@@ -35,4 +35,4 @@ Common words change meaning all the time. `Run` a company, `run` late and `run` 
 
 ## Example
 
-*He was so exhausted that he fell asleep in his shoes.* You don't know `exhausted`, but falling asleep in your shoes says it all: very, very tired. The image stays longer than *exausto* on a list.
+*He was so exhausted that he fell asleep in his shoes.* You don't know `exhausted`, but falling asleep in your shoes says it all: very, very tired. This scene is easier to remember than *exausto* on a list.

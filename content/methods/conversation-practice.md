@@ -19,11 +19,11 @@ Regular talks with a real person, where you both have to understand each other. 
 
 ## How does it work?
 
-When something isn't clear, you ask, repeat and rephrase. Those small repairs show you the gap between what you said and what works, right when you care about it.
+When something isn't clear, you ask, repeat and rephrase. That way you see the difference between what you said and what people understand, right when you need it.
 
 ## Why use it?
 
-You practice listening, reacting and finding words at the same time, at real speed. No solo exercise covers all of that.
+You practice listening, reacting and finding words at the same time, at real speed. No exercise you do alone trains all of that.
 
 ## How to practice?
 
@@ -35,4 +35,4 @@ You practice listening, reacting and finding words at the same time, at real spe
 
 ## Example
 
-You say *I passed the weekend at the beach*. Your partner asks, *You passed by the beach?* You explain, and they say, *Oh, you spent the weekend there!* You answer, *Yes, I spent the weekend there*. You won't forget `spend`.
+You say *I passed the weekend at the beach*. Your partner asks, *You passed by the beach?* You explain, and they say, *Oh, you spent the weekend there!* You answer, *Yes, I spent the weekend there*. Because of this conversation, you'll remember `spend`.

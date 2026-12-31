@@ -73,7 +73,7 @@ export function whyPage({ lang = 0 }) {
   const door = (d) => `<li><div class="door-top"><span class="door-arch">${icon(d.icon)}</span>${speakButton(d.say[0])}</div><h3>${d.title}</h3><p class="door-text">${esc(smart(d.text))}</p>
 <div class="door-say"><p class="ex-en" lang="en">${esc(smart(d.say[0]))}</p>${translation(d.say[1])}</div><a class="door-go" href="${d.link[0]}">${esc(smart(d.link[1]))}${icon('arrow-right')}</a></li>`;
   const body = `<div class="wrap page-top"><div class="digest-hero">
-<header class="page-head"><h1>What English can open for you</h1><p class="lede">English isn’t only a school subject or a line on your résumé. It gives you access to jobs, information, stories and people you can’t reach today.</p><div class="button-row"><a class="btn btn-primary" href="#doors">See where it helps</a><a class="btn btn-quiet" href="#reason">Find your reason</a></div></header>
+<header class="page-head"><h1>How English can help you</h1><p class="lede">English isn’t only a school subject or a line on your résumé. It gives you access to jobs, information, stories and people you can’t reach today.</p><div class="button-row"><a class="btn btn-primary" href="#doors">See where it helps</a><a class="btn btn-quiet" href="#reason">Find your reason</a></div></header>
 ${DOOR}</div></div>
 <section class="section wrap" data-reveal><div class="section-head"><h2>How many people use English?</h2><p>Three numbers help you see it.</p></div>
 <ul class="why-facts">${FACTS.map(([n, text, href, label, pt], i) => `<li><strong>${lang ? pt || n : n}</strong>${FACT_ART[i]}<p>${text}</p>${source(href, label)}</li>`).join('')}</ul></section>
@@ -94,6 +94,6 @@ ${DOOR}</div></div>
 <section class="wrap why-end" data-reveal><div class="closing"><h2>You don’t need to be ready. You need to start.</h2><p>Everyone who learned English started with a few words. Your first step can be a four-minute lesson today.</p><div class="button-row"><a class="btn btn-primary" href="index.html#where">See where to start</a><a class="btn btn-quiet" href="plan.html">See the one-year plan</a></div></div></section>`;
   return {
     path: 'why-english.html', active: 'why', title: 'Why learn English', bodyClass: 'page-why', body,
-    description: 'What English can open in your career, studies, culture, travel and daily life, with real numbers and no miracle promises.',
+    description: 'How English can help in your career, studies, culture, travel and daily life, with real numbers and no miracle promises.',
   };
 }

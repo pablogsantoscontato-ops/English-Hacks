@@ -4,7 +4,7 @@ skills: memory
 time: One review before bed, one after waking
 need: A regular night's sleep
 line: Study in the evening, sleep, review in the morning.
-summary: Let your brain do part of the work between two short sessions.
+summary: Sleep between two short study sessions helps you remember more.
 lessons: consistency, spaced-review, weekly-plan
 study_title: Relearn Faster and Retain Longer: Along With Practice, Sleep Makes Perfect
 study_authors: Stéphanie Mazza, Emilie Gerbier, Marie-Paule Gustin and colleagues
@@ -15,15 +15,15 @@ study_finding: 40 people learned foreign vocabulary in two sessions, 12 hours ap
 
 ## What is it?
 
-Placing your study around sleep, so that a night falls between learning something and reviewing it.
+It means learning something in the evening and reviewing it in the morning, with a night's sleep in between.
 
 ## How does it work?
 
-During sleep, the brain reactivates recent memories and makes them more stable. This is called consolidation. A short review the next morning then builds on something firmer.
+During sleep, the brain reactivates recent memories and makes them more stable. This is called consolidation. So when you review the next morning, you usually remember more and need less time.
 
 ## Why use it?
 
-It costs no extra time. You divide the same minutes into two. It's also a good reason not to trade sleep for study.
+It costs no extra time. You study the same number of minutes, but in two parts. It's also a good reason not to trade sleep for study.
 
 ## How to practice?
 

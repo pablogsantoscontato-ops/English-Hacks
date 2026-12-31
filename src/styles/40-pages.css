@@ -35,8 +35,8 @@ main > .section:last-child:not(.section-tint) { padding-bottom: var(--s9); }
 .bench-note { color: var(--on-deep-2); font-size: var(--t-sm); margin-top: var(--s4); min-height: 4.6em; transition: opacity var(--base); }
 .bench-note a { color: #fff; }
 [data-mode='paper'] .bench-note span { display: none; }
-[data-mode='paper'] .bench-note::before { content: 'This is how it’s written. Switch to Out loud to see what your ears receive. '; }
-:lang(pt) [data-mode='paper'] .bench-note::before { content: 'É assim que se escreve. Mude para Em voz alta e veja o que chega aos seus ouvidos. '; }
+[data-mode='paper'] .bench-note::before { content: 'This is how it’s written. Choose Spoken to see how it sounds. '; }
+:lang(pt) [data-mode='paper'] .bench-note::before { content: 'É assim que se escreve. Escolha Falado para ver como soa. '; }
 .bench-picks { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--deep-line); }
 .bench-picks button { min-height: 3.25rem; padding: var(--s2); font-size: var(--t-sm); font-weight: 560; color: var(--on-deep-2); position: relative; transition: color var(--fast), background var(--fast); }
 .bench-picks button + button { border-left: 1px solid var(--deep-line); }

@@ -3,8 +3,8 @@ title: Repeated Listening
 skills: listening
 time: 10 minutes a day
 need: A clip of one minute or less, with a transcript
-line: Play one short clip until every word is clear.
-summary: Go back to the same short clip and hear a little more each time.
+line: Play one short clip until you understand every word.
+summary: Go back to the same short clip and understand a little more each time.
 lessons: connected-speech, improve-listening, use-subtitles
 study_title: The Effects of Listening Support on the Listening Performance of EFL Learners
 study_authors: Anna Ching-Shyang Chang and John Read
@@ -16,7 +16,7 @@ study_note: It measured understanding in a test, not progress over months.
 
 ## What is it?
 
-Hearing the same short recording several times, with a different goal each time. It's the opposite of extensive listening: a small amount, looked at closely.
+Hearing the same short recording several times, with a different goal each time. It's the opposite of extensive listening: a very short clip, heard with a lot of attention.
 
 ## How does it work?
 
@@ -36,4 +36,4 @@ It shows you exactly what you missed and why. Often you knew the words, but not 
 
 ## Example
 
-You hear *I shoulda toldja* and write *I should a told ya*. The transcript says *I should have told you*. You listen twice more, and the next day, in a movie, you catch *I shoulda known* straight away.
+You hear *I shoulda toldja* and write *I should a told ya*. The transcript says *I should have told you*. You listen twice more, and the next day, in a movie, you understand *I shoulda known* right away.

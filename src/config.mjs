@@ -3,7 +3,7 @@ export const site = {
   name: 'English Mastery',
   tagline: 'Learn the English people actually speak.',
   description:
-    'A free library of clear, practical lessons on the patterns, sounds and habits that make English click.',
+    'A free library of clear, practical lessons on the patterns, sounds and habits that help you understand and speak English.',
   // Used for canonical links, social cards and the sitemap. Change it if the site moves.
   url: 'https://pablogsantoscontato-ops.github.io/English-Hacks/',
 };
@@ -12,11 +12,11 @@ export const site = {
  *  `use` finishes the sentence "I want to..." on the home page. */
 export const nav = [
   { id: 'start', href: 'index.html#where', label: 'Start here' },
-  { id: 'plan', href: 'plan.html', label: 'Plan', icon: 'route', use: 'Follow a ready-made route', about: 'One year in six stages, with what to do each day.' },
+  { id: 'plan', href: 'plan.html', label: 'Plan', icon: 'route', use: 'Follow a ready-made plan', about: 'One year in six stages, with what to do each day.' },
   { id: 'library', href: 'library.html', label: 'Library', icon: 'book-open', use: 'Learn something specific', about: 'Short lessons you can search and filter by topic.' },
   { id: 'grammar', href: 'grammar.html', label: 'Grammar', icon: 'puzzle', use: 'Look up a rule quickly', about: 'Twenty topics on one page, with ready phrases.' },
   { id: 'methods', href: 'methods.html', label: 'Methods', icon: 'brain', use: 'Find a better way to study', about: 'What to do with your study time, step by step.' },
-  { id: 'pillars', href: 'pillars.html', label: 'Pillars', icon: 'blocks', use: 'See what I need to work on', about: 'The seven skills that hold your English up.' },
+  { id: 'pillars', href: 'pillars.html', label: 'Pillars', icon: 'blocks', use: 'See what I need to work on', about: 'The seven areas of English and how to improve each one.' },
   { id: 'summary', href: 'summary.html', label: 'Summary', icon: 'list', use: 'Review everything at once', about: 'The whole site on one page, also as a PDF.' },
 ];
 /** Footer pages. The ones marked `menu` are in the phone menu too. */
@@ -47,16 +47,16 @@ export const lessonOrder = [
 export const baseLessons = ['verb-to-be', 'statements-and-questions'];
 
 export const categories = [
-  { id: 'grammar', icon: 'puzzle', name: 'Grammar That Actually Matters', blurb: 'The few structures that carry most of your sentences.' },
-  { id: 'vocabulary', icon: 'book-open', name: 'Vocabulary & Expressions', blurb: 'Words that stay, learned with their neighbors.' },
-  { id: 'phrasal', icon: 'blocks', name: 'Phrasal Verbs & Collocations', blurb: 'The partnerships that make English sound like English.' },
-  { id: 'thinking', icon: 'brain', name: 'Think in English', blurb: 'Skip the translation step between idea and word.' },
-  { id: 'listening', icon: 'ear', name: 'Listening & Comprehension', blurb: 'Hear the words you already know, at full speed.' },
-  { id: 'pronunciation', icon: 'audio-lines', name: 'Pronunciation & Accent', blurb: 'Rhythm first, single sounds second.' },
-  { id: 'fluency', icon: 'mic', name: 'Fluency & Speaking', blurb: 'Keep talking when the word won’t come.' },
-  { id: 'natural', icon: 'message-circle', name: 'Speak More Naturally', blurb: 'Trade textbook lines for what people say.' },
-  { id: 'mistakes', icon: 'spell-check', name: 'Common English Mistakes', blurb: 'The slips Portuguese speakers make most, fixed.' },
-  { id: 'strategies', icon: 'route', name: 'Learning Strategies', blurb: 'Study less often by accident and more by design.' },
+  { id: 'grammar', icon: 'puzzle', name: 'Grammar That Actually Matters', blurb: 'The structures you use in almost every sentence.' },
+  { id: 'vocabulary', icon: 'book-open', name: 'Vocabulary & Expressions', blurb: 'Learn words together with the ones that usually come with them.' },
+  { id: 'phrasal', icon: 'blocks', name: 'Phrasal Verbs & Collocations', blurb: 'Verbs and words that are normally used together.' },
+  { id: 'thinking', icon: 'brain', name: 'Think in English', blurb: 'Go straight from the idea to English, without translating first.' },
+  { id: 'listening', icon: 'ear', name: 'Listening & Comprehension', blurb: 'Recognize the words you already know at normal speed.' },
+  { id: 'pronunciation', icon: 'audio-lines', name: 'Pronunciation & Accent', blurb: 'Learn the rhythm of the sentence first, then each sound.' },
+  { id: 'fluency', icon: 'mic', name: 'Fluency & Speaking', blurb: 'Keep talking even when you can’t find a word.' },
+  { id: 'natural', icon: 'message-circle', name: 'Speak More Naturally', blurb: 'Replace textbook phrases with what people really say.' },
+  { id: 'mistakes', icon: 'spell-check', name: 'Common English Mistakes', blurb: 'The mistakes Portuguese speakers make most, with the correct form.' },
+  { id: 'strategies', icon: 'route', name: 'Learning Strategies', blurb: 'Study with a plan and remember more.' },
 ];
 
 /** What a study method can help with. A method can belong to more than one. */
@@ -80,7 +80,7 @@ export const homeMethods = ['shadowing', 'spaced-repetition', 'self-talk'];
 export const methodProblems = [
   { problem: 'I forget words a week later', method: 'spaced-repetition' },
   { problem: 'I understand, but I can’t speak', method: 'self-talk' },
-  { problem: 'Movies are too fast for me', method: 'captioned-video' },
+  { problem: 'People in movies speak too fast for me', method: 'captioned-video' },
   { problem: 'I translate everything in my head', method: 'thinking-in-english' },
   { problem: 'People ask me to repeat myself', method: 'pronunciation-training' },
   { problem: 'I’ve stopped improving', method: 'deliberate-practice' },
@@ -107,11 +107,11 @@ export const startPath = [
 
 /** How a lesson labels the strength of each claim it makes. */
 export const claimTypes = {
-  rule: { label: 'Grammar rule', blurb: 'Break it and the sentence is wrong in standard English.', example: '*She doesn’t like it*, never *She doesn’t likes it*.' },
+  rule: { label: 'Grammar rule', blurb: 'If you don’t follow it, the sentence is wrong in standard English.', example: '*She doesn’t like it*, never *She doesn’t likes it*.' },
   tendency: { label: 'Usage tendency', blurb: 'What usually happens, with exceptions.', example: '*Any* is common in questions, but *some* appears there too.' },
-  preference: { label: 'Native preference', blurb: 'Several options are correct, and one is favored.', example: 'Americans often say *Did you eat yet?*' },
-  informal: { label: 'Informal usage', blurb: 'Normal among friends, out of place in formal writing.', example: '*Gonna, wanna, gotta.*' },
-  context: { label: 'Depends on context', blurb: 'The situation decides which choice fits.', example: '*Pass me that* is fine with your brother.' },
+  preference: { label: 'Native preference', blurb: 'Several options are correct, but native speakers use one of them more.', example: 'Americans often say *Did you eat yet?*' },
+  informal: { label: 'Informal usage', blurb: 'Normal among friends, but not in formal writing.', example: '*Gonna, wanna, gotta.*' },
+  context: { label: 'Depends on context', blurb: 'The right choice changes with the situation.', example: '*Pass me that* works with a brother, but sounds rude with a stranger.' },
   research: { label: 'Research finding', blurb: 'Supported by studies of how people learn.' },
   advice: { label: 'Practical advice', blurb: 'A technique that is worth trying and adapting.' },
 };
@@ -119,7 +119,7 @@ export const claimTypes = {
 export const specimenLabels = {
   fix: ['Not quite', 'Better'],
   natural: ['Textbook', 'Everyday'],
-  sound: ['On paper', 'Out loud'],
+  sound: ['Written', 'Spoken'],
   idea: ['Instead of', 'Try'],
 };
 
@@ -127,25 +127,25 @@ export const specimenLabels = {
 export const rhythmSentences = [
   {
     label: 'Making plans', lesson: 'connected-speech',
-    note: '“What are you” melts into one word, “going to” shrinks to “gonna”, and only “do” gets real time.',
+    note: '“What are you” sounds like one word, “going to” becomes “gonna”, and only “do” is said slowly and clearly.',
     tokens: [['What', 'Whad'], ['are', 'da'], ['you', 'ya'], ['going to', 'gonna'], ['do?', 'do?', 1]],
     joins: [1, 2],
   },
   {
     label: 'Regrets', lesson: 'connected-speech',
-    note: '“Should have” becomes “shoulda”, and “him” loses its H. The message rides on “told”.',
+    note: '“Should have” becomes “shoulda”, and “him” loses its H. The strongest word is “told”.',
     tokens: [['I', 'I'], ['should', 'should'], ['have', 'a'], ['told', 'told', 1], ['him.', '’im.']],
     joins: [2],
   },
   {
     label: 'Lunch', lesson: 'contractions',
-    note: '“Did you” blends into “didja”. In very relaxed speech, you may even hear “jeet yet?”',
+    note: '“Did you” sounds like “didja”. In very relaxed speech, you may even hear “jeet yet?”',
     tokens: [['Did', 'Did'], ['you', 'ja'], ['eat', 'eat', 1], ['yet?', 'yet?']],
     joins: [1],
   },
   {
     label: 'Coffee', lesson: 'schwa',
-    note: '“A cup of” becomes “a cuppa”. Every small word relaxes into the same lazy vowel.',
+    note: '“A cup of” sounds like “a cuppa”. The small words “a” and “of” have the same weak sound, “uh”.',
     tokens: [['I', 'I'], ['want', 'wan'], ['to', 'na'], ['get', 'get'], ['a', 'a'], ['cup', 'cup', 1], ['of', 'pa'], ['coffee.', 'coffee.', 1]],
     joins: [2, 6],
   },

@@ -3,7 +3,7 @@ title: Recontar com tempo
 time: 10 minutos, duas vezes por semana
 need: Um cronômetro e um assunto
 line: Conte a mesma história em 4, 3 e depois 2 minutos.
-summary: Repita uma fala curta com menos tempo a cada rodada e sinta que acelera.
+summary: Repita uma fala curta com menos tempo a cada rodada e fale mais rápido e com menos pausas.
 study_finding: 24 estudantes gravaram falas de 4, 3 e 2 minutos. Só os que repetiram o mesmo assunto mantiveram o ganho de fluência em testes posteriores.
 ---
 
@@ -11,10 +11,10 @@ study_finding: 24 estudantes gravaram falas de 4, 3 e 2 minutos. Só os que repe
 Você fala sobre um assunto três vezes seguidas, com um limite menor a cada uma. Professores conhecem como a técnica 4/3/2.
 
 ## how
-Na primeira rodada você procura ideias e palavras. Na segunda e na terceira elas já estão ali, então a atenção pode ir para a fluidez. O limite de tempo tira as pausas longas.
+Na primeira rodada você procura ideias e palavras. Na segunda e na terceira você já sabe o que dizer, então você pode prestar atenção em falar sem parar. O limite de tempo faz você parar menos.
 
 ## why
-Você sente a melhora em dez minutos. É uma boa preparação para entrevistas, apresentações e histórias do dia a dia.
+Você nota a melhora em dez minutos. É uma boa preparação para entrevistas, apresentações e histórias do dia a dia.
 
 ## practice
 1. Escolha algo fácil: seu trabalho, uma viagem, um filme.

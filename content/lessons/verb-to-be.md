@@ -23,7 +23,7 @@ Portuguese has *ser* and *estar*. English uses one verb for both: `to be`.
 *He* and *it* work like *she*. *You* and *we* work like *they*.
 
 ### The negative form
-Add `not` after the verb: *is not*, or *isn't* for short. *I am not* becomes *I'm not*. To ask, swap the two: *She is home* becomes *Is she home?* You never need `do`.
+Add `not` after the verb: *is not*, or *isn't* for short. *I am not* becomes *I'm not*. To ask, put the verb before the person: *She is home* becomes *Is she home?* You never need `do`.
 ## Why it matters
 With this verb you say your name, your job, where you are and how you feel.
 ## Examples
@@ -41,7 +41,7 @@ With this verb you say your name, your job, where you are and how you feel.
 Ana: Hi, I'm Ana. Are you a friend of Mark's?
 Leo: Yes, I am. Is he here?
 Ana: He isn't here yet.
-> Four forms of the same verb, and you already have a chat.
+> With this one verb, you can already have a short conversation.
 ## Make it stick
 - Say three true things about yourself: *I'm at home. I'm tired. I'm not hungry.*
 - Turn each one into a question: *Are you at home?*
@@ -58,4 +58,4 @@ Q: How do you say that she is not at home?
 - [x] She isn't home.
 > With *to be*, add *not* after the verb. You don't use *do*.
 ## Remember this
-AM, IS, ARE. Put the verb first to ask, and add NOT to deny.
+AM, IS, ARE. Put the verb first to ask, and add NOT for the negative.

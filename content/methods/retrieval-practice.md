@@ -10,21 +10,21 @@ study_title: Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Rete
 study_authors: Henry L. Roediger III and Jeffrey D. Karpicke
 study_source: Psychological Science, 2006
 study_url: https://pubmed.ncbi.nlm.nih.gov/16507066/
-study_finding: Rereading a passage was better five minutes later. After two days and after a week, students who had recalled it from memory remembered far more.
+study_finding: Rereading a passage was better five minutes later. After two days and after a week, students who had tried to write it from memory remembered far more.
 study_note: The texts were in the students' own language, but the principle has been tested with vocabulary in other languages too.
 ---
 
 ## What is it?
 
-Bringing back what you've studied without looking. Active recall works card by card. Here you rebuild a whole lesson, article or episode.
+It means trying to remember what you studied, without looking. In active recall, you test one word or phrase at a time. Here you try to remember a whole lesson, article or episode.
 
 ## How does it work?
 
-Rebuilding forces you to connect ideas, not just recognize them. The gaps you find show you what to look at again.
+To tell the whole thing again, you have to remember the ideas and put them in order. What you can't remember is what you need to review.
 
 ## Why use it?
 
-It takes five minutes and turns something you watched into something you can use. It's also honest: you find out right away what stayed.
+It takes five minutes and helps you use what you watched or read. You also find out right away what you learned and what you didn't.
 
 ## How to practice?
 
@@ -36,4 +36,4 @@ It takes five minutes and turns something you watched into something you can use
 
 ## Example
 
-You finish a video about New York and record a voice memo: *The guy lives in Queens. He pays two thousand dollars for one room. He says it's worth it because...* You can't remember why, so you check. *Because of the food.* Now it's yours.
+You finish a video about New York and record a voice memo: *The guy lives in Queens. He pays two thousand dollars for one room. He says it's worth it because...* You can't remember why, so you check. *Because of the food.* Now you'll remember it better.

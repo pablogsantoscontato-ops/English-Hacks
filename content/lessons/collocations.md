@@ -2,7 +2,7 @@
 title: Collocations, words that belong together
 category: phrasal
 level: Advanced
-summary: Why is it heavy rain but strong wind? Because words have habits, and natural English follows them.
+summary: Why is it heavy rain but strong wind? Because some words are usually said together, and natural English uses those combinations.
 kind: natural
 before: strong rain, heavy wind
 after: heavy rain, strong wind
@@ -11,11 +11,11 @@ related: make-vs-do, learn-phrases, context-over-translation
 ---
 
 ## The idea
-English says `heavy rain`, `strong wind` and `thick fog`. Swap the adjectives and the grammar is still perfect, but something feels off. Words keep company with certain partners, and those partnerships are called **collocations**.
+English says `heavy rain`, `strong wind` and `thick fog`. Swap the adjectives and the grammar is still perfect, but the sentence sounds strange. Some words are usually said together, and these combinations are called **collocations**.
 
-You have hundreds in Portuguese. You say *chuva forte* and *café forte*, and you'd never say *chuva potente*. Nobody taught you why. You just heard it.
+You have hundreds in Portuguese. You say *chuva forte* and *café forte*, and you'd never say *chuva potente*. Nobody taught you why. You learned it by hearing it.
 
-| Partner | Goes with |
+| Word | Goes with |
 | heavy | rain, traffic, smoker, accent |
 | strong | coffee, wind, opinion, accent |
 | deeply | sorry, moved, concerned |
@@ -23,9 +23,9 @@ You have hundreds in Portuguese. You say *chuva forte* and *café forte*, and yo
 | fast | food, car, learner |
 | quick | question, shower, look |
 
-Look at `accent`. It takes both. Collocations are habits, and some words have more than one.
+Look at `accent`. You can say *a heavy accent* or *a strong accent*. Some words have more than one common combination.
 ## Why it matters
-Past the intermediate level, much of what sounds *a little foreign* isn't a grammar issue. It's an unexpected partner. Collocations also speed you up, because the second word comes along with the first.
+Past the intermediate level, much of what sounds *a little foreign* isn't a grammar issue. It's a combination that native speakers don't use. Collocations also help you speak faster, because you remember the two words together.
 ## Examples
 - Sorry, I got stuck in heavy traffic. = Desculpa, fiquei preso no trânsito pesado.
 - Can I ask you a quick question? = Posso te fazer uma pergunta rápida?
@@ -33,7 +33,7 @@ Past the intermediate level, much of what sounds *a little foreign* isn't a gram
 - I'm a light sleeper. = Tenho sono leve.
 - It's highly unlikely. = É muito improvável.
 ## Right and wrong
-- We had a strong rain. | We had heavy rain. | Rain and traffic are heavy.
+- We had a strong rain. | We had heavy rain. | For rain and traffic, use *heavy*.
 - I took a coffee this morning. | I had coffee this morning. | You *have* or *drink* coffee. You *take* medicine.
 - I'm very agree. | I totally agree. | *Agree* is a verb, so *very* can't modify it.
 ## In real life
@@ -42,23 +42,23 @@ Vic: How was the hotel?
 Sara: I'd highly recommend it. Great location, and the staff went out of their way to help.
 Vic: Is it noisy? I'm a light sleeper.
 Sara: There's heavy traffic during the day, but it's quiet at night.
-> *Highly recommend, great location, light sleeper, heavy traffic*. Each pair arrives as one piece.
+> *Highly recommend, great location, light sleeper, heavy traffic*. Learn each pair as one expression.
 ## Make it stick
 - When you learn a noun, ask three questions: which verb goes before it, which adjective describes it, which preposition follows it?
 - Test a doubtful pair by searching for it in quotation marks. Compare how often each version appears and where.
-- Keep a page for strong nouns such as *decision, attention, risk* and add partners as you find them.
+- Keep a page for common nouns such as *decision, attention, risk* and write down the words that go with them.
 ## Common mistakes
 - Using `very` for everything. *Wide awake, fast asleep* and *brand new* are more natural than *very awake*.
-- Asking *why* too many times. Often the honest answer is habit.
-- Learning rare pairs from long lists before you control the common ones.
+- Looking for a reason for every combination. Often there's no rule: people just say it that way.
+- Learning rare pairs from long lists before you know the common ones.
 ## How firm is this
-- preference: Collocations are shared preferences. Breaking one usually sounds unusual, not ungrammatical.
+- preference: Collocations are preferences, not rules. If you use another word, it usually sounds unusual, but the grammar isn't wrong.
 - rule: *Very* can't modify verbs such as *agree* or *like*. That part is grammar.
-- context: Writers sometimes break collocations on purpose to surprise the reader.
+- context: Writers sometimes use unusual combinations on purpose, to surprise the reader.
 ## Check yourself
 Q: Which sounds natural?
 - [ ] I have a fast question.
 - [x] I have a quick question.
 > `Quick` pairs with short events such as questions, looks and showers.
 ## Remember this
-Don't only ask what a word means. Ask who it hangs out with.
+Don't only ask what a word means. Ask which words usually go with it.

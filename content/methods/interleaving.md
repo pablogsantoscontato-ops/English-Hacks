@@ -19,11 +19,11 @@ Practicing A, C, B, A, B, C instead of A, A, A, then B, B, B. It works best with
 
 ## How does it work?
 
-When ten exercises in a row need the past simple, you stop thinking. When they're mixed, you have to look at each sentence and decide. That decision is the real skill.
+When ten exercises in a row need the past simple, you stop thinking. When they're mixed, you have to look at each sentence and decide. In a conversation, you have to make that decision too.
 
 ## Why use it?
 
-Real conversations are mixed. Nobody warns you that the next five sentences will need `make` and not `do`. It feels harder and slower, and that's normal.
+In real conversations, all the structures come mixed. Nobody warns you that the next five sentences will need `make` and not `do`. Mixed practice feels harder and slower than practicing one topic, and that's normal.
 
 ## How to practice?
 
@@ -35,4 +35,4 @@ Real conversations are mixed. Nobody warns you that the next five sentences will
 
 ## Example
 
-You shuffle these: *I ___ here in 2015. I ___ here since 2015. I ___ here now.* One verb, `live`, and three different times. By the third round, you look for the time word before anything else.
+You shuffle these: *I ___ here in 2015. I ___ here since 2015. I ___ here now.* One verb, `live`, and three different forms. By the third time, you first look for the word that says when (*in, since, now*).

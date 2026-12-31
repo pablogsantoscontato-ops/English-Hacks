@@ -1,10 +1,10 @@
 ---
 title: Por que não existe *informations* em inglês
-summary: *Advice, furniture, homework, news.* O inglês trata algumas coisas como massa, mesmo quando daria para contar.
+summary: *Advice, furniture, homework, news.* Em inglês, alguns substantivos não podem ser contados, mesmo que em português possam.
 ---
 
 ## The idea
-Você nunca diria "três arrozes" no jantar. Arroz é uma massa e, se precisar contar, você usa uma unidade: três sacos, duas xícaras. O inglês faz o mesmo com vários substantivos que o português conta sem problema.
+Você nunca diria "três arrozes" no jantar. Você não conta o arroz. Conta os sacos ou as xícaras: três sacos, duas xícaras. O inglês faz o mesmo com vários substantivos que em português dá para contar.
 
 | Incontável em inglês | Como contar |
 | information | a piece of information, some information |
@@ -16,12 +16,12 @@ Você nunca diria "três arrozes" no jantar. Arroz é uma massa e, se precisar c
 | news | a piece of news, some news |
 | research | a study |
 
-Daí vêm três consequências. **Não há s de plural**, **não há a nem an**, e o verbo fica no **singular**: *The information is wrong. The news was good.*
+Então lembre de três coisas. **Não há s de plural**, **não há a nem an**, e o verbo fica no **singular**: *The information is wrong. The news was good.*
 
 O caso contrário é `people`. Parece singular, mas é plural: *People are waiting.*
 
 ## Why it matters
-São palavras de trabalho. *Informations, feedbacks* e *equipments* aparecem em e-mails, relatórios e entrevistas, onde um pequeno deslize chama mais atenção do que em uma festa.
+Você usa muito essas palavras no trabalho. *Informations, feedbacks* e *equipments* aparecem em e-mails, relatórios e entrevistas, onde as pessoas reparam mais em erros pequenos.
 
 ## Pairs
 - Ou *a piece of information*, se for só uma.
@@ -34,9 +34,9 @@ São palavras de trabalho. *Informations, feedbacks* e *equipments* aparecem em 
 > *Much* vai com `work`, que é incontável. *A few* vai com `details`, que dá para contar.
 
 ## Make it stick
-- Imagine essas palavras como **água**. Você tem um pouco, bastante ou nada. Para contar, precisa de um copo.
+- Pense nessas palavras como **água**. Você não conta a água. Diz "um pouco de água" ou "três copos de água".
 - Aprenda a palavra de contagem junto com o substantivo: `a piece of advice`.
-- Junte com as palavras de quantidade: `much` e `a little` para as que são água, `many` e `a few` para as contáveis.
+- Aprenda também as palavras de quantidade: `much` e `a little` para o que não se conta, `many` e `a few` para o que se conta.
 
 ## Common mistakes
 - Dizer *a work* para "um trabalho". Diga *a job* ou *some work*. *A work* se usa para arte, como em *a work of art*.
@@ -50,7 +50,7 @@ São palavras de trabalho. *Informations, feedbacks* e *equipments* aparecem em 
 
 ## Quiz
 Q: Qual frase está correta?
-> `Equipment` é uma massa: sem s de plural e com verbo no singular.
+> `Equipment` é incontável: não leva s de plural, e o verbo fica no singular.
 
 ## Remember
-Trate *information, advice* e *news* como água. *Some*, não *many*. *A piece*, não *one*.
+*Information, advice* e *news* não têm plural. Diga *some information*, não *many informations*. Para contar, diga *a piece of information*.

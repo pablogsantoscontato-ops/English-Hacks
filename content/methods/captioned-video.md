@@ -23,7 +23,7 @@ You get three clues at once: the image, the sound and the written word. When spe
 
 ## Why use it?
 
-It lets you enjoy real content earlier than you could without help. New words arrive with their pronunciation, spelling and context together.
+It lets you enjoy real content earlier than you could without help. You learn the pronunciation, the spelling and the use of a new word at the same time.
 
 ## How to practice?
 

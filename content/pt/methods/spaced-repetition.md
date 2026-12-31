@@ -3,15 +3,15 @@ title: Repetição espaçada
 time: 10 minutos por dia
 need: Um aplicativo de flashcards, como o Anki, ou cartões de papel
 line: Revise um pouco antes de esquecer.
-summary: Espalhe as revisões por dias e semanas para as palavras ficarem.
-study_finding: Em 48 experimentos com 3.411 estudantes, espaçar teve um efeito de médio a grande. Intervalos mais longos funcionaram melhor que os curtos em testes feitos mais tarde.
+summary: Espalhe as revisões por dias e semanas para não esquecer as palavras.
+study_finding: Em 48 experimentos com 3.411 estudantes, espaçar as revisões teve um efeito de médio a grande. Intervalos mais longos funcionaram melhor que os curtos em testes feitos mais tarde.
 ---
 
 ## what
 Um calendário de revisão com intervalos que crescem: amanhã, em três dias, em uma semana, em um mês. Itens fáceis voltam menos, e os difíceis voltam mais.
 
 ## how
-A memória se fortalece quando você lembra de algo que já começou a se apagar. Revisar cinco vezes na mesma noite é confortável, mas quase todo o esforço se perde.
+Você lembra por mais tempo se revisa quando está começando a esquecer. Revisar cinco vezes na mesma noite é mais fácil, mas ajuda muito pouco.
 
 ## why
 Você lembra mais em menos tempo e para de reaprender as mesmas palavras todo mês.

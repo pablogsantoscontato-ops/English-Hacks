@@ -7,18 +7,18 @@ lessons: stop-freezing, keep-a-conversation-going, say-it-another-way
 
 ## What it is
 
-Building sentences in real time to tell, ask, explain and react. Speaking naturally isn't speaking without mistakes. It's keeping the conversation alive.
+Building sentences in real time to tell, ask, explain and react. Speaking naturally isn't speaking without mistakes. It's keeping the conversation going.
 
 ## Why it matters
 
-Knowing a word and finding it in two seconds are different skills. Only speaking trains the second one, and it shows you what you still can't say.
+Knowing a word and remembering it in two seconds while you speak are different skills. Only speaking practice trains the second one, and it shows you what you still can't say.
 
 ## How to develop it
 
 - Speak a little every day, alone if necessary.
 - Prepare the topics you really talk about: work, family, plans.
-- Learn phrases that buy you time and phrases that ask for help.
-- Talk with real people regularly, and accept being imperfect.
+- Learn phrases that give you time to think and phrases to ask for help.
+- Talk with real people regularly, and accept that you'll make mistakes.
 
 ## Activities to try
 

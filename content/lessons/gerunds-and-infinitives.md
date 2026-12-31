@@ -11,13 +11,13 @@ related: some-any-no, learn-phrases, prepositions-in-on-at
 ---
 
 ## The idea
-When one verb follows another, the second one usually takes one of two shapes: the `-ing` form (*I enjoy cooking*) or the infinitive with `to` (*I want to cook*). Portuguese uses the infinitive in both sentences, so your instinct will push you toward `to` every time.
+When one verb follows another, the second one usually takes one of two shapes: the `-ing` form (*I enjoy cooking*) or the infinitive with `to` (*I want to cook*). Portuguese uses the infinitive in both sentences, so you'll want to use `to` every time.
 
 The first verb makes the choice. `Enjoy`, `finish`, `avoid`, `mind`, `keep` and `suggest` take `-ing`. `Want`, `need`, `decide`, `plan`, `hope` and `agree` take `to`.
 
-There is a loose logic underneath. Verbs that take `to` often look forward, to something that hasn't happened yet: you *decide to go*, *plan to call*, *hope to win*. Verbs that take `-ing` often treat the action as real, ongoing or already experienced: you *enjoy going*, *finish calling*, *avoid driving*. It will help you guess well, but it has exceptions, so trust the phrase you've heard over the theory.
+There is a general idea that helps. Verbs that take `to` are often about the future, something that hasn't happened yet: you *decide to go*, *plan to call*, *hope to win*. Verbs that take `-ing` are often about something that's already happening or that you know from experience: you *enjoy going*, *finish calling*, *avoid driving*. It will help you guess well, but it has exceptions, so if you've heard a phrase many times, trust the phrase, not this idea.
 
-### The one spot with no exceptions worth worrying about
+### After a preposition, always -ing
 After a preposition, use `-ing`: *good at cooking*, *thinking about moving*, *before leaving*. This includes `to` when it is a preposition: *I'm looking forward to meeting you*.
 
 ### Verbs that change meaning
@@ -26,7 +26,7 @@ After a preposition, use `-ing`: *good at cooking*, *thinking about moving*, *be
 | I remember locking the door. (I have the memory.) | I remembered to lock the door. (I didn't forget.) |
 | Try restarting it. (See if that helps.) | Try to restart it. (It may be difficult.) |
 ## Why it matters
-These combinations show up in almost every conversation, because people constantly talk about what they like, want, need and plan. Getting them wrong rarely blocks understanding, but it is one of the clearest signs that a sentence was built from Portuguese.
+These combinations show up in almost every conversation, because people constantly talk about what they like, want, need and plan. Getting them wrong rarely blocks understanding, but it is one of the clearest signs that you translated the sentence from Portuguese.
 ## Examples
 - I finished reading it last night. = Terminei de ler ontem à noite.
 - We decided to stay home. = Decidimos ficar em casa.
@@ -42,11 +42,11 @@ These combinations show up in almost every conversation, because people constant
 Maya: Do you want to do something on Saturday?
 Leo: Sure. I was thinking about going to the beach.
 Maya: I love swimming, but I need to finish packing first.
-> Leo uses `going` after a preposition, and Maya uses `packing` after `finish`. Neither of them is thinking about grammar. They know the pairs.
+> Leo uses `going` after a preposition, and Maya uses `packing` after `finish`. Neither of them is thinking about grammar. They learned each verb together with its form.
 ## Make it stick
-- Learn the first verb with its partner attached: not `enjoy`, but `enjoy doing`. Not `decide`, but `decide to do`.
+- Learn the first verb together with the form that follows: not `enjoy`, but `enjoy doing`. Not `decide`, but `decide to do`.
 - Write six true sentences about yourself, three with `enjoy`, `avoid` and `finish`, and three with `want`, `plan` and `need`.
-- When you read, notice the second verb. Ten seconds of noticing does more than rereading a list.
+- When you read, notice the second verb. You learn more by noticing it in real sentences than by rereading a list.
 ## Common mistakes
 - Saying `I look forward to hear from you` in emails. It's `hearing`, because this `to` is a preposition.
 - Avoiding `like to do` because a teacher said it was wrong. `I like cooking` and `I like to cook` are both natural in American English.
@@ -54,7 +54,7 @@ Maya: I love swimming, but I need to finish packing first.
 ## How firm is this
 - rule: *Enjoy, finish, avoid, mind* and *suggest* don't take a to-infinitive.
 - rule: A verb after a preposition takes the -ing form.
-- tendency: Forward-looking verbs prefer *to*. It's a good guess, not a guarantee.
+- tendency: Verbs about the future usually take *to*. It's a good guess, not a guarantee.
 - preference: After *like, love, hate* and *start*, both forms work, and people switch between them freely.
 ## Check yourself
 Q: I stopped ___ her because I needed directions.
@@ -62,4 +62,4 @@ Q: I stopped ___ her because I needed directions.
 - [ ] asking
 > You paused in order to ask. `I stopped asking her` would mean you quit asking.
 ## Remember this
-The first verb chooses the second verb's shape. Learn them as a pair, and after any preposition go with -ing.
+The first verb decides if the next one takes -ing or to. Learn the two together. After a preposition, use -ing.
