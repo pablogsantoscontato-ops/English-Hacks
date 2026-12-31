@@ -17,7 +17,8 @@ let failed = 0;
 async function open(path, options = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
   const page = await context.newPage();
-  page.on('pageerror', (e) => errors.push(`${path}: ${e.message}`));
+  // Chromium cancels a page transition when the next click comes first. That isn't an error on the page.
+  page.on('pageerror', (e) => !/^Transition was aborted/.test(e.message) && errors.push(`${path}: ${e.message}`));
   page.on('console', (m) => m.type() === 'error' && !/404/.test(m.text()) && !page.url().startsWith('file:') && !/file:\/\//.test(m.text()) && errors.push(`${path}: ${m.text()}`));
   await page.goto(url + path);
   return page;
@@ -163,6 +164,21 @@ const checks = {
     await p.keyboard.press('Enter');
     await p.waitForURL(/methods\/interleaving/);
   },
+  async 'pillars: cards jump to sections, methods link both ways, quick search finds a pillar'() {
+    const p = await open('pillars.html');
+    await p.locator('.cat-index a', { hasText: 'Reading' }).click();
+    assert.match(p.url(), /#reading$/);
+    await p.locator('#reading .link-list a').first().click();
+    await p.waitForURL(/methods\/extensive-reading/);
+    await p.locator('#why a', { hasText: 'Reading' }).click();
+    await p.waitForURL(/pillars\.html#reading/);
+    await p.keyboard.press('/');
+    await p.keyboard.type('grammar in context');
+    await p.locator('#quick-results [role=option]', { hasText: 'Grammar in Context' }).waitFor();
+    await p.keyboard.press('Enter');
+    await p.waitForURL(/pillars\.html#grammar/);
+    await p.locator('#search-dialog').waitFor({ state: 'hidden' });
+  },
   async 'lesson: quiz, learned state, outline and next link'() {
     const p = await open('lessons/get.html');
     await p.locator('.quiz-opt[data-correct=false]').first().click();
@@ -238,7 +254,9 @@ async function overflow(width, scale) {
 }
 for (const [w, s] of [[320, 100], [390, 150], [768, 100], [1024, 125], [1440, 100], [2560, 100]]) checks[`layout: no sideways scroll at ${w}px, text ${s}%`] = () => overflow(w, s);
 
-await Promise.all(Object.entries(checks).map(async ([name, run]) => {
+// Pass part of a name to run only the matching checks: npm run test:browser -- pillars
+const only = process.argv[2] || '';
+await Promise.all(Object.entries(checks).filter(([name]) => name.includes(only)).map(async ([name, run]) => {
   try { await run(); console.log(`ok   ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message.split('\n').slice(0, 12).join('\n     ')}`); }
 }));
 if (errors.length) { failed++; console.log('FAIL console errors\n     ' + errors.join('\n     ')); }

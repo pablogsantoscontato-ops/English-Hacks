@@ -218,7 +218,7 @@ async function renderQuick() {
     : !found.length ? `Nothing for “${query.trim()}”. Try a shorter word.`
     : found.length > shown.length ? `Top ${shown.length} of ${found.length} results. Press Enter to open one.` : `${found.length} ${found.length === 1 ? 'result' : 'results'}`;
   quickList.replaceChildren(...shown.map((l, i) => {
-    const option = el('a', { id: `qr-${i}`, role: 'option', tabIndex: -1, href: `${root}${l.s.includes('/') ? l.s : `lessons/${l.s}`}.html` }, el('span', { className: 'qr-title', textContent: l.t }), el('span', { className: 'qr-cat', textContent: l.c }));
+    const option = el('a', { id: `qr-${i}`, role: 'option', tabIndex: -1, href: root + (l.u || `${l.s.includes('/') ? l.s : `lessons/${l.s}`}.html`) }, el('span', { className: 'qr-title', textContent: l.t }), el('span', { className: 'qr-cat', textContent: l.c }));
     option.style.setProperty('--hue', l.h);
     option.addEventListener('mousemove', () => { if (active !== i) setActive(i); });
     return option;
@@ -229,7 +229,7 @@ async function renderQuick() {
 quickInput.addEventListener('input', renderQuick);
 quickInput.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setActive(active + (e.key === 'ArrowDown' ? 1 : -1)); }
-  if (e.key === 'Enter' && active > -1) { e.preventDefault(); $$('[role=option]', quickList)[active].click(); }
+  if (e.key === 'Enter' && active > -1) { e.preventDefault(); $$('[role=option]', quickList)[active].click(); quick.close(); }
 });
 quick.addEventListener('opened', () => { quickInput.value = ''; quickInput.focus(); renderQuick(); });
 document.addEventListener('keydown', (e) => {

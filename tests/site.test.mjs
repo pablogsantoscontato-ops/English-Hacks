@@ -6,6 +6,7 @@ import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { categories, homeMethods, methodProblems, popular, skills, startPath } from '../src/config.mjs';
 import { loadLessons } from '../src/lib/lessons.mjs';
+import { loadPillars, PILLAR_SECTIONS } from '../src/lib/pillars.mjs';
 import { loadMethods } from '../src/lib/methods.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
@@ -70,6 +71,18 @@ test('every method has its five parts, a filter and an honest reference', () => 
   for (const s of [...homeMethods, ...methodProblems.map((p) => p.method)]) assert.ok(methodBySlug.has(s), s);
   for (const [file, text] of html)
     for (const [, id] of text.matchAll(/methods\.html\?skill=([a-z]+)/g)) assert.ok(skills.some((s) => s.id === id), `${file}: ${id}`);
+});
+
+test('the seven pillars are complete and every method supports at least one', () => {
+  const pillars = loadPillars(fileURLToPath(new URL('../content/pillars/', import.meta.url)), { bySlug, methodBySlug });
+  const page = html.get('pillars.html');
+  assert.equal(pillars.length, 7);
+  for (const p of pillars) {
+    assert.ok(page.includes(`<section class="pillar" id="${p.id}"`), p.id);
+    assert.equal(p.sections.length, PILLAR_SECTIONS.length);
+    assert.ok(p.methods.length >= 3 && p.lessons.length >= 3, p.id);
+  }
+  assert.deepEqual(methods.filter((m) => !pillars.some((p) => p.methods.includes(m))).map((m) => m.slug), []);
 });
 
 test('credits appear on the About page', () => {

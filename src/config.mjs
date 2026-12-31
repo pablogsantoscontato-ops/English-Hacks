@@ -10,6 +10,7 @@ export const site = {
 
 export const nav = [
   { id: 'library', href: 'library.html', label: 'Library' },
+  { id: 'pillars', href: 'pillars.html', label: 'Pillars' },
   { id: 'methods', href: 'methods.html', label: 'Methods' },
   { id: 'about', href: 'about.html', label: 'About' },
   { id: 'faq', href: 'faq.html', label: 'FAQ' },
@@ -53,6 +54,17 @@ export const methodProblems = [
   { problem: 'I translate everything in my head', method: 'thinking-in-english' },
   { problem: 'People ask me to repeat myself', method: 'pronunciation-training' },
   { problem: 'I’ve stopped improving', method: 'deliberate-practice' },
+];
+
+/** The seven pillars, in page order. `category` links to a library filter when one fits. */
+export const pillars = [
+  { id: 'listening', icon: 'ear', hue: 235, category: 'listening' },
+  { id: 'reading', icon: 'glasses', hue: 130 },
+  { id: 'speaking', icon: 'mic', hue: 20, category: 'fluency' },
+  { id: 'vocabulary', icon: 'book-open', hue: 80, category: 'vocabulary' },
+  { id: 'pronunciation', icon: 'audio-lines', hue: 350, category: 'pronunciation' },
+  { id: 'grammar', icon: 'puzzle', hue: 165, category: 'grammar' },
+  { id: 'consistency', icon: 'calendar-days', hue: 265, category: 'strategies' },
 ];
 
 export const levels = ['Beginner', 'Intermediate', 'Advanced'];

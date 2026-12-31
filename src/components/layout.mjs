@@ -40,7 +40,7 @@ ${active === 'settings' ? '' : `<dialog class="dialog dialog-settings" id="setti
 
 const footer = (root) => `<footer class="site-footer"><div class="wrap footer-grid">
 <div class="footer-brand">${mark()}<p>${site.name} is a free library for people who want to use English, not just study it.</p></div>
-<nav aria-label="Footer"><a href="${root}library.html">Library</a><a href="${root}methods.html">Methods</a><a href="${root}about.html">About</a><a href="${root}faq.html">FAQ</a><a href="${root}settings.html">Settings</a></nav>
+<nav aria-label="Footer"><a href="${root}library.html">Library</a><a href="${root}pillars.html">Pillars</a><a href="${root}methods.html">Methods</a><a href="${root}about.html">About</a><a href="${root}faq.html">FAQ</a><a href="${root}settings.html">Settings</a></nav>
 <p class="footer-credit">Created by Pablo Gonçalves Santos<br>Developed with the assistance of Claude.</p>
 </div></footer>`;
 

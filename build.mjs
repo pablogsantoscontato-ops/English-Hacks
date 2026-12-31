@@ -6,11 +6,13 @@ import { categories, site } from './src/config.mjs';
 import { smart } from './src/lib/markdown.mjs';
 import { loadLessons } from './src/lib/lessons.mjs';
 import { loadMethods } from './src/lib/methods.mjs';
+import { loadPillars } from './src/lib/pillars.mjs';
 import { layout } from './src/components/layout.mjs';
 import { homePage } from './src/pages/home.mjs';
 import { libraryPage } from './src/pages/library.mjs';
 import { lessonPage } from './src/pages/lesson.mjs';
 import { methodPage, methodsPage } from './src/pages/methods.mjs';
+import { pillarsPage } from './src/pages/pillars.mjs';
 import { aboutPage, faqPage, notFoundPage, settingsPage } from './src/pages/static.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -23,8 +25,9 @@ const bundle = (dir, ext) => readdirSync(src(dir)).filter((f) => f.endsWith(ext)
 
 const lessonData = loadLessons(join(here, 'content/lessons'));
 const data = { ...lessonData, ...loadMethods(join(here, 'content/methods'), lessonData.bySlug) };
+data.pillars = loadPillars(join(here, 'content/pillars'), data);
 const pages = [
-  homePage(data), libraryPage(data), methodsPage(data), aboutPage(data), faqPage(), settingsPage(), notFoundPage(),
+  homePage(data), libraryPage(data), pillarsPage(data), methodsPage(data), aboutPage(data), faqPage(), settingsPage(), notFoundPage(),
   ...data.lessons.map((l) => lessonPage(l, data)),
   ...data.methods.map((m) => methodPage(m, data)),
 ];
@@ -40,6 +43,8 @@ write('assets/search-index.js', `window.EM_INDEX=${JSON.stringify([...data.lesso
   h: categories.find((c) => c.id === l.category).hue, l: l.level, m: l.minutes, x: l.searchText,
 })), ...data.methods.map((m) => ({
   s: `methods/${m.slug}`, t: smart(m.title), d: smart(m.summary), k: m.skills.map((s) => s.name).join(' '), c: 'Learning method', h: m.skills[0].hue, x: m.searchText,
+})), ...data.pillars.map((p) => ({
+  s: `pillars/${p.id}`, u: `pillars.html#${p.id}`, t: smart(p.title), d: smart(p.line), k: 'pillar pillars', c: 'Pillar of learning', h: p.hue, x: p.searchText,
 }))])};\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${site.url}${p.path === 'index.html' ? '' : p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n`);

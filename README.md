@@ -29,6 +29,7 @@ Edit `content/` and `src/`, never `docs/`: each build overwrites those files.
 | Path | What it holds |
 | --- | --- |
 | `content/lessons/` | One Markdown file per lesson |
+| `content/pillars/` | One Markdown file for each pillar of learning |
 | `content/methods/` | One Markdown file per learning method |
 | `src/config.mjs` | Name, navigation, categories, recommended and popular picks |
 | `src/components/` | Reusable pieces: card, icon, layout, settings panel |

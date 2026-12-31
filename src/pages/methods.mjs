@@ -10,7 +10,7 @@ const option = (value, label, checked, tile) =>
 export function methodsPage({ methods, methodBySlug }) {
   const count = (id) => methods.filter((m) => m.skills.some((s) => s.id === id)).length;
   const body = `<div class="wrap page-top">
-<header class="page-head"><h1>Methods &amp; Techniques</h1><p class="lede">How you study matters as much as how long you study. Rereading a list feels productive and fades by Friday. Ten minutes with a good method can stay for months.</p><p class="page-intro">Here are ${methods.length} methods explained in plain English. Each one tells you what it is, why it works and how to try it today. Start with one, use it for two weeks, then add another.</p></header>
+<header class="page-head"><h1>Methods &amp; Techniques</h1><p class="lede">How you study matters as much as how long you study. Rereading a list feels productive and fades by Friday. Ten minutes with a good method can stay for months.</p><p class="page-intro">Here are ${methods.length} methods explained in plain English. Each one tells you what it is, why it works and how to try it today. Start with one, use it for two weeks, then add another. Not sure what to work on? See <a href="pillars.html">the pillars of English learning</a>.</p></header>
 <form class="library" id="methods" role="search" aria-label="Methods">
 <div class="library-bar"><div class="field">${icon('search')}<label class="sr-only" for="met-q">Search methods</label><input id="met-q" name="q" type="search" placeholder="Search methods" autocomplete="off" spellcheck="false"></div></div>
 <div class="library-filters"><fieldset class="filter filter-category"><legend>What do you want to improve?</legend><div class="filter-list">${option('', 'All methods', true, `<span class="tile tile-all">${icon('list')}</span>`)}${skills.map((s) => option(s.id, `${esc(s.name)} <span class="filter-count">${count(s.id)}</span>`, false, categoryTile(s))).join('')}</div></fieldset></div>
@@ -38,9 +38,10 @@ const research = (s) => `<section id="research" class="research"><h2>Scientific 
 <p>${inline(s.finding)}</p>${s.note ? `<p class="research-note"><strong>Keep in mind:</strong> ${inline(s.note)}</p>` : ''}
 <a class="btn btn-quiet" href="${esc(s.url)}" target="_blank" rel="noopener">Read the scientific study${icon('external-link')}<span class="sr-only">(opens in a new tab)</span></a></section>`;
 
-export function methodPage(m, { methods, bySlug }) {
+export function methodPage(m, { methods, bySlug, pillars }) {
   const root = '../';
   const at = methods.indexOf(m);
+  const supports = pillars.filter((p) => p.methods.includes(m));
   const step = (x, dir) => (x
     ? `<a class="step step-${dir}" href="${x.slug}.html" rel="${dir}">${dir === 'prev' ? icon('arrow-left') : ''}<span><small>${dir === 'prev' ? 'Previous' : 'Next'} method</small>${esc(smart(x.title))}</span>${dir === 'next' ? icon('arrow-right') : ''}</a>`
     : `<a class="step step-${dir}" href="${root}methods.html">${dir === 'prev' ? icon('arrow-left') : ''}<span><small>Back to</small>All methods</span>${dir === 'next' ? icon('arrow-right') : ''}</a>`);
@@ -56,7 +57,7 @@ export function methodPage(m, { methods, bySlug }) {
 <div class="wrap lesson-grid">
 <aside class="toc"><nav aria-label="On this page" class="toc-wide"><p class="toc-title">On this page</p>${toc}</nav><details class="toc-narrow"><summary>On this page${icon('chevron-down')}</summary><nav aria-label="On this page, compact">${toc}</nav></details></aside>
 <div class="prose">
-${m.sections.map((s) => `<section id="${s.id}"><h2>${s.name}</h2>${s.id === 'example' ? `<div class="scene">${blocks(s.text)}</div>` : blocks(s.text)}</section>`).join('\n')}
+${m.sections.map((s) => `<section id="${s.id}"><h2>${s.name}</h2>${s.id === 'example' ? `<div class="scene">${blocks(s.text)}</div>` : blocks(s.text)}${s.id === 'why' && supports.length ? `<p class="lesson-methods">Supports: ${supports.map((p) => `<a href="${root}pillars.html#${p.id}">${esc(p.title)}</a>`).join(', ')}.</p>` : ''}</section>`).join('\n')}
 ${m.study ? research(m.study) : ''}
 <nav class="steps" aria-label="More methods">${step(methods[at - 1], 'prev')}${step(methods[at + 1], 'next')}</nav>
 </div></div>
