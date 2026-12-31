@@ -257,8 +257,8 @@ export const pt = {
 
   // After the course
   'After B#': 'Depois do B#',
-  'Already at B# and feeling stuck?': 'Já está no B# e sente que parou?',
-  'Already at B# and feeling stuck? This page is for you.': 'Já está no B# e sente que parou de evoluir? Esta página é para você.',
+  'Do you feel stuck?': 'Você se sente estagnado?',
+  'Do you feel stuck? This page is for you.': 'Você se sente estagnado? Esta página é para você.',
   'What matters when you\'re around B# and feel stuck.': 'O que importa quando você está por volta do B# e se sente parado.',
   'You finished the course. Now what?': 'Terminei o curso. E agora?',
   'You\'ve studied for a year or more, you\'re around B#, and it feels like you stopped improving. You didn\'t break anything. You\'ve reached the point where the way you study has to change.': 'Você estuda há um ano ou mais, está por volta do B# e sente que parou de evoluir. Você não fez nada de errado. Só chegou ao ponto em que o jeito de estudar precisa mudar.',
