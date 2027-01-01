@@ -23,7 +23,7 @@ Um número pequeno de palavras aparece em quase tudo o que as pessoas dizem. Um 
 | 2.000 famílias | cerca de 89% |
 | 3.000 famílias | cerca de 96%, com os nomes |
 
-Isso é quanto da conversa você reconheceria, não quanto entenderia. Mesmo assim, quando quase todas as palavras já são familiares, o contexto ajuda com as outras. Então comece pelas palavras e frases úteis e deixe as raras para depois.
+Isso é quanto da conversa você reconheceria, não quanto entenderia. Mesmo assim, quando quase todas as palavras já são familiares, o contexto ajuda com as outras. Então comece pelas palavras e frases úteis e deixe as raras para depois. Veja [as palavras mais usadas e como funcionam as famílias](../vocabulary.html).
 
 ### Escolha quais palavras estudar
 Estude uma palavra se você já a viu pelo menos duas vezes, se você mesmo a usaria ou se não conseguiu entender a mensagem sem ela. Pule as outras. Se uma palavra for importante, você vai encontrá-la de novo.

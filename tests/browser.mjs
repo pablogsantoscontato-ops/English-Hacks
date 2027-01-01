@@ -159,8 +159,8 @@ const checks = {
   },
   async 'works: searches in both languages find the right page, even with a slip'() {
     const wanted = {
-      'pt/about.html': { 'verbo to be': 'verb-to-be', 'verbos modais': 'modal-verbs', modal: 'modal-verbs', should: 'modal-verbs', 'phrasal verb': 'phrasal-verbs', preposicao: 'grammar', 'preposições': 'grammar', 'falsos cognatos': 'false-friends', 'como fazer perguntas': 'statements-and-questions', 'tenho medo de falar': 'stop-freezing', 'legendas': 'use-subtitles', 'entender nativos falando rapido': 'connected-speech', schawdowing: 'shadowing', 'pronuncia do ed': 'ed-endings', 'diferença entre say e tell': 'say-tell-speak-talk', 'make ou do': 'make-vs-do', cronograma: 'plan', estagnado: 'after-b1', 'por que aprender ingles': 'why-english', carreira: 'why-english', curiosidades: 'curiosities', mitos: 'curiosities', 'modo escuro': 'settings', 'voz passiva': 'grammar', 'comparativos': 'grammar', 'pronomes': 'grammar', 'used to': 'grammar', 'inverter auxiliar': 'grammar', 'going to': 'grammar', "don't": 'do-and-does', 'contracoes': 'contractions', idade: 'age-and-have', 'forma negativa': 'statements-and-questions', 'present perfect': 'present-perfect-vs-past-simple' },
-      'about.html': { 'modal verbs': 'modal-verbs', "isn't": 'verb-to-be', preposition: 'grammar', 'fast speech': 'connected-speech', colocations: 'collocations', 'say or tell': 'say-tell-speak-talk', 'false friends': 'false-friends', 'past tense': 'present-perfect-vs-past-simple' },
+      'pt/about.html': { 'verbo to be': 'verb-to-be', 'verbos modais': 'modal-verbs', modal: 'modal-verbs', should: 'modal-verbs', 'phrasal verb': 'phrasal-verbs', preposicao: 'grammar', 'preposições': 'grammar', 'falsos cognatos': 'false-friends', 'como fazer perguntas': 'statements-and-questions', 'tenho medo de falar': 'stop-freezing', 'legendas': 'use-subtitles', 'entender nativos falando rapido': 'connected-speech', schawdowing: 'shadowing', 'pronuncia do ed': 'ed-endings', 'diferença entre say e tell': 'say-tell-speak-talk', 'make ou do': 'make-vs-do', cronograma: 'plan', estagnado: 'after-b1', 'por que aprender ingles': 'why-english', carreira: 'why-english', curiosidades: 'curiosities', 'palavras mais usadas': 'vocabulary', 'familias de palavras': 'vocabulary', mitos: 'curiosities', 'modo escuro': 'settings', 'voz passiva': 'grammar', 'comparativos': 'grammar', 'pronomes': 'grammar', 'used to': 'grammar', 'inverter auxiliar': 'grammar', 'going to': 'grammar', "don't": 'do-and-does', 'contracoes': 'contractions', idade: 'age-and-have', 'forma negativa': 'statements-and-questions', 'present perfect': 'present-perfect-vs-past-simple' },
+      'about.html': { 'most common words': 'vocabulary', 'modal verbs': 'modal-verbs', "isn't": 'verb-to-be', preposition: 'grammar', 'fast speech': 'connected-speech', colocations: 'collocations', 'say or tell': 'say-tell-speak-talk', 'false friends': 'false-friends', 'past tense': 'present-perfect-vs-past-simple' },
     };
     const wrong = [];
     for (const [page, list] of Object.entries(wanted)) {
@@ -343,6 +343,21 @@ const checks = {
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await p.locator('.after-stuck a').first().click();
     await p.waitForURL('**/pt/methods/captioned-video.html');
+  },
+  async 'vocabulary: the chart, the families and the missing words respond'() {
+    const p = await open('pt/vocabulary.html');
+    for (const [pick, known, label] of [['1.000', 81, 'mais de 80'], ['3.000', 96, 'cerca de 96, contando nomes de pessoas e lugares'], ['2.000', 89, 'cerca de 89']]) {
+      await p.getByRole('button', { name: pick }).click();
+      assert.equal(await p.locator('.v-dots .is-known').count(), known);
+      assert.equal(await p.locator('[data-coverage-now]').textContent(), label);
+    }
+    assert.equal(await p.locator('.v-family:visible').count(), 1);
+    await p.locator('[data-family=care]').focus();
+    await p.keyboard.press('Enter');
+    assert.equal(await p.locator('.v-family:visible').getAttribute('id'), 'family-care');
+    assert.equal(await p.locator('[data-family=care]').getAttribute('aria-pressed'), 'true');
+    await p.locator('.v-gaps summary').nth(1).click();
+    assert.ok(await p.locator('.v-answer', { hasText: 'postponed' }).isVisible());
   },
   async 'curiosities: every experiment answers, by keyboard too, and starts over'() {
     const p = await open('pt/curiosities.html');

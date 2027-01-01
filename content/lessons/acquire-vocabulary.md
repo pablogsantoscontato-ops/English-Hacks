@@ -28,7 +28,7 @@ A small number of words appears in most of what people say. A [2006 study by Pau
 | 2,000 families | about 89% |
 | 3,000 families | about 96%, with names |
 
-That's how much of the talk you'd recognize, not how much you'd understand. Even so, once most of the words are familiar, the context can help you with the others. So put useful words and phrases first, and leave the rare ones for later.
+That's how much of the talk you'd recognize, not how much you'd understand. Even so, once most of the words are familiar, the context can help you with the others. So put useful words and phrases first, and leave the rare ones for later. See [the most used words and how word families work](../vocabulary.html).
 
 ### Choose which words to study
 Study a word if you've seen it at least twice, if you'd use it yourself, or if you couldn't follow the message without it. Skip the others. If a word is important, you'll see it again.

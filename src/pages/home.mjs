@@ -95,9 +95,9 @@ ${rhythmDemo()}
 </section>
 
 <section class="section section-tint" id="useful" data-reveal><div class="wrap useful">
-<div class="useful-text"><h2>Learn first what shows up most</h2><p>A small number of words makes up most of what people say. Learn them inside useful phrases, and you’ll recognize most of the words in a real conversation. The context helps with the rest.</p>
+<div class="useful-text"><h2>Learn first what shows up most</h2><p>A small number of words makes up most of what people say. With about 2,000 word families, you recognize close to 90% of the words in a conversation. Learn them inside useful phrases.</p>
 <p>To keep them, review with flashcards. Anki is a good choice, and any flashcard app works. Ten minutes a day is enough to start.</p>
-<div class="button-row"><a class="btn btn-primary" href="lessons/acquire-vocabulary.html">Choose the right words</a><a class="btn btn-quiet" href="lessons/spaced-review.html">Review with flashcards</a></div></div>
+<div class="button-row"><a class="btn btn-primary" href="vocabulary.html">See the most used words</a><a class="btn btn-quiet" href="lessons/spaced-review.html">Review with flashcards</a></div></div>
 <figure class="cover"><figcaption>How much of a conversation the most common words cover</figcaption><dl>${[['1,000', 81, 'over 80%'], ['2,000', 89, 'about 89%'], ['3,000', 96, 'about 96%']].map(([n, width, label]) => `<div><dt>${lang ? n.replace(',', '.') : n} word families</dt><dd><span class="cover-bar" aria-hidden="true"><span style="width:${width}%"></span></span><strong>${label}</strong></dd></div>`).join('')}</dl>
 <p class="cover-note">A word family is a word and the forms made from it, such as <em>help</em> and <em>helpful</em>. The last figure includes names. Recognizing a word isn’t the same as understanding the whole message. <a href="https://www.wgtn.ac.nz/__data/assets/pdf_file/0018/1626120/2006-How-large-a-vocab.pdf" target="_blank" rel="noopener">Read the study by Paul Nation, 2006<span class="sr-only"> (opens in a new tab)</span></a></p></figure>
 </div></section>
